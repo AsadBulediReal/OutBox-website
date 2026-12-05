@@ -9,7 +9,6 @@ import { QuickStartTabs } from './components/QuickStartTabs';
 import { FaqSection } from './components/FaqSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
-import { LegalModal } from './components/LegalModal';
 import { DownloadModal } from './components/DownloadModal';
 import { Footer } from './components/Footer';
 import { SideRailAds } from './components/ads/SideRailAds';
@@ -39,7 +38,6 @@ export function App() {
   const [isDownloadOpen, setIsDownloadOpen] = useState<boolean>(false);
   const [downloadOs, setDownloadOs] = useState<'win' | 'mac' | undefined>(undefined);
   const [isAutoAdsOpen, setIsAutoAdsOpen] = useState<boolean>(false);
-  const [legalModalTab, setLegalModalTab] = useState<'privacy' | 'terms' | null>(null);
 
   const handleSetDarkMode = (nextDark: boolean) => {
     setDarkMode(nextDark);
@@ -161,16 +159,7 @@ export function App() {
         </main>
 
         {/* Footer */}
-        <Footer 
-          onOpenLegal={(tab) => setLegalModalTab(tab)}
-        />
-
-        {/* Legal & Compliance Modal (Privacy Policy & Terms) */}
-        <LegalModal
-          isOpen={legalModalTab !== null}
-          initialTab={legalModalTab || 'privacy'}
-          onClose={() => setLegalModalTab(null)}
-        />
+        <Footer />
 
         {/* Download Modal */}
         <DownloadModal

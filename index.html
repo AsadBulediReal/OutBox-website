@@ -93,7 +93,7 @@
             },
             {
               "@type": "Question",
-              "name": "How does cryptographic verification guarantee intact downloads?",
+              "name": "How does cryptographic verification check downloads?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox's content_hash specification. If any block fails or is truncated, Outbox re-downloads only that block. You can also run Verify Files anytime to audit existing files on your drive."
@@ -104,7 +104,7 @@
               "name": "Are my files, tokens, or links sent through any third-party servers?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Outbox connects directly from your local machine to Dropbox's official APIs over encrypted HTTPS. There are zero proxy servers, intermediate databases, or telemetry trackers. Your credentials and files never leave your computer."
+                "text": "No. Outbox connects directly from your local machine to Dropbox's official APIs over encrypted HTTPS. There are zero proxy servers, intermediate databases, or telemetry trackers. The application connects to Dropbox to access and download your selected files."
               }
             },
             {

@@ -32,7 +32,7 @@ const FAQ_ENTRIES = [
       'Outbox writes incoming data to temporary files while tracking exact byte offsets and resumes interrupted transfers using standard HTTP Range requests.',
   },
   {
-    question: 'How does cryptographic verification guarantee intact downloads?',
+    question: 'How does cryptographic verification check downloads?',
     answer:
       "Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox's content_hash specification.",
   },

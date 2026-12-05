@@ -496,12 +496,12 @@ export const FAQS = [
     a: 'When downloading, Outbox writes incoming data to temporary files while tracking exact byte offsets. If your network blips, your computer sleeps, or you pause the transfer, Outbox sends standard HTTP Range requests from the last verified byte, avoiding wasted bandwidth.'
   },
   {
-    q: 'How does cryptographic verification guarantee intact downloads?',
+    q: 'How does cryptographic verification check downloads?',
     a: 'Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox\'s content_hash specification. If any block fails or is truncated, Outbox re-downloads only that block. You can also run "Verify Files" anytime to audit existing files on your drive.'
   },
   {
     q: 'Are my files, tokens, or links sent through any third-party servers?',
-    a: 'No. Outbox connects directly from your local machine to Dropbox\'s official APIs over encrypted HTTPS. There are zero proxy servers, intermediate databases, or telemetry trackers. Your credentials and files never leave your computer.'
+    a: 'No. Outbox connects directly from your local machine to Dropbox\'s official APIs over encrypted HTTPS. There are zero proxy servers, intermediate databases, or telemetry trackers. The application connects to Dropbox to access and download your selected files.'
   },
   {
     q: 'Which platforms and link formats are supported?',

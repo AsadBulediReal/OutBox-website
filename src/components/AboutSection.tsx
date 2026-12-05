@@ -101,7 +101,7 @@ export const AboutSection: React.FC = () => {
               Zero Intermediary Servers
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              We do not route your file streams through proxy servers, cloud relays, or caching layers. All network connections are established directly between your desktop client and Dropbox&rsquo;s official edge CDN over TLS 1.3 encryption. Your data stays strictly yours.
+              We do not route your file streams through proxy servers, cloud relays, or caching layers. All network connections are established directly between your desktop client and Dropbox&rsquo;s official edge CDN over encrypted HTTPS. Your data stays strictly yours.
             </p>
           </div>
 

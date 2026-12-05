@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Lock
 } from 'lucide-react';
-import { ModalSponsorAd } from './ads/ModalSponsorAd';
 import { useReleaseInfo } from '../context/ReleaseContext';
 
 interface DownloadModalProps {
@@ -235,14 +234,11 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               </button>
             </div>
 
-            {/* Optional Sponsor Ad (hides completely if no ad is active) */}
-            <ModalSponsorAd />
-
             {/* Trust & Security Verification Bar */}
             <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-3">
                 <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-                  <ShieldCheck className="w-4 h-4" /> 100% Virus-Free
+                  <ShieldCheck className="w-4 h-4" /> Desktop application
                 </span>
                 <span>•</span>
                 <span className="inline-flex items-center gap-1">

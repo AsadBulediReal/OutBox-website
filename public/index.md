@@ -23,7 +23,7 @@ No. Outbox works with any Dropbox account (including free Basic) and requires ze
 ### How does the automatic pause and resume mechanism work?
 Outbox writes incoming data to temporary files while tracking exact byte offsets. If your network drops or you pause a transfer, it resumes via HTTP `Range` requests from the last verified byte.
 
-### How does cryptographic verification guarantee intact downloads?
+### How does cryptographic verification check downloads?
 Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox's `content_hash` specification. Any failed block is re-downloaded automatically.
 
 ### Are my files, tokens, or links sent through any third-party servers?

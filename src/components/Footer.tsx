@@ -2,13 +2,9 @@ import React from 'react';
 import { ArrowUp, Monitor, Apple } from 'lucide-react';
 import { useReleaseInfo } from '../context/ReleaseContext';
 
-interface FooterProps {
-  onOpenLegal?: (tab: 'privacy' | 'terms') => void;
-}
-
 const CURRENT_YEAR = new Date().getFullYear();
 
-export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
+export const Footer: React.FC = () => {
   const release = useReleaseInfo();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -68,12 +64,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <li>
                 <a
                   href="/privacy.html"
-                  onClick={(e) => {
-                    if (onOpenLegal) {
-                      e.preventDefault();
-                      onOpenLegal('privacy');
-                    }
-                  }}
                   className="hover:text-blue-600 dark:hover:text-blue-400 transition"
                 >
                   Privacy Policy
@@ -82,12 +72,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
               <li>
                 <a
                   href="/terms.html"
-                  onClick={(e) => {
-                    if (onOpenLegal) {
-                      e.preventDefault();
-                      onOpenLegal('terms');
-                    }
-                  }}
                   className="hover:text-blue-600 dark:hover:text-blue-400 transition"
                 >
                   Terms of Service
@@ -114,12 +98,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             <span>•</span>
             <a
               href="/privacy.html"
-              onClick={(e) => {
-                if (onOpenLegal) {
-                  e.preventDefault();
-                  onOpenLegal('privacy');
-                }
-              }}
               className="hover:text-blue-600 dark:hover:text-blue-400 underline"
             >
               Privacy
@@ -127,12 +105,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             <span>•</span>
             <a
               href="/terms.html"
-              onClick={(e) => {
-                if (onOpenLegal) {
-                  e.preventDefault();
-                  onOpenLegal('terms');
-                }
-              }}
               className="hover:text-blue-600 dark:hover:text-blue-400 underline"
             >
               Terms
