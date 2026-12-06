@@ -379,16 +379,16 @@ export const FEATURES: FeatureItem[] = [
   {
     icon: 'RotateCcw',
     title: 'Byte-Range Resume',
-    subtitle: 'Interruption Proof',
-    description: 'Picks up paused or broken downloads at exact byte boundaries if your Wi-Fi flickers or your computer goes to sleep.',
-    highlight: 'No lost progress',
+    subtitle: 'Resume Support',
+    description: 'Resumes many interrupted downloads using partial files and HTTP Range requests; some transfers may restart.',
+    highlight: 'Resume when supported',
   },
   {
     icon: 'ShieldCheck',
-    title: 'Cryptographic Self-Healing',
-    subtitle: 'Block-Level SHA-256',
-    description: 'Computes parallel 4MB chunk hashes against cloud checksums, detecting and re-downloading only damaged blocks.',
-    highlight: 'Bit-perfect accuracy',
+    title: 'Optional Integrity Checks',
+    subtitle: 'Dropbox Content Hash',
+    description: 'Checks file sizes and Dropbox content hashes when available.',
+    highlight: 'Optional verification',
   },
   {
     icon: 'SearchCheck',
@@ -471,7 +471,7 @@ export const COMPARISONS = [
     rclone: true,
   },
   {
-    feature: 'SHA-256 Cloud Integrity Check & Auto-Repair',
+    feature: 'Optional File Integrity Check',
     outbox: true,
     dropboxWeb: '(No verification)',
     officialClient: '(No manual repair)',
@@ -493,15 +493,15 @@ export const FAQS = [
   },
   {
     q: 'How does the automatic pause and resume mechanism work?',
-    a: 'When downloading, Outbox writes incoming data to temporary files while tracking exact byte offsets. If your network blips, your computer sleeps, or you pause the transfer, Outbox sends standard HTTP Range requests from the last verified byte, avoiding wasted bandwidth.'
+    a: 'Outbox can resume many interrupted downloads using partial files and HTTP Range requests. Some transfers may restart.'
   },
   {
     q: 'How does cryptographic verification check downloads?',
-    a: 'Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox\'s content_hash specification. If any block fails or is truncated, Outbox re-downloads only that block. You can also run "Verify Files" anytime to audit existing files on your drive.'
+    a: 'Outbox offers optional integrity verification using file sizes and Dropbox content hashes when available.'
   },
   {
     q: 'Are my files, tokens, or links sent through any third-party servers?',
-    a: 'No. Outbox connects directly from your local machine to Dropbox\'s official APIs over encrypted HTTPS. There are zero proxy servers, intermediate databases, or telemetry trackers. The application connects to Dropbox to access and download your selected files.'
+    a: 'File contents are not routed through an Outbox-operated transfer proxy. The default sign-in flow passes a Dropbox authorization code through an Outbox website page. The app also contacts Outbox for updates and advertising and may contact advertising partners. See the Privacy Policy for details.'
   },
   {
     q: 'Which platforms and link formats are supported?',

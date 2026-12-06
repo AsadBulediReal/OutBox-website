@@ -29,17 +29,17 @@ const FAQ_ENTRIES = [
   {
     question: 'How does the automatic pause and resume mechanism work?',
     answer:
-      'Outbox writes incoming data to temporary files while tracking exact byte offsets and resumes interrupted transfers using standard HTTP Range requests.',
+      'Outbox can resume many interrupted downloads using partial files and HTTP Range requests. Some transfers may restart.',
   },
   {
     question: 'How does cryptographic verification check downloads?',
     answer:
-      "Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox's content_hash specification.",
+      "Outbox offers optional integrity verification using file sizes and Dropbox content hashes when available.",
   },
   {
     question: 'Are my files, tokens, or links sent through any third-party servers?',
     answer:
-      "No. Outbox connects directly from your local machine to Dropbox's official APIs over encrypted HTTPS with zero proxy servers or telemetry.",
+      "File contents are not routed through an Outbox-operated transfer proxy. The default sign-in flow passes a Dropbox authorization code through an Outbox website page. The app also contacts Outbox for updates and advertising and may contact advertising partners. See the Privacy Policy for details.",
   },
   {
     question: 'Which platforms and link formats are supported?',

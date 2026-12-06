@@ -123,7 +123,7 @@ export function App() {
                 Test-Drive the Outbox GUI Right in Your Browser
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-                Experience the actual 3-step workflow: test link inspection, cherry-pick files in the tree, and simulate high-speed HTTP Range downloads with SHA-256 block verification.
+                Experience the actual 3-step workflow: test link inspection, cherry-pick files in the tree, and simulate downloads with resume and integrity checks.
               </p>
             </div>
 

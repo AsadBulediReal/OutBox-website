@@ -8,13 +8,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Outbox Downloader — Selective Dropbox Downloader & Folder Extractor</title>
   <meta name="description"
-    content="Outbox Downloader: Selective, resumable, and cryptographically verified downloads from Dropbox shared links. Official website: outboxdownloader.com." />
+    content="Outbox Downloader: Selective downloads with resume support and optional integrity checks from Dropbox shared links. Official website: outboxdownloader.com." />
   <link rel="canonical" href="https://outboxdownloader.com/" />
   <link rel="alternate" type="text/markdown" href="/index.md" />
   <link rel="llms-txt" href="/llms.txt" />
   <meta property="og:title" content="Outbox Downloader — Selective Dropbox Downloader" />
   <meta property="og:description"
-    content="Selective, resumable, and cryptographically verified downloads from Dropbox shared links." />
+    content="Selective downloads with resume support and optional integrity checks from Dropbox shared links." />
   <meta property="og:url" content="https://outboxdownloader.com/" />
   <script type="application/ld+json">
     {
@@ -30,7 +30,7 @@
             "@type": "ImageObject",
             "url": "https://outboxdownloader.com/outbox_icon.svg"
           },
-          "description": "Independent desktop utility engineered for selective, resumable, and cryptographically verified downloads from Dropbox shared links.",
+          "description": "Independent desktop utility engineered for selective downloads with resume support and optional integrity checks from Dropbox shared links.",
           "email": "contact@outboxdownloader.com",
           "contactPoint": {
             "@type": "ContactPoint",
@@ -48,7 +48,7 @@
           "@id": "https://outboxdownloader.com/#website",
           "url": "https://outboxdownloader.com/",
           "name": "Outbox Downloader",
-          "description": "Selective, resumable, and cryptographically verified downloads from Dropbox shared links.",
+          "description": "Selective downloads with resume support and optional integrity checks from Dropbox shared links.",
           "publisher": {
             "@id": "https://outboxdownloader.com/#organization"
           }
@@ -88,7 +88,7 @@
               "name": "How does the automatic pause and resume mechanism work?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "When downloading, Outbox writes incoming data to temporary files while tracking exact byte offsets. If your network blips, your computer sleeps, or you pause the transfer, Outbox sends standard HTTP Range requests from the last verified byte, avoiding wasted bandwidth."
+                "text": "Outbox can resume many interrupted downloads using partial files and HTTP Range requests. Some transfers may restart."
               }
             },
             {
@@ -96,7 +96,7 @@
               "name": "How does cryptographic verification check downloads?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Outbox computes SHA-256 hashes on 4MB data blocks in real time and validates them against Dropbox's content_hash specification. If any block fails or is truncated, Outbox re-downloads only that block. You can also run Verify Files anytime to audit existing files on your drive."
+                "text": "Outbox offers optional integrity verification using file sizes and Dropbox content hashes when available."
               }
             },
             {
@@ -104,7 +104,7 @@
               "name": "Are my files, tokens, or links sent through any third-party servers?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. Outbox connects directly from your local machine to Dropbox's official APIs over encrypted HTTPS. There are zero proxy servers, intermediate databases, or telemetry trackers. The application connects to Dropbox to access and download your selected files."
+                "text": "File contents are not routed through an Outbox-operated transfer proxy. The default sign-in flow passes a Dropbox authorization code through an Outbox website page. The app also contacts Outbox for updates and advertising and may contact advertising partners. See the Privacy Policy for details."
               }
             },
             {
@@ -170,7 +170,7 @@
   <div id="root">
     <main id="static-fallback">
       <h1>Outbox Downloader — Selective Dropbox Downloader &amp; Folder Extractor</h1>
-      <p>Free ($0 USD) desktop utility for Windows 10/11 and macOS 11+ engineered for selective, resumable, and cryptographically verified downloads from Dropbox shared links.</p>
+      <p>Free ($0 USD) desktop utility for Windows 10/11 and macOS 11+ engineered for selective downloads with resume support and optional integrity checks from Dropbox shared links.</p>
       <nav aria-label="Site links">
         <a href="/about.html">About Us</a>
         <a href="/contact.html">Contact Us</a>

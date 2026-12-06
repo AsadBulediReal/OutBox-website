@@ -242,7 +242,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 </span>
                 <span>•</span>
                 <span className="inline-flex items-center gap-1">
-                  <Lock className="w-3.5 h-3.5" /> Zero Telemetry
+                  <Lock className="w-3.5 h-3.5" /> Local file downloads
                 </span>
               </div>
 

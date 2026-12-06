@@ -35,9 +35,9 @@ export const HowItWorks: React.FC = () => {
       num: '03',
       title: 'Stream & Verify',
       tag: 'Step 3',
-      description: 'Download your files at maximum speed with automatic resume and file integrity checks so nothing arrives corrupted.',
+      description: 'Download selected files, resume many interrupted transfers, and optionally check integrity.',
       details: [
-        'Automatic pause and resume with zero lost progress',
+        'Resume many interrupted downloads; some may restart',
         'Real-time transfer speed, elapsed time, and ETA',
         'Dedicated "Verify Files" button to audit existing folders',
       ],
@@ -58,7 +58,7 @@ export const HowItWorks: React.FC = () => {
             How Outbox Works
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            From pasted link to verified local files in three friction-free steps.
+            From a shared link to local files in three steps, with optional integrity checks.
           </p>
         </div>
 

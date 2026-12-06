@@ -891,14 +891,14 @@ export const InteractiveAppSimulator: React.FC = () => {
                     <span>Auto-Repair Corrupted Files</span>
                   </label>
                   <p className="text-[10px] text-slate-500 mt-1 pl-5">
-                    Automatically re-downloads any file that fails integrity verification.
+                    Illustrates an integrity check in this simulation.
                   </p>
                 </div>
 
                 <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 space-y-1">
                   <p className="font-semibold text-slate-800 dark:text-slate-300">Resume Protection:</p>
                   <p className="font-mono text-blue-600 dark:text-blue-400">Active safety buffer</p>
-                  <p className="text-[10px] text-slate-500">Guarantees clean, uncorrupted files when resuming.</p>
+                  <p className="text-[10px] text-slate-500">Many interrupted transfers can resume; some may restart.</p>
                 </div>
               </div>
             </div>

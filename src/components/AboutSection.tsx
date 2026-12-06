@@ -46,14 +46,14 @@ export const AboutSection: React.FC = () => {
                 Cloud datasets and production assets have outgrown standard web browsers. Outbox Downloader was built to bridge this gap: providing an independent, highly resilient desktop utility designed specifically for handling large-scale shared folders with total predictability.
               </p>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Our philosophy centers on user control and transparency: zero telemetry collection, zero intermediate servers, and open architectural standards that run purely on your local machine.
+                Our philosophy centers on user control and transparency. Downloads are saved locally, while the app also contacts Outbox and may contact advertising partners.
               </p>
               <div className="pt-2 flex flex-wrap gap-4 text-xs font-medium text-slate-600 dark:text-slate-400">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" /> 100% Client-Side TLS
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Encrypted Dropbox transfers
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Zero Telemetry Tracking
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Local settings and activity
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" /> Open Engineering Standards
@@ -67,24 +67,24 @@ export const AboutSection: React.FC = () => {
               </h4>
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">100%</div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Direct Client TLS</div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">HTTPS</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Dropbox connection</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0 B</div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Payload Stored by Us</div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">Local</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Downloaded files</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
                   <div className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">SHA-256</div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Bit-Level Validation</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Optional integrity checks</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700">
-                  <div className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400">24/7</div>
-                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Resilient Retries</div>
+                  <div className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400">Resume</div>
+                  <div className="text-xs text-slate-600 dark:text-slate-400 font-medium mt-1">Many interrupted downloads</div>
                 </div>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed italic">
-                Data streams directly between your computer and Dropbox content servers. Outbox Downloader operates completely client-side.
+                The app requests files through Dropbox without an Outbox-operated transfer proxy. See the privacy policy for other connections and local storage.
               </p>
             </div>
           </div>
@@ -98,10 +98,10 @@ export const AboutSection: React.FC = () => {
               <Lock className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-              Zero Intermediary Servers
+              File Transfers
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              We do not route your file streams through proxy servers, cloud relays, or caching layers. All network connections are established directly between your desktop client and Dropbox&rsquo;s official edge CDN over encrypted HTTPS. Your data stays strictly yours.
+              The app requests files through the Dropbox API without routing file contents through an Outbox-operated transfer proxy. It also contacts Outbox and may contact advertising partners. See our privacy policy for details.
             </p>
           </div>
 

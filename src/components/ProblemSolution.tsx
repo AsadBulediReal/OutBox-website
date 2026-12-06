@@ -94,7 +94,7 @@ export const ProblemSolution: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white">Outbox Desktop Engine</h3>
-                    <p className="text-xs text-blue-600 dark:text-blue-300">Selective, reliable, and verified downloads</p>
+                    <p className="text-xs text-blue-600 dark:text-blue-300">Selective downloads with optional integrity checks</p>
                   </div>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-blue-500/10 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-300 dark:border-blue-500/30 text-xs font-bold font-mono">
@@ -115,7 +115,7 @@ export const ProblemSolution: React.FC = () => {
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-900 dark:text-white block font-medium">Resume Interrupted Downloads</strong>
-                    Never lose progress when Wi-Fi flickers or your computer sleeps. Outbox safely resumes transfers from where they paused.
+                    Outbox can resume many interrupted transfers from partial files, though some may restart.
                   </div>
                 </li>
 
