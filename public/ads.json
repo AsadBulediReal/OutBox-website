@@ -6,6 +6,34 @@
       "description": "One-time payment, lifetime access. Plans from $219. No subscriptions ever.",
       "cta": "Get Lifetime Deal \u2192",
       "url": "https://partner.pcloud.com/r/159285"
+    },
+    {
+      "badge": "Partner",
+      "title": "Surfshark VPN",
+      "description": "Protect your online privacy with Surfshark VPN.",
+      "cta": "Get VPN \u2192",
+      "url": "https://get.surfshark.net/aff_c?offer_id=2065&aff_id=51656"
+    },
+    {
+      "badge": "Partner",
+      "title": "Surfshark Antivirus",
+      "description": "Protect your devices with Surfshark Antivirus.",
+      "cta": "Get Antivirus \u2192",
+      "url": "https://get.surfshark.net/aff_c?offer_id=2071&aff_id=51656"
+    },
+    {
+      "badge": "Partner",
+      "title": "Surfshark Adblock",
+      "description": "Block unwanted ads with Surfshark Adblock.",
+      "cta": "Get Adblock \u2192",
+      "url": "https://get.surfshark.net/aff_c?offer_id=2070&aff_id=51656"
+    },
+    {
+      "badge": "Partner",
+      "title": "Surfshark Anti-scam",
+      "description": "Help protect yourself from scams with Surfshark Anti-scam.",
+      "cta": "Get Anti-scam \u2192",
+      "url": "https://get.surfshark.net/aff_c?offer_id=2069&aff_id=51656"
     }
   ]
 }
