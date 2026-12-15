@@ -11,36 +11,18 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { DownloadModal } from './components/DownloadModal';
 import { Footer } from './components/Footer';
-import { SideRailAds } from './components/ads/SideRailAds';
-import { LeaderboardAd } from './components/ads/LeaderboardAd';
-import { FloatingBottomAd } from './components/ads/FloatingBottomAd';
-import { AutoAdsManager } from './components/ads/AutoAdsManager';
 import { ReleaseProvider } from './context/ReleaseContext';
 import { registerOutboxWebMcpTools } from './utils/webmcp';
 
 const THEME_STORAGE_KEY = 'outbox_theme';
 
 export function App() {
-  // Follow system theme by default, or use saved user preference
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === 'dark') return true;
-      if (saved === 'light') return false;
-    } catch {
-      // Ignore localStorage read errors
-    }
-    return (
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-color-scheme: dark)').matches
-    );
-  });
   const [isDownloadOpen, setIsDownloadOpen] = useState<boolean>(false);
   const [downloadOs, setDownloadOs] = useState<'win' | 'mac' | undefined>(undefined);
-  const [isAutoAdsOpen, setIsAutoAdsOpen] = useState<boolean>(false);
 
-  const handleSetDarkMode = (nextDark: boolean) => {
-    setDarkMode(nextDark);
+  const toggleTheme = () => {
+    const nextDark = document.documentElement.classList.toggle('dark');
+    document.documentElement.style.colorScheme = nextDark ? 'dark' : 'light';
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextDark ? 'dark' : 'light');
     } catch {
@@ -54,16 +36,6 @@ export function App() {
   };
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      document.documentElement.style.colorScheme = 'dark';
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.style.colorScheme = 'light';
-    }
-  }, [darkMode]);
-
-  useEffect(() => {
     const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
     if (!mediaQuery) return;
 
@@ -74,7 +46,8 @@ export function App() {
       } catch {
         // Ignore localStorage read errors
       }
-      setDarkMode(e.matches);
+      document.documentElement.classList.toggle('dark', e.matches);
+      document.documentElement.style.colorScheme = e.matches ? 'dark' : 'light';
     };
 
     mediaQuery.addEventListener('change', handleSystemThemeChange);
@@ -94,17 +67,13 @@ export function App() {
 
   return (
     <ReleaseProvider>
-      <div className={`min-h-screen ${darkMode ? 'dark text-slate-100' : 'text-slate-900'} relative bg-page-gradient selection:bg-blue-600 selection:text-white transition-colors duration-200`}>
+      <div className="min-h-screen relative bg-page-gradient selection:bg-blue-600 selection:text-white transition-colors duration-200">
         {/* Top Sticky Navbar */}
         <Navbar
-          darkMode={darkMode}
-          setDarkMode={handleSetDarkMode}
+          onToggleTheme={toggleTheme}
           onOpenDownload={() => handleOpenDownload()}
           onScrollToSimulator={handleScrollToSimulator}
         />
-
-        {/* Side Rail Skyscraper Ads (Left and Right gutters on large screens) */}
-        <SideRailAds onOpenAutoAds={() => setIsAutoAdsOpen(true)} />
 
         <main>
           {/* Hero Section */}
@@ -114,24 +83,26 @@ export function App() {
           />
 
           {/* Interactive App Simulator (Centerpiece) */}
-          <section className="py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <section className="requires-js py-12 md:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-10">
               <span className="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
                 Interactive Web Simulator
               </span>
               <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Test-Drive the Outbox GUI Right in Your Browser
+                Try a sample download
               </h2>
               <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-                Experience the actual 3-step workflow: test link inspection, cherry-pick files in the tree, and simulate downloads with resume and integrity checks.
+                Choose a sample project, select files and pause a simulated transfer. The demo uses sample data only. It never connects to Dropbox or reads your disk.
               </p>
             </div>
 
             <InteractiveAppSimulator />
+            <p className="mt-6 max-w-3xl mx-auto text-center text-sm leading-relaxed">
+              Try the Video Production sample. Load the folders, choose Deselect All, then select only
+              <strong> 02_ProRes_Proxies</strong>. You should see three files totaling 8 GiB.{' '}
+              <a className="text-blue-700 dark:text-blue-300 underline" href="/guide.html">Plan a real transfer and troubleshoot problems</a>
+            </p>
           </section>
-
-          {/* In-Between Leaderboard Ad */}
-          <LeaderboardAd onOpenAutoAds={() => setIsAutoAdsOpen(true)} />
 
           {/* Core Feature Deep-Dive Grid */}
           <FeatureGrid />
@@ -139,22 +110,19 @@ export function App() {
           {/* 3-Step Guided Workflow */}
           <HowItWorks />
 
-          {/* Head-to-Head Comparison Matrix */}
+          {/* Choosing a download method */}
           <ComparisonTable />
 
           {/* Setup & Quick-Start Tabs */}
           <QuickStartTabs />
 
-          {/* Second In-Between Leaderboard Ad */}
-          <LeaderboardAd defaultIndex={3} onOpenAutoAds={() => setIsAutoAdsOpen(true)} />
-
-          {/* About Us & Engineering Mission (Crucial for AdSense EEAT) */}
+          {/* About Us & Engineering Mission */}
           <AboutSection />
 
           {/* Frequently Asked Questions */}
           <FaqSection />
 
-          {/* Contact Support & Engineering Form (Crucial for AdSense Trust) */}
+          {/* Contact Support & Engineering Form */}
           <ContactSection />
         </main>
 
@@ -166,15 +134,6 @@ export function App() {
           isOpen={isDownloadOpen}
           initialOs={downloadOs}
           onClose={() => setIsDownloadOpen(false)}
-        />
-
-        {/* Floating Sticky Bottom Ad Banner */}
-        <FloatingBottomAd onOpenAutoAds={() => setIsAutoAdsOpen(true)} />
-
-        {/* Auto Ads Controller Modal */}
-        <AutoAdsManager
-          isConfigOpen={isAutoAdsOpen}
-          onCloseConfig={() => setIsAutoAdsOpen(false)}
         />
       </div>
     </ReleaseProvider>

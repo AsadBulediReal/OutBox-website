@@ -251,7 +251,7 @@ export const ContactSection: React.FC = () => {
                   <HelpCircle className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
                   <div className="text-xs text-slate-600 dark:text-slate-300">
                     <strong className="text-slate-900 dark:text-white font-semibold">Self-Service: </strong>
-                    Check our <a href="#faq" className="text-blue-600 dark:text-blue-400 underline font-medium">FAQ section</a> for quick answers on password-protected folders and speed optimization.
+                    See the <a href="/guide.html#troubleshooting" className="text-blue-600 dark:text-blue-400 underline font-medium">troubleshooting guide</a>. Please omit shared links, passwords and sign-in codes when contacting support.
                   </div>
                 </div>
               </div>

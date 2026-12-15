@@ -127,7 +127,7 @@ export const AboutSection: React.FC = () => {
               Ethical &amp; Transparent Funding
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Our official website <span className="font-semibold text-blue-600 dark:text-blue-400">outboxdownloader.com</span> is supported by non-intrusive Google AdSense advertising. This transparent model funds ongoing development, fast CDN hosting, and prompt security updates while keeping the software free to download.
+              Outbox is free to download. The desktop app may show sponsor offers, and this site may display Google ads. You can use the download links without clicking an ad.
             </p>
           </div>
 

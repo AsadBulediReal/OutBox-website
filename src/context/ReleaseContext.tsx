@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from 'react';
 import defaultReleaseInfo from '../data/releaseInfo.json';
 
 export interface ReleaseInfo {
@@ -58,32 +58,39 @@ function compareVersions(v1: string, v2: string): number {
   return pat1 - pat2;
 }
 
-export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [release, setRelease] = useState<ReleaseInfo>(() => {
-    // Attempt instant read from cached localStorage
-    if (typeof window !== 'undefined') {
-      try {
-        const cachedRaw = localStorage.getItem(CACHE_KEY);
-        if (cachedRaw) {
-          const cached = JSON.parse(cachedRaw);
-          if (
-            cached &&
-            cached.data &&
-            Date.now() - cached.timestamp < CACHE_TTL_MS &&
-            compareVersions(cached.data.version || '', DEFAULT_RELEASE.version) >= 0
-          ) {
-            return { ...DEFAULT_RELEASE, ...cached.data, isLoading: false };
-          } else {
-            // Stale or older cached version, clear cache
-            localStorage.removeItem(CACHE_KEY);
-          }
-        }
-      } catch {
-        // Ignore localStorage read errors
+function readCache() {
+  try {
+    return localStorage.getItem(CACHE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function subscribeCache(onChange: () => void) {
+  window.addEventListener('storage', onChange);
+  return () => window.removeEventListener('storage', onChange);
+}
+
+function cachedRelease(raw: string | null): ReleaseInfo {
+  if (raw) {
+    try {
+      const cached = JSON.parse(raw);
+      if (cached?.data && Date.now() - cached.timestamp < CACHE_TTL_MS &&
+          compareVersions(cached.data.version, DEFAULT_RELEASE.version) >= 0) {
+        return { ...DEFAULT_RELEASE, ...cached.data, isLoading: false };
       }
+    } catch {
+      // Fall back to the bundled release if the browser cache is invalid.
     }
-    return DEFAULT_RELEASE;
-  });
+  }
+  return DEFAULT_RELEASE;
+}
+
+export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Use the bundled version during hydration before consulting browser storage.
+  const cached = useSyncExternalStore(subscribeCache, readCache, () => null);
+  const [latest, setRelease] = useState<ReleaseInfo | null>(null);
+  const release = latest ?? cachedRelease(cached);
 
   useEffect(() => {
     let isMounted = true;
@@ -108,16 +115,7 @@ export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const cleanVersion = rawTag.startsWith('v') ? rawTag.substring(1) : rawTag;
 
         // If GitHub latest release is older than our local releaseInfo, do not downgrade
-        if (compareVersions(cleanVersion, DEFAULT_RELEASE.version) < 0) {
-          if (isMounted) {
-            setRelease((prev) => ({
-              ...DEFAULT_RELEASE,
-              ...prev,
-              isLoading: false,
-            }));
-          }
-          return;
-        }
+        if (compareVersions(cleanVersion, cachedRelease(readCache()).version) < 0) return;
 
         const assets: any[] = Array.isArray(data.assets) ? data.assets : [];
 
@@ -163,14 +161,8 @@ export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ child
             // Ignore cache storage errors
           }
         }
-      } catch (err: any) {
-        if (isMounted) {
-          setRelease((prev) => ({
-            ...prev,
-            isLoading: false,
-            error: err?.message || 'Failed to fetch release',
-          }));
-        }
+      } catch {
+        // Keep the cached or bundled version if the release service is unavailable.
       }
     }
 

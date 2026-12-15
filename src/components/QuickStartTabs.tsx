@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import installer from '../data/releaseInfo.json';
 import { Download, Monitor, Apple } from 'lucide-react';
 import { useReleaseInfo } from '../context/ReleaseContext';
 
@@ -27,10 +28,10 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
             Installation & Setup
           </span>
           <h2 className="mt-4 text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Get Started in Under 2 Minutes.
+            Install Outbox Downloader
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Download the native standalone binary for your operating system. Zero runtime dependencies or setup hurdles.
+            Choose the installer for your computer. Check the file before opening it, then connect Dropbox through your browser.
           </p>
         </div>
 
@@ -79,7 +80,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 1</div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-1">Download Installer</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Directly obtain the signed <code className="text-blue-600 dark:text-blue-400 font-mono text-[11px] break-all">{release.winFileName}</code> package ({release.winSizeFormatted}).</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Download the <code className="text-blue-600 dark:text-blue-400 font-mono text-[11px] break-all">{release.winFileName}</code> package ({release.winSizeFormatted}).</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 2</div>
@@ -125,7 +126,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 1</div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-1">Download .dmg</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Download the verified <code className="text-blue-600 dark:text-blue-400 font-mono text-[11px] break-all">{release.macFileName}</code> image ({release.macSizeFormatted}).</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Download the <code className="text-blue-600 dark:text-blue-400 font-mono text-[11px] break-all">{release.macFileName}</code> image ({release.macSizeFormatted}).</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 2</div>
@@ -153,6 +154,22 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                 </button>
               </div>
             </div>
+          )}
+          {release.version === installer.version && (
+            <details className="mt-5 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 text-sm leading-relaxed">
+              <summary className="cursor-pointer font-bold">Check the {activeTab === 'win' ? 'Windows' : 'macOS'} installer · SHA-256</summary>
+              <p className="mt-3">
+                Open {activeTab === 'win' ? 'PowerShell' : 'Terminal'} in the folder where you saved the installer.
+                If you renamed the file, update the filename in the command.
+              </p>
+              <code className="block my-3 break-all text-blue-700 dark:text-blue-300">
+                {activeTab === 'win' ? 'Get-FileHash -Algorithm SHA256 -LiteralPath "./' + installer.winFileName + '"' : 'shasum -a 256 "./' + installer.macFileName + '"'}
+              </code>
+              <p>Compare all 64 characters with the published value for v{installer.version}. Uppercase and lowercase letters are equivalent.</p>
+              <code className="block my-3 break-all">{activeTab === 'win' ? installer.winSha256 : installer.macSha256}</code>
+              <p>A match checks the file against this release. It does not verify the publisher’s identity.
+                If the values differ, leave the file unopened, check the version and download it again.</p>
+            </details>
           )}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Folder, 
   FolderOpen, 
@@ -17,16 +17,14 @@ import {
   Settings, 
   RefreshCw, 
   ShieldCheck, 
-  FolderSync, 
   CheckCircle2, 
-  Lock, 
   ChevronRight,
   ChevronDown,
   Terminal,
   ArrowRight
 } from 'lucide-react';
 import type { FileNode, PresetProject } from '../data/mockData';
-import { PRESET_PROJECTS } from '../data/mockData';
+import { formatSize, PRESET_PROJECTS } from '../data/mockData';
 import { useReleaseInfo } from '../context/ReleaseContext';
 
 export const InteractiveAppSimulator: React.FC = () => {
@@ -36,11 +34,7 @@ export const InteractiveAppSimulator: React.FC = () => {
   
   // Selected project preset
   const [selectedPreset, setSelectedPreset] = useState<PresetProject>(PRESET_PROJECTS[0]);
-  const [linkInput, setLinkInput] = useState<string>(PRESET_PROJECTS[0].url);
   const [destPath, setDestPath] = useState<string>('D:\\Client_Projects\\Cinema_Reel_2026');
-  const [isPasswordProtected, setIsPasswordProtected] = useState<boolean>(false);
-  const [passwordInput, setPasswordInput] = useState<string>('');
-  const [showPasswordDialog, setShowPasswordDialog] = useState<boolean>(false);
   
   // Loading simulation
   const [isLoadingTree, setIsLoadingTree] = useState<boolean>(false);
@@ -53,14 +47,11 @@ export const InteractiveAppSimulator: React.FC = () => {
   // Transfer simulation state
   const [isTransferring, setIsTransferring] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
-  const [overallProgress, setOverallProgress] = useState<number>(0);
-  const [fileProgress, setFileProgress] = useState<number>(0);
-  const [currentFileName] = useState<string>('A001_C001_1117_001.R3D');
   const [currentSpeed, setCurrentSpeed] = useState<string>('34.2 MB/s');
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [logs, setLogs] = useState<Array<{ id: number; time: string; tag: string; message: string; color: string }>>([
     { id: 1, time: '14:20:01', tag: 'SESSION', message: 'Dropbox session connected & authenticated', color: 'text-blue-600 dark:text-blue-400' },
-    { id: 2, time: '14:20:02', tag: 'ACCOUNT', message: 'Connected as Alex Mercer (alex@cinema-studio.io)', color: 'text-emerald-600 dark:text-emerald-400' },
+    { id: 2, time: '14:20:02', tag: 'ACCOUNT', message: 'Connected as Alex Mercer (alex@example.com)', color: 'text-emerald-600 dark:text-emerald-400' },
   ]);
   
   // Settings drawer simulation
@@ -68,12 +59,14 @@ export const InteractiveAppSimulator: React.FC = () => {
   const [autoRepair, setAutoRepair] = useState<boolean>(true);
   const [concurrency, setConcurrency] = useState<number>(3);
   
-  const timerRef = useRef<number | null>(null);
+  const [verified, setVerified] = useState(false);
 
   // Switch preset
   const handleSelectPreset = (preset: PresetProject) => {
     setSelectedPreset(preset);
-    setLinkInput(preset.url);
+    setActiveStep(0);
+    setSearchQuery('');
+    resetTransfer();
     setTreeData(JSON.parse(JSON.stringify(preset.rootFolder)));
     if (preset.id === 'cinema') {
       setDestPath('D:\\Client_Projects\\Cinema_Reel_2026');
@@ -86,11 +79,6 @@ export const InteractiveAppSimulator: React.FC = () => {
 
   // Trigger loading directory tree
   const handleLoadFolders = () => {
-    if (isPasswordProtected && !passwordInput) {
-      setShowPasswordDialog(true);
-      return;
-    }
-    
     setIsLoadingTree(true);
     setLoadingStatus('Connecting to Dropbox API endpoint...');
     
@@ -169,77 +157,47 @@ export const InteractiveAppSimulator: React.FC = () => {
     setTreeData(setAll(treeData));
   };
 
-  // Calculate selected count and size
-  const calculateSelection = (node: FileNode): { count: number; bytes: number } => {
-    let count = 0;
-    let bytes = 0;
-    if (node.type === 'file' && node.selected) {
-      count += 1;
-      bytes += node.sizeBytes;
-    }
-    if (node.children) {
-      for (const child of node.children) {
-        const res = calculateSelection(child);
-        count += res.count;
-        bytes += res.bytes;
+  function selectedFiles(node: FileNode): FileNode[] {
+    if (node.children) return node.children.flatMap(selectedFiles);
+    return node.selected ? [node] : [];
+  }
+
+  const queue = selectedFiles(treeData);
+  const selectedCount = queue.length;
+  const selectedBytes = queue.reduce((sum, file) => sum + file.sizeBytes, 0);
+  const formattedSelectedSize = formatSize(selectedBytes);
+  const overallProgress = elapsedSeconds * 5;
+  const progress = overallProgress * selectedCount / 100;
+  const fileIndex = Math.min(Math.floor(progress), selectedCount - 1);
+  const currentFileName = queue[fileIndex]?.name;
+  const fileProgress = Math.round((progress - fileIndex) * 100);
+
+  // Compress the sample batch into 20 seconds. No files or network are accessed.
+  useEffect(() => {
+    if (!isTransferring || isPaused) return;
+    const timer = window.setTimeout(() => {
+      setElapsedSeconds(elapsedSeconds + 1);
+      setCurrentSpeed((32 + Math.random() * 8).toFixed(1) + ' MB/s');
+      if (elapsedSeconds + 1 === 20) {
+        setIsTransferring(false);
+        setVerified(true);
+        addLog('COMPLETE', 'Simulated transfer and verification complete.', 'text-emerald-600 dark:text-emerald-400');
       }
-    }
-    return { count, bytes };
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [elapsedSeconds, isTransferring, isPaused]);
+
+  const resetTransfer = () => {
+    setIsTransferring(false);
+    setIsPaused(false);
+    setElapsedSeconds(0);
+    setVerified(false);
   };
 
-  const { count: selectedCount, bytes: selectedBytes } = calculateSelection(treeData);
-  const formattedSelectedSize = (selectedBytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
-
-  // Transfer simulation loop
-  useEffect(() => {
-    if (isTransferring && !isPaused) {
-      timerRef.current = window.setInterval(() => {
-        setElapsedSeconds(s => s + 1);
-
-        setFileProgress(fp => {
-          if (fp >= 100) {
-            // Next file simulation
-            addLog('VERIFIED', `File integrity verified [OK] for ${currentFileName}`, 'text-emerald-600 dark:text-emerald-400');
-            addLog('FINALIZED', `Saved ${currentFileName}`, 'text-blue-600 dark:text-blue-300');
-            return 0;
-          }
-          return fp + 12;
-        });
-
-        setOverallProgress(op => {
-          if (op >= 100) {
-            setIsTransferring(false);
-            addLog('COMPLETE', 'All selected files downloaded and verified intact!', 'text-emerald-600 dark:text-emerald-400');
-            return 100;
-          }
-          return op + 3;
-        });
-
-        const randomSpeed = (32 + Math.random() * 8).toFixed(1);
-        setCurrentSpeed(`${randomSpeed} MB/s`);
-      }, 500);
-    } else {
-      if (timerRef.current !== null) {
-        window.clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
-    }
-
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [isTransferring, isPaused, currentFileName]);
-
   const handleStartDownload = () => {
+    resetTransfer();
     setIsTransferring(true);
-    setIsPaused(false);
-    setOverallProgress(5);
-    setFileProgress(15);
-    addLog('START', `Beginning selective download to ${destPath}`, 'text-blue-600 dark:text-blue-400');
-    addLog('READY', `Direct streaming enabled with safe resume support`, 'text-sky-600 dark:text-sky-300');
+    addLog('START', 'Simulating ' + selectedCount + ' files to ' + destPath, 'text-blue-600 dark:text-blue-400');
   };
 
   const handlePause = () => {
@@ -252,19 +210,14 @@ export const InteractiveAppSimulator: React.FC = () => {
   };
 
   const handleStop = () => {
-    setIsTransferring(false);
-    setIsPaused(false);
-    setOverallProgress(0);
-    setFileProgress(0);
+    resetTransfer();
     addLog('STOP', 'Download worker canceled gracefully', 'text-rose-600 dark:text-rose-400');
   };
 
   const handleVerifyOnly = () => {
     setActiveStep(2);
-    addLog('VERIFY', 'Starting local file integrity check...', 'text-indigo-600 dark:text-indigo-400');
-    setTimeout(() => {
-      addLog('AUDIT', 'Checked 18 local files — all 18 match cloud checksums 100%', 'text-emerald-600 dark:text-emerald-400');
-    }, 1200);
+    setVerified(true);
+    addLog('AUDIT', 'Simulated check passed for ' + selectedCount + ' selected files.', 'text-emerald-600 dark:text-emerald-400');
   };
 
   // Render tree item recursively
@@ -296,6 +249,8 @@ export const InteractiveAppSimulator: React.FC = () => {
             {/* Expand arrow for folders */}
             {isFolder ? (
               <button 
+                aria-expanded={!!node.expanded}
+                aria-label={'Expand or collapse ' + node.name}
                 onClick={() => toggleExpand(node.id)}
                 className="p-0.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded cursor-pointer"
               >
@@ -307,6 +262,8 @@ export const InteractiveAppSimulator: React.FC = () => {
 
             {/* Checkbox */}
             <button 
+              aria-label={node.name}
+              aria-pressed={!!node.selected}
               onClick={() => toggleSelect(node.id)}
               className="text-slate-400 hover:text-blue-500 dark:hover:text-blue-400 transition cursor-pointer"
             >
@@ -370,24 +327,26 @@ export const InteractiveAppSimulator: React.FC = () => {
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
             <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
             <span className="ml-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hidden sm:inline">
-              Outbox Downloader Pro
+              Outbox demo
             </span>
           </div>
 
           {/* Center 3-Step Guided Wizard Bar */}
           <div className="flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-300/80 dark:border-slate-800 shadow-inner">
             <button
-              onClick={() => setActiveStep(0)}
+              disabled={isTransferring || isLoadingTree}
+              onClick={() => { resetTransfer(); setActiveStep(0); }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                 activeStep === 0 
                   ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' 
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <span>1. Link & Recent</span>
+              <span>1. Sample</span>
             </button>
             <button
-              onClick={() => setActiveStep(1)}
+              disabled={isTransferring || isLoadingTree}
+              onClick={() => { resetTransfer(); setActiveStep(1); }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                 activeStep === 1 
                   ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' 
@@ -402,6 +361,7 @@ export const InteractiveAppSimulator: React.FC = () => {
               )}
             </button>
             <button
+              disabled={!selectedCount || isLoadingTree}
               onClick={() => setActiveStep(2)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                 activeStep === 2 
@@ -433,11 +393,11 @@ export const InteractiveAppSimulator: React.FC = () => {
           {/* Account status */}
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="text-slate-500 dark:text-slate-400">Connected Account:</span>
+            <span className="text-slate-500 dark:text-slate-400">Sample account</span>
             <span className="font-semibold text-slate-900 dark:text-slate-200">Alex Mercer</span>
-            <span className="text-slate-500 hidden sm:inline">(alex@cinema-studio.io)</span>
+            <span className="text-slate-500 hidden sm:inline">(alex@example.com)</span>
             <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] border border-emerald-500/20 font-mono">
-              Connected & Secure
+              Simulation only
             </span>
           </div>
 
@@ -447,6 +407,7 @@ export const InteractiveAppSimulator: React.FC = () => {
             {PRESET_PROJECTS.map(preset => (
               <button
                 key={preset.id}
+                disabled={isTransferring || isLoadingTree}
                 onClick={() => handleSelectPreset(preset)}
                 className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer whitespace-nowrap ${
                   selectedPreset.id === preset.id
@@ -466,76 +427,16 @@ export const InteractiveAppSimulator: React.FC = () => {
           {activeStep === 0 && (
             <div className="space-y-6 max-w-3xl mx-auto w-full py-4">
               <div className="text-center space-y-1">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Step 1: Paste Dropbox Shared Link</h3>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Step 1 · Choose a sample project</h3>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Enter any public or team shared folder link. Outbox will automatically inspect the directory tree.
+                  Pick a preset above to see the files it contains. Use the desktop app for your own shared links.
                 </p>
               </div>
 
-              {/* Link Input Card */}
-              <div className="p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-4 shadow-sm dark:shadow-xl">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                    Dropbox Shared Link
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="text"
-                      value={linkInput}
-                      onChange={e => setLinkInput(e.target.value)}
-                      placeholder="https://www.dropbox.com/scl/fo/..."
-                      className="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300/80 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-xs sm:text-sm font-mono focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
-                    />
-                    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                      <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-blue-500/15 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/30">
-                        {selectedPreset.badge}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                    Local Destination Directory
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={destPath}
-                      onChange={e => setDestPath(e.target.value)}
-                      className="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300/80 dark:border-slate-700/80 text-slate-900 dark:text-white text-xs sm:text-sm font-mono focus:outline-none focus:border-blue-500 transition"
-                    />
-                    <button 
-                      onClick={() => alert('Folder picker dialog: Selected ' + destPath)}
-                      className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition cursor-pointer flex items-center gap-1.5"
-                    >
-                      <Folder className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
-                      Browse
-                    </button>
-                  </div>
-                  <p className="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
-                    <FolderSync className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-                    Single-folder matching enabled: files download directly without creating duplicate nested folders.
-                  </p>
-                </div>
-
-                {/* Password-protected simulation checkbox */}
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700 dark:text-slate-300">
-                    <input
-                      type="checkbox"
-                      checked={isPasswordProtected}
-                      onChange={e => setIsPasswordProtected(e.target.checked)}
-                      className="rounded bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-0 cursor-pointer"
-                    />
-                    <Lock className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
-                    <span>Link requires password to unlock</span>
-                  </label>
-
-                  <div className="text-[11px] text-slate-500">
-                    Detected: <span className="font-mono text-slate-700 dark:text-slate-400">{selectedPreset.totalFiles} files</span> ({selectedPreset.totalSize})
-                  </div>
-                </div>
+              <div className="rounded-2xl bg-slate-50 dark:bg-slate-950 p-5 space-y-3 text-sm">
+                <p className="font-bold">{selectedPreset.title}</p>
+                <p>{selectedPreset.totalFiles} sample files · {selectedPreset.totalSize}</p>
+                <p className="break-all">Example destination · <code>{destPath}</code></p>
               </div>
 
               {/* Load Button */}
@@ -546,7 +447,7 @@ export const InteractiveAppSimulator: React.FC = () => {
                   className="px-8 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-xl shadow-blue-600/30 transition transform active:scale-95 flex items-center gap-2 cursor-pointer"
                 >
                   <Search className="w-4 h-4" />
-                  <span>🔍 Load Folders & Inspect Tree</span>
+                  <span>Load Folders & Inspect Tree</span>
                 </button>
               </div>
             </div>
@@ -584,11 +485,12 @@ export const InteractiveAppSimulator: React.FC = () => {
                     Deselect All
                   </button>
                   <button
+                    disabled={!selectedCount || isTransferring}
                     onClick={handleVerifyOnly}
                     className="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 transition cursor-pointer flex items-center gap-1"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    Verify Local Files
+                    Simulate verification
                   </button>
                 </div>
               </div>
@@ -609,7 +511,7 @@ export const InteractiveAppSimulator: React.FC = () => {
                   <span className="text-slate-300 dark:text-slate-600 text-[10px] select-none">•</span>
                   <span className="text-emerald-600 dark:text-emerald-400 text-[11px] flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
-                    Bypasses 20 GB full-archive download
+                    {formatSize(treeData.sizeBytes - selectedBytes)} left out
                   </span>
                 </div>
 
@@ -618,7 +520,7 @@ export const InteractiveAppSimulator: React.FC = () => {
                     onClick={() => setActiveStep(0)}
                     className="px-4 py-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition cursor-pointer"
                   >
-                    ← Back to Link
+                    ← Back to sample
                   </button>
                   <button
                     onClick={() => setActiveStep(2)}
@@ -667,9 +569,9 @@ export const InteractiveAppSimulator: React.FC = () => {
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">Integrity Check</span>
                   <div className="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>Verified OK</span>
+                    <span>{verified ? 'Sample matched' : 'Pending'}</span>
                   </div>
-                  <span className="text-[10px] text-slate-500">Cloud match 100%</span>
+                  <span className="text-[10px] text-slate-500">Simulation only</span>
                 </div>
               </div>
 
@@ -714,7 +616,7 @@ export const InteractiveAppSimulator: React.FC = () => {
                         className="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-600/30 transition flex items-center gap-2 cursor-pointer"
                       >
                         <Play className="w-4 h-4 fill-white" />
-                        <span>▶ Start Download</span>
+                        <span>Start simulation</span>
                       </button>
                     ) : (
                       <>
@@ -736,6 +638,7 @@ export const InteractiveAppSimulator: React.FC = () => {
                     )}
 
                     <button
+                      disabled={!selectedCount || isTransferring}
                       onClick={handleVerifyOnly}
                       className="px-3.5 py-2 rounded-xl text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/80 border border-indigo-200 dark:border-indigo-800/60 transition flex items-center gap-1.5 cursor-pointer"
                     >
@@ -745,7 +648,7 @@ export const InteractiveAppSimulator: React.FC = () => {
                   </div>
 
                   <span className="text-[11px] text-slate-500">
-                    HTTP Range Resumable Buffer: 4096 bytes rewind safety
+                    Demo runs in 20 seconds. Speed is illustrative.
                   </span>
                 </div>
               </div>
@@ -774,51 +677,6 @@ export const InteractiveAppSimulator: React.FC = () => {
             </div>
           )}
         </div>
-
-        {/* Password Dialog Modal Simulation */}
-        {showPasswordDialog && (
-          <div className="absolute inset-0 bg-slate-900/40 dark:bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 z-40">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-500 dark:text-amber-400">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white text-base">Password Protected Link</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">This Dropbox shared link requires a password to view.</p>
-                </div>
-              </div>
-
-              <div>
-                <input
-                  type="password"
-                  placeholder="Enter link password..."
-                  value={passwordInput}
-                  onChange={e => setPasswordInput(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-blue-500"
-                />
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  onClick={() => setShowPasswordDialog(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 dark:bg-slate-800 transition cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={() => {
-                    setShowPasswordDialog(false);
-                    handleLoadFolders();
-                  }}
-                  className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition cursor-pointer"
-                >
-                  Unlock & Inspect
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Animated Loading Dialog Simulation */}
         {isLoadingTree && (

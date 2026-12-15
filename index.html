@@ -57,11 +57,11 @@
           "@type": "SoftwareApplication",
           "@id": "https://outboxdownloader.com/#software",
           "name": "Outbox Downloader",
-          "operatingSystem": "Windows 10, Windows 11, macOS 11+",
+          "operatingSystem": "Windows 10, Windows 11, macOS 12+",
           "applicationCategory": "UtilitiesApplication",
-          "softwareVersion": "1.1.3",
+          "softwareVersion": "%RELEASE_VERSION%",
           "url": "https://outboxdownloader.com/",
-          "downloadUrl": "https://outboxdownloader.com/downloads/Outbox_Downloader_Windows_Setup_v1.1.3.exe",
+          "downloadUrl": "%WINDOWS_DOWNLOAD_URL%",
           "publisher": {
             "@id": "https://outboxdownloader.com/#organization"
           },
@@ -74,48 +74,7 @@
         {
           "@type": "FAQPage",
           "@id": "https://outboxdownloader.com/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Do I need a paid Dropbox subscription or cloud storage quota?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. Outbox works with any Dropbox account (including free Basic) and requires zero storage quota in your own Dropbox account. Files stream directly from the shared link to your local drive without taking up space in your personal cloud."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does the automatic pause and resume mechanism work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Outbox can resume many interrupted downloads using partial files and HTTP Range requests. Some transfers may restart."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does cryptographic verification check downloads?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Outbox offers optional integrity verification using file sizes and Dropbox content hashes when available."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Are my files, tokens, or links sent through any third-party servers?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "File contents are not routed through an Outbox-operated transfer proxy. The default sign-in flow passes a Dropbox authorization code through an Outbox website page. The app also contacts Outbox for updates and advertising and may contact advertising partners. See the Privacy Policy for details."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Which platforms and link formats are supported?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Outbox is available as a standalone executable for Windows 10/11, a native app for macOS, and can be run from source on Linux. It supports standard shared links (/scl/fo/..., /sh/...), team folders, and password-protected folders."
-              }
-            }
-          ]
+          "mainEntity": []
         }
       ]
     }
@@ -129,7 +88,6 @@
   <meta name='impact-site-verification' value='b4e2ab93-7a61-42f0-b13c-c5e1ee7de98f'>
   <!-- Apply saved or system theme before first paint to prevent flash of wrong theme -->
   <script>
-    document.documentElement.classList.add('js');
     (function () {
       try {
         var saved = localStorage.getItem('outbox_theme');
@@ -144,41 +102,21 @@
       } catch (e) {}
     })();
   </script>
-  <!-- Hide static SEO fallback when JS is enabled to prevent FOUC before React mounts -->
-  <style>
-    html.js #static-fallback { display: none; }
-    html.dark body { background-color: #060913; }
-  </style>
-  <!-- Google Auto Ads Preloader (Activates if publisher ID is saved in localStorage and script is not already injected) -->
-  <script>
-    (function () {
-      if (document.querySelector('script[src*="googlesyndication.com"]')) return;
-      var pubId = localStorage.getItem('outbox_adsense_client_id');
-      if (pubId && pubId.trim().startsWith('ca-pub-')) {
-        var s = document.createElement('script');
-        s.async = true;
-        s.crossOrigin = 'anonymous';
-        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + pubId.trim();
-        document.head.appendChild(s);
-      }
-    })();
-  </script>
+  <style>html.dark body { background-color: #060913; }</style>
 </head>
 
 <body
   class="bg-slate-50 dark:bg-[#060913] text-slate-900 dark:text-slate-100 antialiased font-sans selection:bg-blue-600 selection:text-white">
-  <div id="root">
-    <main id="static-fallback">
-      <h1>Outbox Downloader — Selective Dropbox Downloader &amp; Folder Extractor</h1>
-      <p>Free ($0 USD) desktop utility for Windows 10/11 and macOS 11+ engineered for selective downloads with resume support and optional integrity checks from Dropbox shared links.</p>
-      <nav aria-label="Site links">
-        <a href="/about.html">About Us</a>
-        <a href="/contact.html">Contact Us</a>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms of Service</a>
-      </nav>
-    </main>
-  </div>
+  <noscript>
+    <style>.requires-js, #root button, #root form { display: none !important; }</style>
+    <p style="padding: 1rem; text-align: center">
+      Enable JavaScript to use the simulator and contact form.
+      <a style="text-decoration: underline" href="/guide.html">Read the transfer guide</a> or download Outbox for
+      <a style="text-decoration: underline" href="%WINDOWS_DOWNLOAD_URL%">Windows</a> or
+      <a style="text-decoration: underline" href="%MAC_DOWNLOAD_URL%">macOS</a>.
+    </p>
+  </noscript>
+  <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

@@ -7,7 +7,7 @@ export const HowItWorks: React.FC = () => {
       num: '01',
       title: 'Link & Connect',
       tag: 'Step 1',
-      description: 'Sign in with 1 click directly through your browser. Paste any public, team, or password-protected shared folder link.',
+      description: 'Connect Dropbox in your browser. In the desktop app, paste a shared folder link you have permission to download.',
       details: [
         'Single unified link input with auto-password prompt',
         'Direct destination matching to prevent duplicate folders',
@@ -25,7 +25,7 @@ export const HowItWorks: React.FC = () => {
       details: [
         'Expandable folder trees with instant search/filter',
         'Recursive checkbox propagation and byte counters',
-        'Bypass massive 20 GB / 10,000 file zip limits',
+        'Download individual files without unpacking a ZIP',
       ],
       icon: <CheckSquare className="w-6 h-6 text-sky-400" />,
       color: 'from-sky-500/20 to-blue-500/10',

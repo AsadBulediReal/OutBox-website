@@ -3,7 +3,7 @@ export interface FileNode {
   name: string;
   type: 'folder' | 'file';
   sizeBytes: number;
-  sizeFormatted: string;
+  sizeFormatted?: string;
   path: string;
   extension?: string;
   selected?: boolean;
@@ -15,26 +15,39 @@ export interface PresetProject {
   id: string;
   title: string;
   badge: string;
-  url: string;
   totalSize: string;
   totalFiles: number;
   rootFolder: FileNode;
 }
 
-export const PRESET_PROJECTS: PresetProject[] = [
+export function formatSize(bytes: number) {
+  return bytes >= 2 ** 30
+    ? (bytes / 2 ** 30).toFixed(2) + ' GiB'
+    : (bytes / 2 ** 20).toFixed(1) + ' MiB';
+}
+
+// Derive folder totals and checked states from the selectable files in the demo.
+function prepareFolder(node: FileNode): number {
+  let files = 1;
+  if (node.children) {
+    files = node.children.reduce((sum, child) => sum + prepareFolder(child), 0);
+    node.sizeBytes = node.children.reduce((sum, child) => sum + child.sizeBytes, 0);
+    node.selected = node.children.every(child => child.selected);
+  }
+  node.sizeFormatted = formatSize(node.sizeBytes);
+  return files;
+}
+
+const samples: Omit<PresetProject, 'totalSize' | 'totalFiles'>[] = [
   {
     id: 'cinema',
     title: '4K Cinema Reel — Commercial Shoot (2026)',
     badge: 'Video Production',
-    url: 'https://www.dropbox.com/scl/fo/cinema-reel-2026-pro/h?rlkey=9x8a7b6c5d4e3f2g1',
-    totalSize: '84.6 GB',
-    totalFiles: 18,
     rootFolder: {
       id: 'root-1',
       name: 'Cinema_Reel_2026_4K',
       type: 'folder',
-      sizeBytes: 90841285000,
-      sizeFormatted: '84.6 GB',
+      sizeBytes: 0,
       path: '/Cinema_Reel_2026_4K',
       selected: true,
       expanded: true,
@@ -43,8 +56,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'f-raw',
           name: '01_RED_RAW_Footage',
           type: 'folder',
-          sizeBytes: 68719476736,
-          sizeFormatted: '64.0 GB',
+          sizeBytes: 0,
           path: '/Cinema_Reel_2026_4K/01_RED_RAW_Footage',
           selected: true,
           expanded: true,
@@ -55,7 +67,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'R3D',
               sizeBytes: 17179869184,
-              sizeFormatted: '16.0 GB',
               path: '/Cinema_Reel_2026_4K/01_RED_RAW_Footage/A001_C001_1117_001.R3D',
               selected: true,
             },
@@ -65,7 +76,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'R3D',
               sizeBytes: 25769803776,
-              sizeFormatted: '24.0 GB',
               path: '/Cinema_Reel_2026_4K/01_RED_RAW_Footage/A001_C002_1117_001.R3D',
               selected: true,
             },
@@ -75,7 +85,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'R3D',
               sizeBytes: 25769803776,
-              sizeFormatted: '24.0 GB',
               path: '/Cinema_Reel_2026_4K/01_RED_RAW_Footage/A002_C001_1117_001.R3D',
               selected: false,
             },
@@ -85,8 +94,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'f-proxies',
           name: '02_ProRes_Proxies',
           type: 'folder',
-          sizeBytes: 8589934592,
-          sizeFormatted: '8.0 GB',
+          sizeBytes: 0,
           path: '/Cinema_Reel_2026_4K/02_ProRes_Proxies',
           selected: true,
           expanded: false,
@@ -97,7 +105,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'mov',
               sizeBytes: 2147483648,
-              sizeFormatted: '2.0 GB',
               path: '/Cinema_Reel_2026_4K/02_ProRes_Proxies/Proxy_A001_C001.mov',
               selected: true,
             },
@@ -107,7 +114,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'mov',
               sizeBytes: 3221225472,
-              sizeFormatted: '3.0 GB',
               path: '/Cinema_Reel_2026_4K/02_ProRes_Proxies/Proxy_A001_C002.mov',
               selected: true,
             },
@@ -117,7 +123,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'mov',
               sizeBytes: 3221225472,
-              sizeFormatted: '3.0 GB',
               path: '/Cinema_Reel_2026_4K/02_ProRes_Proxies/Proxy_A002_C001.mov',
               selected: true,
             },
@@ -127,8 +132,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'f-audio',
           name: '03_MultiTrack_Audio',
           type: 'folder',
-          sizeBytes: 2359296000,
-          sizeFormatted: '2.2 GB',
+          sizeBytes: 0,
           path: '/Cinema_Reel_2026_4K/03_MultiTrack_Audio',
           selected: true,
           expanded: false,
@@ -139,7 +143,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'wav',
               sizeBytes: 820000000,
-              sizeFormatted: '782 MB',
               path: '/Cinema_Reel_2026_4K/03_MultiTrack_Audio/Boom_Mic_Take01.wav',
               selected: true,
             },
@@ -149,7 +152,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'wav',
               sizeBytes: 760000000,
-              sizeFormatted: '724 MB',
               path: '/Cinema_Reel_2026_4K/03_MultiTrack_Audio/Lavalier_TalentA_Take01.wav',
               selected: true,
             },
@@ -159,7 +161,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'wav',
               sizeBytes: 779296000,
-              sizeFormatted: '743 MB',
               path: '/Cinema_Reel_2026_4K/03_MultiTrack_Audio/Lavalier_TalentB_Take01.wav',
               selected: true,
             },
@@ -169,8 +170,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'f-docs',
           name: '04_CallSheets_&_EDL',
           type: 'folder',
-          sizeBytes: 42000000,
-          sizeFormatted: '40.0 MB',
+          sizeBytes: 0,
           path: '/Cinema_Reel_2026_4K/04_CallSheets_&_EDL',
           selected: true,
           expanded: false,
@@ -181,7 +181,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'pdf',
               sizeBytes: 15728640,
-              sizeFormatted: '15.0 MB',
               path: '/Cinema_Reel_2026_4K/04_CallSheets_&_EDL/ShotList_Day01_Final.pdf',
               selected: true,
             },
@@ -191,7 +190,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'xml',
               sizeBytes: 26271360,
-              sizeFormatted: '25.0 MB',
               path: '/Cinema_Reel_2026_4K/04_CallSheets_&_EDL/Master_Timeline_Edit.xml',
               selected: true,
             },
@@ -204,15 +202,11 @@ export const PRESET_PROJECTS: PresetProject[] = [
     id: 'photos',
     title: 'High-Res Studio Photoshoot RAW (Sony ARW)',
     badge: 'Photography',
-    url: 'https://www.dropbox.com/scl/fo/studio-session-nov2026/h?rlkey=2b3c4d5e6f7g8h9',
-    totalSize: '24.2 GB',
-    totalFiles: 340,
     rootFolder: {
       id: 'root-2',
       name: 'Studio_Fashion_Editorial_RAW',
       type: 'folder',
-      sizeBytes: 25983582208,
-      sizeFormatted: '24.2 GB',
+      sizeBytes: 0,
       path: '/Studio_Fashion_Editorial_RAW',
       selected: true,
       expanded: true,
@@ -221,8 +215,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'p-selects',
           name: 'Client_Selects_5Star',
           type: 'folder',
-          sizeBytes: 4831838208,
-          sizeFormatted: '4.5 GB',
+          sizeBytes: 0,
           path: '/Studio_Fashion_Editorial_RAW/Client_Selects_5Star',
           selected: true,
           expanded: true,
@@ -233,7 +226,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'ARW',
               sizeBytes: 67108864,
-              sizeFormatted: '64 MB',
               path: '/Studio_Fashion_Editorial_RAW/Client_Selects_5Star/DSC09412_Look1_Hero.ARW',
               selected: true,
             },
@@ -243,7 +235,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'ARW',
               sizeBytes: 67108864,
-              sizeFormatted: '64 MB',
               path: '/Studio_Fashion_Editorial_RAW/Client_Selects_5Star/DSC09413_Look1_CloseUp.ARW',
               selected: true,
             },
@@ -253,7 +244,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'ARW',
               sizeBytes: 67108864,
-              sizeFormatted: '64 MB',
               path: '/Studio_Fashion_Editorial_RAW/Client_Selects_5Star/DSC09455_Look2_Movement.ARW',
               selected: true,
             },
@@ -261,10 +251,9 @@ export const PRESET_PROJECTS: PresetProject[] = [
         },
         {
           id: 'p-all',
-          name: 'Unedited_Camera_Roll (337 Files)',
+          name: 'Unedited_Camera_Roll',
           type: 'folder',
-          sizeBytes: 21151744000,
-          sizeFormatted: '19.7 GB',
+          sizeBytes: 0,
           path: '/Studio_Fashion_Editorial_RAW/Unedited_Camera_Roll',
           selected: false,
           expanded: false,
@@ -275,7 +264,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'ARW',
               sizeBytes: 67108864,
-              sizeFormatted: '64 MB',
               path: '/Studio_Fashion_Editorial_RAW/Unedited_Camera_Roll/DSC09001_RollA.ARW',
               selected: false,
             },
@@ -288,15 +276,11 @@ export const PRESET_PROJECTS: PresetProject[] = [
     id: 'blender',
     title: 'Cyberpunk Game Environment (Blender + Unreal 5)',
     badge: '3D & Gaming',
-    url: 'https://www.dropbox.com/scl/fo/unreal-cyberpunk-pack/h?rlkey=5f6e7d8c9b0a1',
-    totalSize: '16.5 GB',
-    totalFiles: 82,
     rootFolder: {
       id: 'root-3',
       name: 'Cyberpunk_City_Environment_UE5',
       type: 'folder',
-      sizeBytes: 17716740096,
-      sizeFormatted: '16.5 GB',
+      sizeBytes: 0,
       path: '/Cyberpunk_City_Environment_UE5',
       selected: true,
       expanded: true,
@@ -305,8 +289,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'b-textures',
           name: '4K_PBR_Textures',
           type: 'folder',
-          sizeBytes: 11811160064,
-          sizeFormatted: '11.0 GB',
+          sizeBytes: 0,
           path: '/Cyberpunk_City_Environment_UE5/4K_PBR_Textures',
           selected: true,
           expanded: true,
@@ -317,7 +300,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'exr',
               sizeBytes: 268435456,
-              sizeFormatted: '256 MB',
               path: '/Cyberpunk_City_Environment_UE5/4K_PBR_Textures/NeonSign_Albedo_4K.exr',
               selected: true,
             },
@@ -327,7 +309,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'png',
               sizeBytes: 134217728,
-              sizeFormatted: '128 MB',
               path: '/Cyberpunk_City_Environment_UE5/4K_PBR_Textures/WetAsphalt_Normal_4K.png',
               selected: true,
             },
@@ -337,8 +318,7 @@ export const PRESET_PROJECTS: PresetProject[] = [
           id: 'b-models',
           name: 'Meshes_FBX',
           type: 'folder',
-          sizeBytes: 4294967296,
-          sizeFormatted: '4.0 GB',
+          sizeBytes: 0,
           path: '/Cyberpunk_City_Environment_UE5/Meshes_FBX',
           selected: true,
           expanded: false,
@@ -349,7 +329,6 @@ export const PRESET_PROJECTS: PresetProject[] = [
               type: 'file',
               extension: 'fbx',
               sizeBytes: 524288000,
-              sizeFormatted: '500 MB',
               path: '/Cyberpunk_City_Environment_UE5/Meshes_FBX/HoverCar_Chassis_LOD0.fbx',
               selected: true,
             },
@@ -359,6 +338,11 @@ export const PRESET_PROJECTS: PresetProject[] = [
     },
   },
 ];
+
+export const PRESET_PROJECTS: PresetProject[] = samples.map(sample => {
+  const totalFiles = prepareFolder(sample.rootFolder);
+  return { ...sample, totalFiles, totalSize: formatSize(sample.rootFolder.sizeBytes) };
+});
 
 export interface FeatureItem {
   icon: string;
@@ -374,7 +358,7 @@ export const FEATURES: FeatureItem[] = [
     title: 'Selective File Explorer',
     subtitle: 'Selective Tree Download',
     description: 'Browse remote directory trees and pick individual files or subfolders with accurate byte counters before initiating transfers.',
-    highlight: 'Zero wasted disk space',
+    highlight: 'Review the selected size',
   },
   {
     icon: 'RotateCcw',
@@ -415,74 +399,24 @@ export const FEATURES: FeatureItem[] = [
 
 export const COMPARISONS = [
   {
-    feature: 'Download from Shared Links',
-    outbox: true,
-    dropboxWeb: true,
-    officialClient: '(No link support)',
-    rclone: '(Complex config)',
+    task: 'Save one PDF from a link',
+    method: 'Dropbox in a browser',
+    reason: 'Open the preview and use Download if the owner allows it. A one-off file usually needs no extra software.',
   },
   {
-    feature: 'No Account Storage Quota Consumed',
-    outbox: true,
-    dropboxWeb: true,
-    officialClient: '(Blocks if quota full)',
-    rclone: true,
+    task: 'Collect selected files from several subfolders',
+    method: 'Outbox Downloader',
+    reason: 'Choose the files together in the tree and check the total before starting. You get a local copy. Later edits by the sender require another download.',
   },
   {
-    feature: 'Selective Multi-Folder Hierarchy Selection',
-    outbox: true,
-    dropboxWeb: '(All-or-one only)',
-    officialClient: '(Requires cloud sync)',
-    rclone: '(CLI flags only)',
+    task: 'Keep a working folder up to date',
+    method: 'Dropbox desktop sync',
+    reason: 'For a folder in your account, use sync when you want changes to follow you across devices. Check which files are available offline before traveling.',
   },
   {
-    feature: 'Bypasses 20 GB & 10,000 File Limits',
-    outbox: true,
-    dropboxWeb: '(Hard limit error)',
-    officialClient: true,
-    rclone: true,
-  },
-  {
-    feature: 'No Zip File Extraction Needed',
-    outbox: true,
-    dropboxWeb: '(Forces massive .zip)',
-    officialClient: true,
-    rclone: true,
-  },
-  {
-    feature: 'Reliable Pause & Byte-Level Resume',
-    outbox: true,
-    dropboxWeb: '(Restarts from 0%)',
-    officialClient: true,
-    rclone: true,
-  },
-  {
-    feature: 'Smart Skip Existing / Already Downloaded Files',
-    outbox: true,
-    dropboxWeb: '(Re-downloads all)',
-    officialClient: true,
-    rclone: '(Requires flags)',
-  },
-  {
-    feature: 'Download Directly to Any Drive (External / NAS)',
-    outbox: true,
-    dropboxWeb: '(Caches to C: Temp)',
-    officialClient: '(Locked to Dropbox path)',
-    rclone: true,
-  },
-  {
-    feature: 'Optional File Integrity Check',
-    outbox: true,
-    dropboxWeb: '(No verification)',
-    officialClient: '(No manual repair)',
-    rclone: '(Manual scripting)',
-  },
-  {
-    feature: 'Visual GUI with Live Transfer Telemetry & Logs',
-    outbox: true,
-    dropboxWeb: '(Basic browser bar)',
-    officialClient: '(Tray icon only)',
-    rclone: '(Terminal only)',
+    task: 'Repeat the same job on a schedule',
+    method: 'A command-line tool such as rclone',
+    reason: 'For storage you control, a script can reuse the same source, destination and filters. Test your selection on a small folder first.',
   },
 ];
 

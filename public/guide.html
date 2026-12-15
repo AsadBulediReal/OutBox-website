@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planning a selective Dropbox download | Outbox guide</title>
+  <meta name="description" content="Practice selecting video proxies, estimate transfer time and disk space, and diagnose access, resume and verification problems in Outbox Downloader.">
+  <link rel="canonical" href="https://outboxdownloader.com/guide.html">
+  <link rel="icon" href="/outbox_icon.svg">
+  <style>
+    :root { color-scheme: light dark; --bg: #f8fafc; --paper: white; --ink: #172033; --link: #174db8; --rule: #d5dfef; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #060913; --paper: #101a2e; --ink: #e3ecff; --link: #90c4ff; --rule: #2f405e; }
+    }
+    body { margin: auto; max-width: 48rem; padding: 0 1.25rem; font: 1.0625rem/1.7 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+    nav, footer { display: flex; gap: 1rem; flex-wrap: wrap; padding: 1.25rem 0; font-size: .93rem; }
+    nav { border-bottom: 1px solid var(--rule); }
+    nav a:first-child { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: inherit; text-decoration: none; font-weight: 750; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 2.5rem 0 1rem; }
+    h2 { margin-top: 2.5rem; }
+    li { margin: .65rem 0; }
+    code { overflow-wrap: anywhere; }
+    form { padding: 1.25rem; border: 1px solid var(--rule); background: var(--paper); border-radius: 1rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 1rem; }
+    label { font-weight: 600; font-size: .92rem; }
+    input { display: block; box-sizing: border-box; width: 100%; font: inherit; color: inherit; margin-top: .5rem; background: var(--bg); border: 1px solid var(--rule); padding: .75rem; border-radius: .5rem; }
+    output { grid-column: 1/-1; color: var(--link); font-weight: 700; }
+    footer { margin-top: 3rem; border-top: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+  <nav aria-label="Site">
+    <a href="/"><img src="/outbox_icon.svg" width="28" height="28" alt=""> Outbox Downloader</a>
+    <a href="/#simulator">Simulator</a>
+    <a href="/#quickstart">Install</a>
+    <a href="/contact.html">Support</a>
+  </nav>
+  <main>
+    <h1>Plan a selective Dropbox download</h1>
+    <p>A video editor sends you a folder containing camera originals, smaller editing copies called proxies, audio and project notes. You need to review three takes on a laptop with 12 GiB free. Which files will fit?</p>
+    <h2>Try the three-file selection</h2>
+    <ol>
+      <li>Open the <a href="/#simulator">Outbox simulator</a>, choose <strong>Video Production</strong> and click <strong>Load Folders &amp; Inspect Tree</strong>. The exercise uses built-in samples and needs no account.</li>
+      <li>Click <strong>Deselect All</strong> to clear the starting selection, including files in collapsed folders. Select the box beside <code>02_ProRes_Proxies</code>. Expand that folder to check the three MOV files.</li>
+      <li>Read the selected total. The clips are 2, 3 and 3 GiB, so they take 8 GiB together. The first camera original alone is 16 GiB. If you see more than 8 GiB selected, clear the search field and look for another checked folder.</li>
+      <li>Choose <strong>Proceed to Transfers</strong> and start the simulation. Pause midway and resume. The demo compresses the run into 20 seconds. Use your measured speed below for a real estimate.</li>
+    </ol>
+    <p>Proxies work for reviewing a cut. Before exporting a final master, ask the editor which camera originals and separate audio tracks the timeline references. Keep the folder names intact so the editor can reconnect the files.</p>
+    <h2 id="estimate">Estimate transfer time and disk space</h2>
+    <p>Enter the selected size and space on the destination drive in GiB. Use a sustained download speed in megabits per second. If your transfer window reports MB/s, multiply that number by eight.</p>
+    <form id="estimate-form">
+      <label>Selected size (GiB)<input id="size" type="number" min="0" step="any" required value="8"></label>
+      <label>Speed (Mbps)<input id="speed" type="number" min="0" step="any" required value="50"></label>
+      <label>Free space (GiB)<input id="free" type="number" min="0" step="any" required value="12"></label>
+      <output for="size speed free" aria-live="polite"></output>
+    </form>
+    <noscript>Enable JavaScript to recalculate. The example takes about 23 minutes and leaves 4 GiB free.</noscript>
+    <p>For the example, 8 GiB × 1,073,741,824 bytes × 8 bits divided by 50,000,000 bits per second gives about 1,374 seconds. Allow extra time for small files, retries and verification. The space estimate assumes a fresh copy. Leave room for temporary files and other work on the drive.</p>
+    <h2>Move from the sample to your own project</h2>
+    <p>Open the link in Dropbox first. Check that you can download a file with the account you intend to use. In the <a href="/#quickstart">desktop app</a>, connect that account, paste the full shared folder link and choose a local destination. Try one small file first. Find it on disk and confirm the path before starting the larger batch.</p>
+    <h2 id="troubleshooting">Troubleshoot by symptom</h2>
+    <h3>The link previews, but Download is disabled</h3>
+    <p>The owner can allow previews while restricting downloads. Ask the sender to check <a href="https://help.dropbox.com/share/set-link-permissions">Dropbox link permissions</a> or send an updated link if it expired. Outbox still needs permission to read the files.</p>
+    <h3>A transfer stopped when the drive disconnected</h3>
+    <p>Reconnect the drive and check its path and free space. A drive that was D: yesterday may have a different letter today. Keep partial files in place and select the same destination and source again. Some downloads can resume. If the source changed, plan for a fresh copy of that file.</p>
+    <h3>Verification reports a mismatch</h3>
+    <p>Check the relative folder path as well as the filename. Two folders can each contain a file called <code>final.mov</code>. Ask whether the sender replaced the file during the transfer. Preserve any local edits and download just the affected file to an empty folder. Run verification again. A matching size alone cannot confirm that every byte matches.</p>
+    <p>If the problem repeats, <a href="/contact.html">contact support</a> with your operating system, Outbox version, the step that failed and the error text. Remove private paths, shared links, passwords and authorization codes.</p>
+  </main>
+  <footer>
+    <a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+  </footer>
+  <script>
+    const form = document.querySelector('#estimate-form')
+    const result = form.querySelector('output')
+    function estimate() {
+      const size = form.querySelector('#size').valueAsNumber
+      const speed = form.querySelector('#speed').valueAsNumber
+      const free = form.querySelector('#free').valueAsNumber
+      const seconds = size * 2 ** 30 * 8 / (speed * 1e6)
+      if (!(free >= 0 && size > 0 && speed > 0 && Number.isFinite(seconds))) {
+        result.value = 'Enter a positive size and speed, and zero or more GiB of free space.'
+        return
+      }
+      const time = seconds < 60 ? Math.ceil(seconds) + ' sec' : Math.ceil(seconds / 60) + ' min'
+      const space = Math.abs(free - size).toLocaleString('en', {maximumFractionDigits: 3})
+      result.value = 'About ' + time + ' · ' + (free < size ? space + ' GiB short' : space + ' GiB left')
+    }
+    form.addEventListener('submit', event => event.preventDefault())
+    form.addEventListener('input', estimate)
+    estimate()
+  </script>
+</body>
+</html>

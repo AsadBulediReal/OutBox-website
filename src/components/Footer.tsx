@@ -50,9 +50,10 @@ export const Footer: React.FC = () => {
             <p className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">Product</p>
             <ul className="space-y-2 text-xs">
               <li><a href="#simulator" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Interactive Simulator</a></li>
+              <li><a href="/guide.html" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Transfer Guide & Calculator</a></li>
               <li><a href="#features" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Features</a></li>
               <li><a href="#how-it-works" className="hover:text-blue-600 dark:hover:text-blue-400 transition">How It Works</a></li>
-              <li><a href="#comparison" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Comparison Matrix</a></li>
+              <li><a href="#comparison" className="hover:text-blue-600 dark:hover:text-blue-400 transition">Compare Download Options</a></li>
               <li><a href="#faq" className="hover:text-blue-600 dark:hover:text-blue-400 transition">FAQ</a></li>
             </ul>
           </div>

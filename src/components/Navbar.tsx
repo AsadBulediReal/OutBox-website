@@ -10,15 +10,13 @@ import {
 } from 'lucide-react';
 
 interface NavbarProps {
-  darkMode: boolean;
-  setDarkMode: (val: boolean) => void;
+  onToggleTheme: () => void;
   onOpenDownload: () => void;
   onScrollToSimulator: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  darkMode,
-  setDarkMode,
+  onToggleTheme,
   onOpenDownload,
   onScrollToSimulator,
 }) => {
@@ -34,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { href: '#features', label: 'Features' },
     { href: '#how-it-works', label: 'How It Works' },
     { href: '#comparison', label: 'Comparison' },
-    { href: '#about', label: 'About Us' },
+    { href: '/guide.html', label: 'Transfer Guide' },
     { href: '#quickstart', label: 'Setup' },
     { href: '#faq', label: 'FAQ' },
     { href: '#contact', label: 'Contact Us' },
@@ -83,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a href="#how-it-works" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap">How It Works</a>
           <a href="#comparison" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap">Comparison</a>
           <a href="#quickstart" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap">Setup</a>
-          <a href="#about" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap">About Us</a>
+          <a href="/guide.html" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap">Guide</a>
           <a href="#faq" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap">FAQ</a>
           <a
             href="#contact"
@@ -98,16 +96,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Theme Toggle Button */}
           <button
-            onClick={() => setDarkMode(!darkMode)}
+            onClick={onToggleTheme}
             className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition cursor-pointer"
-            title={darkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            title="Toggle theme"
             aria-label="Toggle Theme"
           >
-            {darkMode ? (
-              <Sun className="w-4 h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-700" />
-            )}
+            <Sun className="hidden dark:block w-4 h-4 text-amber-400" />
+            <Moon className="dark:hidden w-4 h-4 text-slate-700" />
           </button>
 
           {/* Download CTA */}

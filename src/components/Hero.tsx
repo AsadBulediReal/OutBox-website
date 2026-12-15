@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onScrollToSimulator 
 
           {/* Subtitle */}
           <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-            Stop downloading 100+ GB <code className="text-blue-700 bg-blue-100/70 border border-blue-200 dark:text-blue-300 dark:bg-blue-950/80 dark:border-blue-800/60 px-2 py-0.5 rounded text-sm font-mono">.zip</code> archives that fail halfway. Outbox Downloader lets you browse shared folders, pick only the files you need, and download them with resume support and optional integrity checks.
+            Outbox Downloader lets you browse a shared Dropbox folder and save selected files directly to your computer. You can resume many interrupted transfers and check the files after download.
           </p>
 
           {/* Primary Action Buttons */}
@@ -68,43 +68,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onScrollToSimulator 
 
           {/* Small Trust Line */}
           <div className="mt-4 flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <span>Free & Clean</span>
+            <span>Free desktop app</span>
             <span>•</span>
             <span>Windows 10/11 & macOS Native</span>
             <span>•</span>
             <span>No Dropbox Storage Quota Consumed</span>
           </div>
 
-          {/* Stats Bar */}
-          <div className="mt-14 w-full grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/90 shadow-xl dark:shadow-black/50 transition-colors">
-            <div className="flex flex-col items-center justify-center p-3 text-center">
-              <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-extrabold text-2xl sm:text-3xl font-mono">
-                0 <span className="text-base font-sans font-semibold text-slate-400">GB</span>
-              </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">Wasted Disk Bandwidth</span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center p-3 text-center border-l border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-extrabold text-2xl sm:text-3xl font-mono">
-                100<span className="text-base font-sans font-semibold text-slate-400">%</span>
-              </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">Optional Integrity Checks</span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center p-3 text-center md:border-l border-t md:border-t-0 border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-1.5 text-sky-600 dark:text-sky-400 font-extrabold text-2xl sm:text-3xl font-mono">
-                3 <span className="text-base font-sans font-semibold text-slate-400">Steps</span>
-              </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">Guided Link Workflow</span>
-            </div>
-
-            <div className="flex flex-col items-center justify-center p-3 text-center border-l md:border-l border-t md:border-t-0 border-slate-200 dark:border-slate-800">
-              <div className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-extrabold text-2xl sm:text-3xl font-mono">
-                0 <span className="text-base font-sans font-semibold text-slate-400">Cap</span>
-              </div>
-              <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">Bypasses Server Zip Limits</span>
-            </div>
-          </div>
+          <p className="mt-8 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Need just the editing copies from a video shoot?{' '}
+            <a href="/guide.html" className="font-semibold text-blue-700 dark:text-blue-300 underline underline-offset-4">
+              See the worked example and estimate download time
+            </a>
+          </p>
         </div>
       </div>
     </section>

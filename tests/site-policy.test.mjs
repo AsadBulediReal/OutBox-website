@@ -1,15 +1,67 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
-const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const vite = await createServer({
+  cacheDir: 'node_modules/.vite-site-policy',
+  server: { middlewareMode: true, hmr: false },
+  optimizeDeps: { noDiscovery: true },
+  appType: 'custom',
+});
 after(() => vite.close());
 const { Footer } = await vite.ssrLoadModule('/src/components/Footer.tsx');
 const { DownloadModal } = await vite.ssrLoadModule('/src/components/DownloadModal.tsx');
-const { FAQS } = await vite.ssrLoadModule('/src/data/mockData.ts');
+const { FAQS, PRESET_PROJECTS } = await vite.ssrLoadModule('/src/data/mockData.ts');
 const { AboutSection } = await vite.ssrLoadModule('/src/components/AboutSection.tsx');
+const { App } = await vite.ssrLoadModule('/src/App.tsx');
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+
+test('homepage exposes help and release information without a client render', async () => {
+  const html = renderToStaticMarkup(React.createElement(App));
+  assert.match(html, /href="\/guide\.html"/);
+  assert.doesNotMatch(html, /data-ad-slot|data-ad-client|type="password"|static-fallback/);
+  assert.equal((html.match(/<details name="faq"/g) || []).length, FAQS.length);
+  const release = JSON.parse(read('public/releaseInfo.json'));
+  assert.ok(html.includes(release.winSha256));
+  const page = await vite.transformIndexHtml('/', read('index.html'));
+  const graph = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+  const software = graph.find(item => item['@type'] === 'SoftwareApplication');
+  assert.equal(software.softwareVersion, release.version);
+  assert.equal(software.downloadUrl, release.winDownloadUrl);
+  assert.ok(page.includes(release.macDownloadUrl));
+  assert.equal(graph.find(item => item['@type'] === 'FAQPage').mainEntity.length, FAQS.length);
+});
+
+test('the transfer guide matches the simulator and is listed in the sitemap', () => {
+  const folder = PRESET_PROJECTS[0].rootFolder.children.find(item => item.name === '02_ProRes_Proxies');
+  assert.equal(folder.children.length, 3);
+  assert.equal(folder.sizeBytes, 8 * 2 ** 30);
+  assert.match(read('public/guide.html'), /02_ProRes_Proxies/);
+  assert.match(read('public/sitemap.xml'), /outboxdownloader\.com\/guide\.html/);
+});
+
+test('the transfer calculator handles free space, a shortfall and invalid input', () => {
+  const fields = { '#size': {valueAsNumber: 8}, '#speed': {valueAsNumber: 50}, '#free': {valueAsNumber: 12}, output: {} };
+  const handlers = {};
+  const form = {
+    querySelector: key => fields[key],
+    addEventListener: (key, fn) => { handlers[key] = fn; },
+  };
+  const script = read('public/guide.html').match(/<script>([\s\S]*?)<\/script>/)[1];
+  runInNewContext(script, { document: {querySelector: () => form} });
+  assert.equal(fields.output.value, 'About 23 min · 4 GiB left');
+  fields['#free'].valueAsNumber = 6;
+  handlers.input();
+  assert.match(fields.output.value, /2 GiB short/);
+  fields['#speed'].valueAsNumber = 0;
+  handlers.input();
+  assert.match(fields.output.value, /positive size and speed/);
+});
 
 test('footer links visitors to the published privacy policy and terms', () => {
   const html = renderToStaticMarkup(React.createElement(Footer));

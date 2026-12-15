@@ -44,7 +44,7 @@ const FAQ_ENTRIES = [
   {
     question: 'Which platforms and link formats are supported?',
     answer:
-      'Windows 10/11 (.exe), macOS 11+ (.dmg), and Linux from source. Supports standard shared links (/scl/fo/..., /sh/...), team folders, and password-protected folders.',
+      'Windows 10/11 (.exe), macOS 12+ (.dmg), and Linux from source. Supports standard shared links (/scl/fo/..., /sh/...), team folders, and password-protected folders.',
   },
 ];
 
@@ -87,7 +87,7 @@ export function registerOutboxWebMcpTools(onOpenDownload?: () => void): () => vo
                 price: '0 USD (Free)',
                 version: releaseInfo.version,
                 releaseDate: releaseInfo.releaseDate,
-                platforms: ['Windows 10/11 (.exe)', 'macOS 11+ (.dmg)', 'Linux (source)'],
+                platforms: ['Windows 10/11 (.exe)', 'macOS 12+ (.dmg)', 'Linux (source)'],
                 windowsDownloadUrl: releaseInfo.winDownloadUrl,
                 macDownloadUrl: releaseInfo.macDownloadUrl,
                 website: 'https://outboxdownloader.com',
