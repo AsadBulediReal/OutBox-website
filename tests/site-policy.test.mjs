@@ -15,6 +15,8 @@ const vite = await createServer({
 after(() => vite.close());
 const { Footer } = await vite.ssrLoadModule('/src/components/Footer.tsx');
 const { DownloadModal } = await vite.ssrLoadModule('/src/components/DownloadModal.tsx');
+const { InstallerDetails } = await vite.ssrLoadModule('/src/components/InstallerDetails.tsx');
+const { QuickStartTabs } = await vite.ssrLoadModule('/src/components/QuickStartTabs.tsx');
 const { FAQS, PRESET_PROJECTS } = await vite.ssrLoadModule('/src/data/mockData.ts');
 const { AboutSection } = await vite.ssrLoadModule('/src/components/AboutSection.tsx');
 const { App } = await vite.ssrLoadModule('/src/App.tsx');
@@ -86,7 +88,44 @@ test('each download dialog shows the matching published digest without a latest-
     assert.ok(!html.includes(os === 'win' ? release.macSha256 : release.winSha256));
     assert.ok(html.includes(release.releaseDate));
     assert.match(html, os === 'win' ? /Get-FileHash/ : /shasum -a 256/);
+    if (os === 'mac') assert.doesNotMatch(html, /SmartScreen|Unknown publisher/);
     assert.doesNotMatch(html, /releases\/latest/);
+  }
+});
+
+test('both Windows download surfaces show the checksum before expanding installation help', () => {
+  const release = JSON.parse(read('public/releaseInfo.json'));
+  assert.match(release.winSha256, /^[a-f0-9]{64}$/i);
+  for (const component of [QuickStartTabs, DownloadModal]) {
+    const html = renderToStaticMarkup(React.createElement(component, { isOpen: true, onClose() {} }));
+    const [visible, help] = html.split('<details');
+    assert.ok(visible.includes('v' + release.version));
+    assert.ok(visible.includes(release.winSizeFormatted));
+    assert.match(visible, /Windows 10\s*\/\s*11 \(64-bit\)/);
+    assert.match(visible, /Download[^<]*\(\.exe\)<\/span><\/button>.*SHA-256 checksum/);
+    assert.ok(visible.includes('>' + release.winSha256 + '</code>'));
+    assert.match(help, /<summary[^>]*>How to install on Windows<\/summary>/);
+    assert.match(help, /SmartScreen.*Unknown publisher/);
+    assert.match(help, /do not open the file/);
+  }
+});
+
+test('a different installer gets only its own valid SHA-256, even if a checksum is missing', () => {
+  const bundled = JSON.parse(read('public/releaseInfo.json'));
+  const digest = 'ab'.repeat(32);
+  for (const winSha256 of [undefined, 'abc', 'g'.repeat(64), digest]) {
+    const release = { ...bundled, version: '2.0.0', winFileName: 'New.exe', winSha256,
+      releaseUrl: 'https://example.org/releases/v2.0.0' };
+    const html = renderToStaticMarkup(React.createElement(InstallerDetails, { os: 'win', release }));
+    assert.ok(!html.includes(bundled.winSha256));
+    assert.ok(html.includes(release.releaseUrl));
+    if (winSha256 === digest) {
+      assert.ok(html.includes(digest));
+      assert.match(html, /Get-FileHash.*New\.exe/);
+    } else {
+      assert.match(html, /Checksum unavailable/);
+      assert.doesNotMatch(html, /Get-FileHash/);
+    }
   }
 });
 

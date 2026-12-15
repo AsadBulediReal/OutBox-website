@@ -9,7 +9,7 @@ import {
   RefreshCw,
   Lock
 } from 'lucide-react';
-import { useReleaseInfo } from '../context/ReleaseContext';
+import { useReleaseInfo, type ReleaseInfo } from '../context/ReleaseContext';
 import { InstallerDetails } from './InstallerDetails';
 
 interface DownloadModalProps {
@@ -23,16 +23,17 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   onClose,
   initialOs
 }) => {
-  const release = useReleaseInfo();
+  const latestRelease = useReleaseInfo();
   const [selectedOs, setSelectedOs] = useState<'win' | 'mac'>(initialOs ?? 'win');
   const [detectedOs, setDetectedOs] = useState<'win' | 'mac'>('win');
-  const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
-  const [downloadedOs, setDownloadedOs] = useState<'win' | 'mac'>('win');
+  // Keep verification and retries tied to the file the visitor actually requested.
+  const [downloadedRelease, setDownloadedRelease] = useState<ReleaseInfo | null>(null);
+  const release = downloadedRelease ?? latestRelease;
 
   // Detect platform on mount / open
   useEffect(() => {
     if (isOpen) {
-      setHasDownloaded(false);
+      setDownloadedRelease(null);
       let detected: 'win' | 'mac' = 'win';
       if (typeof window !== 'undefined' && typeof navigator !== 'undefined') {
         const ua = (navigator.userAgent || navigator.platform || '').toLowerCase();
@@ -63,18 +64,17 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleDownload = (os: 'win' | 'mac') => {
-    const downloadUrl = os === 'win' ? release.winDownloadUrl : release.macDownloadUrl;
-    const fileName = os === 'win' ? release.winFileName : release.macFileName;
+  const activeFileName = selectedOs === 'win' ? release.winFileName : release.macFileName;
+  const handleDownload = () => {
+    const downloadUrl = selectedOs === 'win' ? release.winDownloadUrl : release.macDownloadUrl;
 
-    setDownloadedOs(os);
-    setHasDownloaded(true);
+    setDownloadedRelease(release);
 
     // Trigger download
     try {
       const link = document.createElement('a');
       link.href = downloadUrl;
-      link.download = fileName;
+      link.download = activeFileName;
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
       document.body.appendChild(link);
@@ -84,8 +84,6 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       window.location.href = downloadUrl;
     }
   };
-
-  const activeFileName = selectedOs === 'win' ? release.winFileName : release.macFileName;
 
   return (
     <div
@@ -108,7 +106,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
           <X className="w-5 h-5" />
         </button>
 
-        {!hasDownloaded ? (
+        {!downloadedRelease ? (
           /* ================= VIEW 1: PLATFORM SELECTION & DOWNLOAD ================= */
           <div className="space-y-6">
             {/* Header */}
@@ -181,16 +179,16 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
             {/* Active Platform Card */}
             <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-50/60 via-indigo-50/30 to-transparent dark:from-blue-950/20 dark:via-slate-900/60 dark:to-slate-900/40 border border-blue-200/80 dark:border-blue-900/40 space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                     {selectedOs === 'win' ? 'Outbox for Windows' : 'Outbox for macOS'}
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                  <p className="break-all text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
                     {activeFileName}
                   </p>
                 </div>
-                <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
+                <span className="shrink-0 text-xs font-mono font-semibold px-2 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60">
                   {selectedOs === 'win' ? release.winSizeFormatted : release.macSizeFormatted}
                 </span>
               </div>
@@ -224,7 +222,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               {/* Big Download Button */}
               <button
                 type="button"
-                onClick={() => handleDownload(selectedOs)}
+                onClick={handleDownload}
                 className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer group"
               >
                 <Download className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
@@ -235,7 +233,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
             </div>
 
             <div className="space-y-3 text-slate-600 dark:text-slate-300">
-              <InstallerDetails os={selectedOs} />
+              <InstallerDetails os={selectedOs} release={release} />
               <div className="flex items-center justify-center gap-3 text-xs">
                 <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
                   <ShieldCheck className="w-4 h-4" /> Desktop application
@@ -259,8 +257,8 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 Your download has started!
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                <span className="font-mono font-semibold text-slate-700 dark:text-slate-300">
-                  {downloadedOs === 'win' ? release.winFileName : release.macFileName}
+                <span className="break-all font-mono font-semibold text-slate-700 dark:text-slate-300">
+                  {activeFileName}
                 </span>{' '}
                 is downloading to your computer.
               </p>
@@ -271,12 +269,14 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               Download didn't start automatically?{' '}
               <button
                 type="button"
-                onClick={() => handleDownload(downloadedOs)}
+                onClick={handleDownload}
                 className="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1 cursor-pointer ml-1"
               >
                 <RefreshCw className="w-3 h-3" /> Click here to retry
               </button>
             </div>
+
+            <InstallerDetails os={selectedOs} release={release} />
 
             {/* 3-Step Setup Walkthrough */}
             <div className="space-y-3">
@@ -289,10 +289,10 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   <div className="w-6 h-6 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono font-bold text-xs flex items-center justify-center mb-2">
                     1
                   </div>
-                  <h5 className="text-xs font-bold text-slate-900 dark:text-white">Open Installer</h5>
+                  <h5 className="text-xs font-bold text-slate-900 dark:text-white">{selectedOs === 'win' ? 'Verify installer' : 'Open Installer'}</h5>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                    {downloadedOs === 'win'
-                      ? 'Launch the downloaded .exe installer from your browser.'
+                    {selectedOs === 'win'
+                      ? 'Check the SHA-256 above before opening the .exe.'
                       : 'Double click the downloaded .dmg image in Downloads.'}
                   </p>
                 </div>
@@ -302,10 +302,10 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     2
                   </div>
                   <h5 className="text-xs font-bold text-slate-900 dark:text-white">
-                    {downloadedOs === 'win' ? 'Run Setup' : 'Move to Apps'}
+                    {selectedOs === 'win' ? 'Run Setup' : 'Move to Apps'}
                   </h5>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
-                    {downloadedOs === 'win'
+                    {selectedOs === 'win'
                       ? 'Follow the wizard. It sets up shortcuts automatically.'
                       : 'Drag Outbox Downloader into your Applications folder.'}
                   </p>
@@ -323,13 +323,11 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               </div>
             </div>
 
-            <InstallerDetails os={downloadedOs} />
-
             {/* Bottom Actions */}
             <div className="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
               <button
                 type="button"
-                onClick={() => setHasDownloaded(false)}
+                onClick={() => setDownloadedRelease(null)}
                 className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition font-medium cursor-pointer"
               >
                 ← Download another platform

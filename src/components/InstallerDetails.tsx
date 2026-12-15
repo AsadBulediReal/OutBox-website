@@ -1,43 +1,59 @@
 import { ExternalLink } from 'lucide-react';
-import { useReleaseInfo } from '../context/ReleaseContext';
-import installer from '../data/releaseInfo.json';
+import type { ReleaseInfo } from '../context/ReleaseContext';
 
-export function InstallerDetails({ os }: { os: 'win' | 'mac' }) {
-  const release = useReleaseInfo();
+export function InstallerDetails({ os, release }: { os: 'win' | 'mac'; release: ReleaseInfo }) {
   const windows = os === 'win';
   const fileName = windows ? release.winFileName : release.macFileName;
-
-  // A newer GitHub release has its own files. Never display an older digest for it.
-  if (release.version !== installer.version || fileName !== (windows ? installer.winFileName : installer.macFileName)) {
-    return release.releaseUrl ? (
-      <a href={release.releaseUrl} target="_blank" rel="noopener noreferrer"
-        className="inline-flex items-center gap-1 text-sm text-blue-600 dark:text-blue-400 hover:underline">
-        Release notes for v{release.version}
-        <ExternalLink className="w-3 h-3" />
-      </a>
-    ) : null;
-  }
-
+  const digest = windows ? release.winSha256 : release.macSha256;
+  const hasDigest = typeof digest === 'string' && /^[a-f0-9]{64}$/i.test(digest);
+  // Only interpolate plain filenames into commands that visitors may paste into a shell.
+  const path = /^[\w. ()-]+$/.test(fileName) ? fileName : 'filename';
   const command = windows
-    ? `Get-FileHash -Algorithm SHA256 -LiteralPath "./${fileName}"`
-    : `shasum -a 256 "./${fileName}"`;
+    ? `Get-FileHash -Algorithm SHA256 -LiteralPath "./${path}"`
+    : `shasum -a 256 "./${path}"`;
 
   return (
-    <details className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 text-sm leading-relaxed">
-      <summary className="cursor-pointer font-bold">
-        {windows ? 'Windows' : 'macOS'} v{release.version} · Release details &amp; SHA-256
-      </summary>
-      <p className="mt-3 break-all"><code>{fileName}</code></p>
-      <p>Published <time dateTime={release.releaseDate}>{release.releaseDate}</time></p>
-      <p className="mt-3">
-        Open {windows ? 'PowerShell' : 'Terminal'} in the folder where you saved the installer.
-        If you renamed it, update the filename in this command.
-      </p>
-      <code className="block my-3 break-all text-blue-700 dark:text-blue-300">{command}</code>
-      <p>Compare all 64 characters with the published SHA-256 below. Letter case does not matter.</p>
-      <code className="block my-3 break-all">{windows ? installer.winSha256 : installer.macSha256}</code>
-      <p>A match checks the file against this release. It does not verify the publisher’s identity.
-        If the values differ, leave the file unopened, check the version and download it again.</p>
-    </details>
+    <div className="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 dark:border-slate-800 dark:bg-slate-950">
+        <div className="flex flex-wrap justify-between gap-x-2 text-xs">
+          <span className="font-semibold">SHA-256 checksum</span>
+          <span>{windows ? 'Windows' : 'macOS'} v{release.version}</span>
+        </div>
+        {hasDigest ? (
+          <code className="mt-1.5 block select-all break-all font-mono text-xs leading-5 text-slate-900 dark:text-slate-100">{digest}</code>
+        ) : (
+          <p className="mt-1 text-xs">Checksum unavailable for this file.</p>
+        )}
+      </div>
+      <details key={os}>
+        <summary className="cursor-pointer font-semibold text-blue-700 dark:text-blue-300">
+          {windows ? 'How to install on Windows' : 'How to verify the macOS installer'}
+        </summary>
+        <div className="mt-3 space-y-3">
+          <p className="break-words"><code className="break-all">{fileName}</code> · Published <time dateTime={release.releaseDate}>{release.releaseDate}</time></p>
+          {hasDigest && (
+            <>
+              <p>Before opening the file, open {windows ? 'PowerShell' : 'Terminal'} in your download folder.
+                Run this command using the name of the file you saved.</p>
+              <code className="block select-all break-all text-xs text-blue-700 dark:text-blue-300">{command}</code>
+              <p>Compare all 64 characters with the checksum above, ignoring letter case.
+                If they differ, do not open the file. A match confirms the file contents but cannot identify the publisher.</p>
+            </>
+          )}
+          {windows && (
+            <p>Windows SmartScreen may flag a new release as unrecognized. If you see “Unknown publisher”,
+              select <strong>More info</strong> to check the app name. If Windows reports malware or you’re unsure
+              of the source, cancel setup. Once you trust the file, open the .exe and follow the setup wizard.</p>
+          )}
+          {release.releaseUrl && (
+            <a href={release.releaseUrl} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline">
+              Release notes for v{release.version}
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+      </details>
+    </div>
   );
 }

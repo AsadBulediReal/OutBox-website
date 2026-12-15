@@ -84,8 +84,8 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 2</div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-1">Launch Outbox Downloader</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Run the installer. Outbox Downloader launches with a native, responsive desktop GUI.</p>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-1">Verify and install</h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Check the SHA-256 checksum below before opening the installer. Then follow the setup wizard.</p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 3</div>
@@ -104,7 +104,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                   className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30 transition whitespace-nowrap cursor-pointer flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download Windows (.exe)</span>
+                  <span>Direct Download (.exe)</span>
                 </button>
               </div>
             </div>
@@ -156,7 +156,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
             </div>
           )}
           <div className="mt-5">
-            <InstallerDetails os={activeTab} />
+            <InstallerDetails os={activeTab} release={release} />
           </div>
         </div>
       </div>

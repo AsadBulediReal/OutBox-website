@@ -8,6 +8,8 @@ export interface ReleaseInfo {
   macFileName: string;
   winDownloadUrl: string;
   macDownloadUrl: string;
+  winSha256?: string;
+  macSha256?: string;
   winSizeFormatted: string;
   macSizeFormatted: string;
   publishedAt: string;
@@ -18,16 +20,7 @@ export interface ReleaseInfo {
 }
 
 const DEFAULT_RELEASE: ReleaseInfo = {
-  version: defaultReleaseInfo.version || '1.0.5',
-  tag: defaultReleaseInfo.tag || `v${defaultReleaseInfo.version || '1.0.5'}`,
-  winFileName: defaultReleaseInfo.winFileName || 'Outbox_Downloader_Windows_Setup_v1.0.5.exe',
-  macFileName: defaultReleaseInfo.macFileName || 'Outbox_Downloader_macOS_v1.0.5.dmg',
-  winDownloadUrl: defaultReleaseInfo.winDownloadUrl,
-  macDownloadUrl: defaultReleaseInfo.macDownloadUrl,
-  winSizeFormatted: (defaultReleaseInfo as any).winSizeFormatted || '~37 MB',
-  macSizeFormatted: (defaultReleaseInfo as any).macSizeFormatted || '~40 MB',
-  publishedAt: defaultReleaseInfo.publishedAt || '2026-11-20',
-  releaseDate: defaultReleaseInfo.releaseDate || '2026-11-20',
+  ...defaultReleaseInfo,
   isLoading: false,
   error: null,
 };
@@ -76,7 +69,8 @@ function cachedRelease(raw: string | null): ReleaseInfo {
       const cached = JSON.parse(raw);
       if (cached?.data && Date.now() - cached.timestamp < CACHE_TTL_MS &&
           compareVersions(cached.data.version, DEFAULT_RELEASE.version) > 0) {
-        return { ...DEFAULT_RELEASE, ...cached.data, isLoading: false };
+        // A cached release without digests must never inherit the bundled checksums.
+        return { ...cached.data, isLoading: false };
       }
     } catch {
       // Fall back to the bundled release if the browser cache is invalid.
@@ -134,6 +128,8 @@ export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ child
           macFileName: macAsset.name,
           winDownloadUrl: winAsset.browser_download_url,
           macDownloadUrl: macAsset.browser_download_url,
+          winSha256: winAsset.digest?.match(/^sha256:([a-f0-9]{64})$/i)?.[1],
+          macSha256: macAsset.digest?.match(/^sha256:([a-f0-9]{64})$/i)?.[1],
           winSizeFormatted: formatBytesToMB(winAsset?.size),
           macSizeFormatted: formatBytesToMB(macAsset?.size),
           publishedAt: data.published_at ? data.published_at.split('T')[0] : DEFAULT_RELEASE.publishedAt,
