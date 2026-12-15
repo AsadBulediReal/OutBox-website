@@ -75,6 +75,29 @@ test('download selection is available without an ad in the dialog', () => {
   assert.doesNotMatch(html, /adsbygoogle|data-ad-client|Sample Sponsor/);
 });
 
+test('each download dialog shows the matching published digest without a latest-release redirect', () => {
+  const release = JSON.parse(read('public/releaseInfo.json'));
+  for (const os of ['win', 'mac']) {
+    const html = renderToStaticMarkup(React.createElement(DownloadModal, {
+      isOpen: true, initialOs: os, onClose() {},
+    }));
+    assert.ok(html.includes(release[os + 'FileName']));
+    assert.ok(html.includes(release[os + 'Sha256']));
+    assert.ok(!html.includes(os === 'win' ? release.macSha256 : release.winSha256));
+    assert.ok(html.includes(release.releaseDate));
+    assert.match(html, os === 'win' ? /Get-FileHash/ : /shasum -a 256/);
+    assert.doesNotMatch(html, /releases\/latest/);
+  }
+});
+
+test('the host configuration serves DMG files as disk image attachments', () => {
+  const config = read('public/.htaccess');
+  assert.match(config, /AddType application\/x-apple-diskimage \.dmg/);
+  const rule = config.match(/<FilesMatch "[^"]*dmg[^"]*">([\s\S]*?)<\/FilesMatch>/);
+  assert.ok(rule);
+  assert.match(rule[1], /Header set Content-Disposition "attachment"/);
+  assert.match(rule[1], /Header set X-Content-Type-Options "nosniff"/);
+});
 
 test('homepage privacy and feature information reflects the app disclosures', () => {
   const privacy = FAQS.find(item => item.q.includes('files, tokens, or links'))?.a;

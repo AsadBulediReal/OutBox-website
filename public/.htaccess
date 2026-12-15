@@ -1,5 +1,6 @@
-# MIME types for agent-native resources
+# MIME types for installers and agent resources
 <IfModule mod_mime.c>
+  AddType application/x-apple-diskimage .dmg
   AddType text/markdown .md
   AddType application/json .json
 </IfModule>
@@ -14,6 +15,11 @@
 
 # Advertise agent resources via RFC 8288 Link headers and enable CORS for agent discovery files
 <IfModule mod_headers.c>
+  <FilesMatch "(?i)\.dmg$">
+    Header set Content-Disposition "attachment"
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+
   <FilesMatch "^(index\.html)?$">
     Header append Vary Accept
     Header add Link "</llms.txt>; rel=\"llms-txt\"; type=\"text/markdown\""

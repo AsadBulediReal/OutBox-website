@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import installer from '../data/releaseInfo.json';
+import { InstallerDetails } from './InstallerDetails';
 import { Download, Monitor, Apple } from 'lucide-react';
 import { useReleaseInfo } from '../context/ReleaseContext';
 
@@ -155,22 +155,9 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
               </div>
             </div>
           )}
-          {release.version === installer.version && (
-            <details className="mt-5 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 text-sm leading-relaxed">
-              <summary className="cursor-pointer font-bold">Check the {activeTab === 'win' ? 'Windows' : 'macOS'} installer · SHA-256</summary>
-              <p className="mt-3">
-                Open {activeTab === 'win' ? 'PowerShell' : 'Terminal'} in the folder where you saved the installer.
-                If you renamed the file, update the filename in the command.
-              </p>
-              <code className="block my-3 break-all text-blue-700 dark:text-blue-300">
-                {activeTab === 'win' ? 'Get-FileHash -Algorithm SHA256 -LiteralPath "./' + installer.winFileName + '"' : 'shasum -a 256 "./' + installer.macFileName + '"'}
-              </code>
-              <p>Compare all 64 characters with the published value for v{installer.version}. Uppercase and lowercase letters are equivalent.</p>
-              <code className="block my-3 break-all">{activeTab === 'win' ? installer.winSha256 : installer.macSha256}</code>
-              <p>A match checks the file against this release. It does not verify the publisher’s identity.
-                If the values differ, leave the file unopened, check the version and download it again.</p>
-            </details>
-          )}
+          <div className="mt-5">
+            <InstallerDetails os={activeTab} />
+          </div>
         </div>
       </div>
     </section>

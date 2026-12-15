@@ -6,11 +6,11 @@ import {
   Apple,
   ShieldCheck,
   CheckCircle2,
-  ExternalLink,
   RefreshCw,
   Lock
 } from 'lucide-react';
 import { useReleaseInfo } from '../context/ReleaseContext';
+import { InstallerDetails } from './InstallerDetails';
 
 interface DownloadModalProps {
   isOpen: boolean;
@@ -24,7 +24,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   initialOs
 }) => {
   const release = useReleaseInfo();
-  const [selectedOs, setSelectedOs] = useState<'win' | 'mac'>('win');
+  const [selectedOs, setSelectedOs] = useState<'win' | 'mac'>(initialOs ?? 'win');
   const [detectedOs, setDetectedOs] = useState<'win' | 'mac'>('win');
   const [hasDownloaded, setHasDownloaded] = useState<boolean>(false);
   const [downloadedOs, setDownloadedOs] = useState<'win' | 'mac'>('win');
@@ -95,7 +95,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       }}
     >
       <div
-        className="relative w-full max-w-xl rounded-3xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl shadow-blue-950/20 text-slate-900 dark:text-white transition-all transform animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-xl max-h-full overflow-y-auto rounded-3xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl shadow-blue-950/20 text-slate-900 dark:text-white transition-all transform animate-in fade-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
@@ -234,9 +234,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               </button>
             </div>
 
-            {/* Trust & Security Verification Bar */}
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-              <div className="flex items-center gap-3">
+            <div className="space-y-3 text-slate-600 dark:text-slate-300">
+              <InstallerDetails os={selectedOs} />
+              <div className="flex items-center justify-center gap-3 text-xs">
                 <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
                   <ShieldCheck className="w-4 h-4" /> Desktop application
                 </span>
@@ -245,16 +245,6 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   <Lock className="w-3.5 h-3.5" /> Local file downloads
                 </span>
               </div>
-
-              <a
-                href={release.releaseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline font-medium"
-              >
-                <span>Release notes & SHA-256</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
             </div>
           </div>
         ) : (
@@ -332,6 +322,8 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 </div>
               </div>
             </div>
+
+            <InstallerDetails os={downloadedOs} />
 
             {/* Bottom Actions */}
             <div className="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">

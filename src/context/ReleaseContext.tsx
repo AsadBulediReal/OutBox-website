@@ -12,7 +12,7 @@ export interface ReleaseInfo {
   macSizeFormatted: string;
   publishedAt: string;
   releaseDate: string;
-  releaseUrl: string;
+  releaseUrl?: string;
   isLoading: boolean;
   error?: string | null;
 }
@@ -22,13 +22,12 @@ const DEFAULT_RELEASE: ReleaseInfo = {
   tag: defaultReleaseInfo.tag || `v${defaultReleaseInfo.version || '1.0.5'}`,
   winFileName: defaultReleaseInfo.winFileName || 'Outbox_Downloader_Windows_Setup_v1.0.5.exe',
   macFileName: defaultReleaseInfo.macFileName || 'Outbox_Downloader_macOS_v1.0.5.dmg',
-  winDownloadUrl: defaultReleaseInfo.winDownloadUrl || 'https://github.com/AsadBulediReal/outbox-releases/releases/latest',
-  macDownloadUrl: defaultReleaseInfo.macDownloadUrl || 'https://github.com/AsadBulediReal/outbox-releases/releases/latest',
+  winDownloadUrl: defaultReleaseInfo.winDownloadUrl,
+  macDownloadUrl: defaultReleaseInfo.macDownloadUrl,
   winSizeFormatted: (defaultReleaseInfo as any).winSizeFormatted || '~37 MB',
   macSizeFormatted: (defaultReleaseInfo as any).macSizeFormatted || '~40 MB',
   publishedAt: defaultReleaseInfo.publishedAt || '2026-11-20',
   releaseDate: defaultReleaseInfo.releaseDate || '2026-11-20',
-  releaseUrl: (defaultReleaseInfo as any).releaseUrl || 'https://github.com/AsadBulediReal/outbox-releases/releases/latest',
   isLoading: false,
   error: null,
 };
@@ -76,7 +75,7 @@ function cachedRelease(raw: string | null): ReleaseInfo {
     try {
       const cached = JSON.parse(raw);
       if (cached?.data && Date.now() - cached.timestamp < CACHE_TTL_MS &&
-          compareVersions(cached.data.version, DEFAULT_RELEASE.version) >= 0) {
+          compareVersions(cached.data.version, DEFAULT_RELEASE.version) > 0) {
         return { ...DEFAULT_RELEASE, ...cached.data, isLoading: false };
       }
     } catch {
@@ -114,8 +113,8 @@ export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ child
         const rawTag: string = data.tag_name;
         const cleanVersion = rawTag.startsWith('v') ? rawTag.substring(1) : rawTag;
 
-        // If GitHub latest release is older than our local releaseInfo, do not downgrade
-        if (compareVersions(cleanVersion, cachedRelease(readCache()).version) < 0) return;
+        // Keep the site's own installers and checksums for the bundled version.
+        if (compareVersions(cleanVersion, cachedRelease(readCache()).version) <= 0) return;
 
         const assets: any[] = Array.isArray(data.assets) ? data.assets : [];
 
@@ -126,18 +125,15 @@ export const ReleaseProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
         // Find macOS DMG disk image asset
         const macAsset = assets.find((a) => a.name?.toLowerCase().endsWith('.dmg'));
+        if (!winAsset?.browser_download_url || !macAsset?.browser_download_url) return;
 
         const updatedRelease: ReleaseInfo = {
           version: cleanVersion,
           tag: rawTag,
-          winFileName: winAsset?.name || `Outbox_Downloader_Windows_Setup_${rawTag}.exe`,
-          macFileName: macAsset?.name || `Outbox_Downloader_macOS_${rawTag}.dmg`,
-          winDownloadUrl:
-            winAsset?.browser_download_url ||
-            `https://github.com/${GITHUB_REPO}/releases/download/${rawTag}/Outbox_Downloader_Windows_Setup_${rawTag}.exe`,
-          macDownloadUrl:
-            macAsset?.browser_download_url ||
-            `https://github.com/${GITHUB_REPO}/releases/download/${rawTag}/Outbox_Downloader_macOS_${rawTag}.dmg`,
+          winFileName: winAsset.name,
+          macFileName: macAsset.name,
+          winDownloadUrl: winAsset.browser_download_url,
+          macDownloadUrl: macAsset.browser_download_url,
           winSizeFormatted: formatBytesToMB(winAsset?.size),
           macSizeFormatted: formatBytesToMB(macAsset?.size),
           publishedAt: data.published_at ? data.published_at.split('T')[0] : DEFAULT_RELEASE.publishedAt,
