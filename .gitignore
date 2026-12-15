@@ -29,7 +29,7 @@ dist-ssr
 *.sw?
 
 # Release installers and remote ad configuration
-downloads/
+# downloads/  # un-ignored for public distribution
 public/downloads/
 # ads.json  # un-ignored for public distribution
 
