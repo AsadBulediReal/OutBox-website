@@ -21,12 +21,12 @@ export const Footer: React.FC = () => {
                 <img src="/outbox_icon.svg" alt="Outbox Downloader" className="w-full h-full object-contain filter drop-shadow select-none pointer-events-none" draggable={false} />
               </div>
               <span className="text-xl font-extrabold text-slate-900 dark:text-white select-none">Outbox Downloader</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 select-none">
-                v{release.version}
+              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 select-none">
+                v{release.version} Beta
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-sm leading-relaxed">
-              The fast, reliable selective downloader for massive Dropbox shared links. Official website: <a href="https://outboxdownloader.com" className="text-blue-600 dark:text-blue-400 hover:underline">outboxdownloader.com</a>.
+              The fast, reliable selective downloader for massive Dropbox shared links (currently in public beta). Official website: <a href="https://outboxdownloader.com" className="text-blue-600 dark:text-blue-400 hover:underline">outboxdownloader.com</a>.
             </p>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               <a href="mailto:contact@outboxdownloader.com" className="text-blue-600 dark:text-blue-400 hover:underline">

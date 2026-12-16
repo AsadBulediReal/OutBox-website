@@ -1,8 +1,8 @@
-# Outbox Downloader
+# Outbox Downloader (Beta)
 
-> Independent desktop utility for selective downloads with resume support and optional integrity checks from Dropbox shared links.
+> Independent public beta desktop utility for selective downloads with resume support and optional integrity checks from Dropbox shared links.
 
-Outbox Downloader is a free ($0 USD) desktop application for Windows 10/11 (`.exe`) and macOS 12+ (`.dmg`) for downloading selected files from a shared folder. It connects directly from your local machine to Dropbox's official APIs without an Outbox-operated transfer proxy, with resume support and optional integrity verification.
+Outbox Downloader is a free ($0 USD) public beta desktop application for Windows 10/11 (`.exe`) and macOS 12+ (`.dmg`) for downloading selected files from a shared folder. It connects directly from your local machine to Dropbox's official APIs without an Outbox-operated transfer proxy, with resume support and optional integrity verification.
 
 ## Pages
 

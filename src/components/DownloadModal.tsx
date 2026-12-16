@@ -129,13 +129,13 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     Get Outbox Downloader
                   </h3>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-mono">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    v{release.version}
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                    v{release.version} Beta
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  Fast, selective Dropbox downloads. Standalone desktop app.
+                  Fast, selective Dropbox downloads. Standalone desktop app (Beta).
                 </p>
               </div>
             </div>
@@ -182,7 +182,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    {selectedOs === 'win' ? 'Outbox for Windows' : 'Outbox for macOS'}
+                    {selectedOs === 'win' ? 'Outbox for Windows (Beta)' : 'Outbox for macOS (Beta)'}
                   </h4>
                   <p className="break-all text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
                     {activeFileName}
@@ -234,6 +234,9 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
             <div className="space-y-3 text-slate-600 dark:text-slate-300">
               <InstallerDetails os={selectedOs} release={release} />
+              <p className="text-center text-xs text-amber-700 dark:text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
+                Outbox Downloader is currently in public beta. Features may evolve and occasional issues may occur.
+              </p>
               <div className="flex items-center justify-center gap-3 text-xs">
                 <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
                   <ShieldCheck className="w-4 h-4" /> Desktop application

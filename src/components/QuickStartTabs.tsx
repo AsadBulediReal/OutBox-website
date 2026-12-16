@@ -25,13 +25,13 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-extrabold uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
-            Installation & Setup
+            Installation &amp; Setup · Beta
           </span>
           <h2 className="mt-4 text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Install Outbox Downloader
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Choose the installer for your computer. Check the file before opening it, then connect Dropbox through your browser.
+            Choose the beta installer for your computer. Check the file before opening it, then connect Dropbox through your browser.
           </p>
         </div>
 
@@ -71,8 +71,8 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">Windows Standalone Executable</h3>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Windows 10 and 11 (64-bit). No dependencies or runtimes needed.</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-semibold">
-                  v{release.version} Ready
+                <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 text-xs font-mono font-semibold">
+                  v{release.version} Beta
                 </span>
               </div>
 
@@ -96,7 +96,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
 
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-                  Outbox Downloader v{release.version} · Windows 10/11 (64-bit) · {release.winSizeFormatted}
+                  Outbox Downloader v{release.version} (Beta) · Windows 10/11 (64-bit) · {release.winSizeFormatted}
                 </div>
                 <button
                   type="button"
@@ -117,8 +117,8 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">macOS Universal Disk Image (.dmg)</h3>
                   <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Universal binary for Apple Silicon (M1/M2/M3/M4) and Intel Macs.</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-mono font-semibold">
-                  v{release.version} · macOS 12+
+                <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 text-xs font-mono font-semibold">
+                  v{release.version} Beta · macOS 12+
                 </span>
               </div>
 
@@ -142,7 +142,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
 
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-xs text-slate-600 dark:text-slate-400 font-medium">
-                  Outbox Downloader v{release.version} · Apple Silicon & Intel · {release.macSizeFormatted}
+                  Outbox Downloader v{release.version} (Beta) · Apple Silicon & Intel · {release.macSizeFormatted}
                 </div>
                 <button
                   type="button"

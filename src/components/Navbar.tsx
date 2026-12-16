@@ -59,9 +59,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
           <div className="flex flex-col select-none pointer-events-none">
-            <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight">
-              Outbox
-            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight">
+                Outbox
+              </span>
+              <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                Beta
+              </span>
+            </div>
             <span className="text-blue-600 dark:text-blue-400 font-bold text-xs tracking-normal leading-tight">
               Downloader
             </span>

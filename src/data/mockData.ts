@@ -399,24 +399,74 @@ export const FEATURES: FeatureItem[] = [
 
 export const COMPARISONS = [
   {
-    task: 'Save one PDF from a link',
-    method: 'Dropbox in a browser',
-    reason: 'Open the preview and use Download if the owner allows it. A one-off file usually needs no extra software.',
+    feature: 'Download from Shared Links',
+    outbox: true,
+    dropboxWeb: true,
+    officialClient: '(No link support)',
+    rclone: '(Complex config)',
   },
   {
-    task: 'Collect selected files from several subfolders',
-    method: 'Outbox Downloader',
-    reason: 'Choose the files together in the tree and check the total before starting. You get a local copy. Later edits by the sender require another download.',
+    feature: 'No Account Storage Quota Consumed',
+    outbox: true,
+    dropboxWeb: true,
+    officialClient: '(Blocks if quota full)',
+    rclone: true,
   },
   {
-    task: 'Keep a working folder up to date',
-    method: 'Dropbox desktop sync',
-    reason: 'For a folder in your account, use sync when you want changes to follow you across devices. Check which files are available offline before traveling.',
+    feature: 'Selective Multi-Folder Hierarchy Selection',
+    outbox: true,
+    dropboxWeb: '(All-or-one only)',
+    officialClient: '(Requires cloud sync)',
+    rclone: '(CLI flags only)',
   },
   {
-    task: 'Repeat the same job on a schedule',
-    method: 'A command-line tool such as rclone',
-    reason: 'For storage you control, a script can reuse the same source, destination and filters. Test your selection on a small folder first.',
+    feature: 'Bypasses 20 GB & 10,000 File Limits',
+    outbox: true,
+    dropboxWeb: '(Hard limit error)',
+    officialClient: true,
+    rclone: true,
+  },
+  {
+    feature: 'No Zip File Extraction Needed',
+    outbox: true,
+    dropboxWeb: '(Forces massive .zip)',
+    officialClient: true,
+    rclone: true,
+  },
+  {
+    feature: 'Reliable Pause & Byte-Level Resume',
+    outbox: true,
+    dropboxWeb: '(Restarts from 0%)',
+    officialClient: true,
+    rclone: true,
+  },
+  {
+    feature: 'Smart Skip Existing / Already Downloaded Files',
+    outbox: true,
+    dropboxWeb: '(Re-downloads all)',
+    officialClient: true,
+    rclone: '(Requires flags)',
+  },
+  {
+    feature: 'Download Directly to Any Drive (External / NAS)',
+    outbox: true,
+    dropboxWeb: '(Caches to C: Temp)',
+    officialClient: '(Locked to Dropbox path)',
+    rclone: true,
+  },
+  {
+    feature: 'Optional File Integrity Check',
+    outbox: true,
+    dropboxWeb: '(No verification)',
+    officialClient: '(No manual repair)',
+    rclone: '(Manual scripting)',
+  },
+  {
+    feature: 'Visual GUI with Live Transfer Telemetry & Logs',
+    outbox: true,
+    dropboxWeb: '(Basic browser bar)',
+    officialClient: '(Tray icon only)',
+    rclone: '(Terminal only)',
   },
 ];
 
@@ -440,5 +490,9 @@ export const FAQS = [
   {
     q: 'Which platforms and link formats are supported?',
     a: 'Outbox is available as a standalone executable for Windows 10/11, a native app for macOS, and can be run from source on Linux. It supports standard shared links (/scl/fo/..., /sh/...), team folders, and password-protected folders.'
+  },
+  {
+    q: 'What does it mean that Outbox Downloader is in beta?',
+    a: 'Outbox Downloader is currently in public beta while we continue refining edge-case handling, performance, and platform polish. Core features work today, and you can report bugs or share feedback anytime through our contact form.'
   }
 ];

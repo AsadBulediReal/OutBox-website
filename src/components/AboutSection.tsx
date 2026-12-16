@@ -27,7 +27,7 @@ export const AboutSection: React.FC = () => {
             Built for Creators, Engineers & Power Users
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Outbox Downloader is an independent utility engineered to eliminate the friction of massive cloud shared folder downloads. We provide transparent, secure, and resilient software that puts file control back into your hands.
+            Outbox Downloader is an independent utility (currently in public beta) engineered to eliminate the friction of massive cloud shared folder downloads. We provide transparent, secure, and resilient software that puts file control back into your hands.
           </p>
         </div>
 

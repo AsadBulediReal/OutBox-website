@@ -17,7 +17,7 @@ export function InstallerDetails({ os, release }: { os: 'win' | 'mac'; release: 
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 dark:border-slate-800 dark:bg-slate-950">
         <div className="flex flex-wrap justify-between gap-x-2 text-xs">
           <span className="font-semibold">SHA-256 checksum</span>
-          <span>{windows ? 'Windows' : 'macOS'} v{release.version}</span>
+          <span>{windows ? 'Windows' : 'macOS'} v{release.version} (Beta)</span>
         </div>
         {hasDigest ? (
           <code className="mt-1.5 block select-all break-all font-mono text-xs leading-5 text-slate-900 dark:text-slate-100">{digest}</code>

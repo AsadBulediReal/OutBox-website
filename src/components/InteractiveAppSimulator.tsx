@@ -327,7 +327,7 @@ export const InteractiveAppSimulator: React.FC = () => {
             <div className="w-3 h-3 rounded-full bg-amber-500/80" />
             <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
             <span className="ml-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hidden sm:inline">
-              Outbox demo
+              Outbox Beta demo
             </span>
           </div>
 
@@ -762,7 +762,7 @@ export const InteractiveAppSimulator: React.FC = () => {
             </div>
 
             <div className="text-[11px] text-slate-500 text-center border-t border-slate-200 dark:border-slate-800 pt-3">
-              Outbox Downloader Core v{release.version} (PySide6 / Python 3.11+)
+              Outbox Downloader Core v{release.version} Beta (PySide6 / Python 3.11+)
             </div>
           </div>
         )}

@@ -19,6 +19,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onScrollToSimulator 
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
+          {/* Beta Status Badge */}
+          <span className="mb-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+            Public Beta · Early Access
+          </span>
+
           {/* Main Title with Background Gradient Aura */}
           <div className="relative w-full">
             {/* Luminous Title Background Gradient */}
@@ -67,8 +73,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDownload, onScrollToSimulator 
           </div>
 
           {/* Small Trust Line */}
-          <div className="mt-4 flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <span>Free desktop app</span>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+            <span>Free desktop app (Beta)</span>
             <span>•</span>
             <span>Windows 10/11 & macOS Native</span>
             <span>•</span>

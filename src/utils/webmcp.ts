@@ -46,6 +46,11 @@ const FAQ_ENTRIES = [
     answer:
       'Windows 10/11 (.exe), macOS 12+ (.dmg), and Linux from source. Supports standard shared links (/scl/fo/..., /sh/...), team folders, and password-protected folders.',
   },
+  {
+    question: 'What does it mean that Outbox Downloader is in beta?',
+    answer:
+      'Outbox Downloader is currently in public beta while we continue refining edge-case handling, performance, and platform polish. Core features work today, and you can report bugs or share feedback anytime through our contact form.',
+  },
 ];
 
 function getModelContext(): ModelContextLike | undefined {
@@ -71,7 +76,7 @@ export function registerOutboxWebMcpTools(onOpenDownload?: () => void): () => vo
       name: 'get_product_info',
       title: 'Get Outbox Downloader Product & Release Info',
       description:
-        'Returns current version, pricing ($0 USD / Free), supported platforms, and official download links for Outbox Downloader.',
+        'Returns current version, release stage (public beta), pricing ($0 USD / Free), supported platforms, and official download links for Outbox Downloader.',
       inputSchema: {
         type: 'object',
         properties: {},
@@ -84,6 +89,7 @@ export function registerOutboxWebMcpTools(onOpenDownload?: () => void): () => vo
               type: 'text',
               text: JSON.stringify({
                 name: 'Outbox Downloader',
+                status: 'beta',
                 price: '0 USD (Free)',
                 version: releaseInfo.version,
                 releaseDate: releaseInfo.releaseDate,

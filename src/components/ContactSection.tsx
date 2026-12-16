@@ -182,7 +182,7 @@ export const ContactSection: React.FC = () => {
             Contact Support & Engineering
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-            Have questions regarding Outbox Downloader, experiencing an issue with a shared link, or inquiring about advertising and partnerships? We typically respond within 24–48 business hours.
+            Have questions regarding Outbox Downloader, want to share beta feedback, experiencing an issue with a shared link, or inquiring about advertising and partnerships? We typically respond within 24–48 business hours.
           </p>
         </div>
 
@@ -394,6 +394,7 @@ export const ContactSection: React.FC = () => {
                         className="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition cursor-pointer"
                       >
                         <option value="Support & Troubleshooting">Support & Troubleshooting</option>
+                        <option value="Beta Feedback">Beta Feedback</option>
                         <option value="Bug Report or Download Error">Bug Report or Download Error</option>
                         <option value="Feature Request">Feature Request</option>
                         <option value="AdSense & Advertising Inquiry">AdSense & Advertising Inquiry</option>
