@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Dropbox content hash and SHA-256 file checker | Outbox</title>
+  <meta name="description" content="Compare a local file with a Dropbox content hash or SHA-256 checksum in your browser. Learn which value to use and how to investigate mismatches.">
+  <link rel="canonical" href="https://outboxdownloader.com/verify.html">
+  <link rel="icon" href="/outbox_icon.svg">
+  <link rel="stylesheet" href="/guides.css">
+  <script type="module" src="/verify.js"></script>
+</head>
+<body>
+  <nav aria-label="Site">
+    <a href="/"><img src="/outbox_icon.svg" width="28" height="28" alt=""> Outbox Downloader</a>
+    <a href="/blog/">Blog</a>
+    <a href="/guide.html">Transfer guide</a>
+    <a href="/#quickstart">Install</a>
+    <a href="/contact.html">Support</a>
+  </nav>
+  <main>
+    <h1>Check a downloaded file</h1>
+    <p>Choose a file on your device and paste the checksum from its publisher or sender. Your browser does the comparison locally. The file and checksum stay on your device.</p>
+    <form id="checker" hidden autocomplete="off">
+      <label>Checksum type
+        <select id="method">
+          <option value="sha256">SHA-256 (including Outbox installers)</option>
+          <option value="dropbox">Dropbox content hash</option>
+        </select>
+      </label>
+      <label>Local file
+        <input type="file" id="file" required>
+        <small>SHA-256 accepts up to 128 MiB here. For larger files, see the <a href="#manual">manual steps</a>. Dropbox checks read one block at a time.</small>
+      </label>
+      <label>Expected checksum (optional)
+        <input type="text" id="expected" spellcheck="false" autocapitalize="off" placeholder="64 hexadecimal characters">
+        <small>Leave blank to calculate a value you can share with a recipient.</small>
+      </label>
+      <div>
+        <button type="submit" id="start">Check file</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+      </div>
+      <progress hidden aria-label="Bytes checked"></progress>
+      <output id="status" for="method file expected" aria-live="polite"></output>
+      <code id="digest" aria-label="Calculated checksum"></code>
+    </form>
+    <noscript>Enable JavaScript for the checker or use the manual steps below.</noscript>
+    <h2>Which checksum should I use?</h2>
+    <p><strong>For an Outbox installer</strong>, copy the SHA-256 value shown under the <a href="/#quickstart">download button</a> for your platform and version. Choose the saved .exe or .dmg before opening it. A match confirms agreement with that value. It cannot establish who published the installer or whether it is safe.</p>
+    <p><strong>For a Dropbox transfer</strong>, choose Dropbox content hash if you have the file’s <code>content_hash</code> from Dropbox API metadata. If all you have is a shared link, ask the sender to run this checker on the original and send you the value and method. You can also use Verify Files in Outbox when Dropbox provides a hash.</p>
+    <p>Both results look like 64 hexadecimal characters. SHA-256 reads the whole file as one input. <a href="https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/content-hash">Dropbox’s method</a> hashes each 4 MiB block, then hashes the joined binary results. Even a three-byte file produces different values with the two methods.</p>
+    <h2>What if the checksums differ?</h2>
+    <ol>
+      <li>Check the method, file version and folder path. In the <a href="/guide.html">video project example</a>, a camera original and its editing proxy show the same take but contain different bytes.</li>
+      <li>Compare the same item on both ends. If the sender checked a MOV file and you downloaded a ZIP, extract the MOV and check that file individually.</li>
+      <li>Keep any local edits. Download a fresh copy into a separate folder and check it again. If an installer still differs, leave it closed and <a href="/contact.html">report the platform and version</a>. Omit private files and links.</li>
+    </ol>
+    <h2 id="manual">Calculate SHA-256 on your computer</h2>
+    <p>Open a terminal in the folder containing the file. Replace <code>clip.mov</code> with the saved filename. Compare all 64 characters, ignoring letter case.</p>
+    <h3>Windows PowerShell</h3>
+    <code>Get-FileHash -Algorithm SHA256 -LiteralPath ".\clip.mov"</code>
+    <h3>macOS Terminal</h3>
+    <code>shasum -a 256 "./clip.mov"</code>
+    <p>These commands calculate whole-file SHA-256. For a Dropbox content hash, use the block-based option above.</p>
+  </main>
+  <footer>
+    <a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+  </footer>
+</body>
+</html>

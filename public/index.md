@@ -35,7 +35,9 @@ Outbox Downloader is currently in public beta while we continue refining edge-ca
 
 ## Site Navigation & Legal
 
+- [Outbox Blog and tutorials](https://outboxdownloader.com/blog/)
 - [Transfer guide and calculator](https://outboxdownloader.com/guide.html)
+- [Dropbox content hash and SHA-256 file checker](https://outboxdownloader.com/verify.html)
 - [About Us](https://outboxdownloader.com/about.html)
 - [Contact Us](https://outboxdownloader.com/contact.html)
 - [Privacy Policy](https://outboxdownloader.com/privacy.html)

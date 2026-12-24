@@ -1,3 +1,4 @@
+import { tutorialBlog } from './blog.tsx'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { createServer, defineConfig, loadEnv } from 'vite'
@@ -31,6 +32,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      tutorialBlog(),
       {
         name: 'homepage',
         async transformIndexHtml(html, context) {

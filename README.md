@@ -9,9 +9,10 @@ A modern, high-performance product landing page and interactive application simu
   - **Step 2: Interactive Directory Tree**: Expandable/collapsible folders, individual and batch checkbox selection, dynamic byte counters, file type icons, search filtering, and instant preview.
   - **Step 3: Transfers & Telemetry**: Live transfer simulation with dual progress bars (active file and batch), real-time MB/s metrics, pause/resume engine, SHA-256 block hash verification, and live terminal activity log.
   - **Slide-Over Settings Drawer**: Concurrency sliders, HTTP Range rewind safety buffers, and auto-repair toggle.
-- **The Dropbox Problem vs. Outbox Solution**: Visual comparison of Dropbox's 20 GB / 10k file server-side ZIP limits, network drops, and storage waste vs Outbox's selective streaming.
+- **Local file checker**: Compare a file to a SHA-256 checksum or Dropbox content hash in the browser. The standalone page has no uploads or ad scripts.
+- **Transfer guide**: Practice selecting files and estimate the time and disk space needed for a batch.
 - **Engine Capabilities & Feature Grid**: Deep technical breakdown of byte-range resumption, SHA-256 content_hash block integrity, PKCE OAuth, smart directory normalization, and on-demand cloud audits.
-- **Comprehensive Comparison Matrix**: Outbox vs. Dropbox Web ZIP vs. Official Sync Client vs. CLI tools (rclone/wget).
+- **Download options**: Compare Outbox, Dropbox web downloads, selective sync and rclone for different tasks.
 - **Architecture Showcase**: Clean modular Python/PySide6 design pattern (≤400 lines/file rule, QThread non-blocking workers, pytest automation).
 - **Tabbed Installation & Setup Guide**: Standalone Windows `.exe` and macOS `.dmg` setup guides.
 - **Audience & Use Cases**: Video editors, commercial photographers, game developers, sound designers.
@@ -29,6 +30,17 @@ A modern, high-performance product landing page and interactive application simu
 - **Bundler**: Vite 8 with `@tailwindcss/vite`
 
 ---
+
+## Publishing a tutorial
+
+1. Copy `tutorials/template.md` to a new file such as `tutorials/check-disk-space.md`. Use lowercase words separated by hyphens. The filename sets the permanent URL, in this case `/blog/check-disk-space.html`.
+2. Edit the title, one-sentence summary, topic and publication date in the YAML header. Quote titles and summaries containing punctuation. The page supplies the main heading. Use `##` for sections, numbered lists for steps and Markdown for links.
+3. To add a cover photo, save a landscape JPEG, PNG or WebP under `public/images/blog/` and fill in the optional `cover` section shown in the template. Include `src` and `alt`. You can add `credit` and an HTTPS `source` for attribution. A 16:9 photo with the subject near the center works well for both cards and articles. Posts without photos keep the topic icon.
+
+   For screenshots, put files under `public/images/` and use a root-relative path such as `![Selected file count](/images/selected-files.png)`. Anything in `public/` ships with the site, even if the article is a draft. Remove private details first.
+4. Run `npm.cmd run dev` and open the article URL on the local server to preview it. Refresh after edits. With `draft: true`, only the direct development URL displays the article.
+5. Set `draft: false` when ready. Dates control sorting only. Future dates do not schedule publication.
+6. Run `npm.cmd run build`, check `/blog/` with `npm.cmd run preview`, then deploy the contents of `dist/` through the usual hosting process. The blog index, article HTML and sitemap entries are generated automatically. If you remove a previously published tutorial, also remove its old HTML from the host.
 
 ## 💻 Development & Building
 

@@ -7,7 +7,9 @@ Outbox Downloader is a free ($0 USD) public beta desktop application for Windows
 ## Pages
 
 - [Home](https://outboxdownloader.com/): Interactive in-browser simulator, feature overview, download options, installation guide, and FAQ.
+- [Outbox Blog and tutorials](https://outboxdownloader.com/blog/)
 - [Transfer guide and calculator](https://outboxdownloader.com/guide.html)
+- [Dropbox content hash and SHA-256 file checker](https://outboxdownloader.com/verify.html)
 - [About Us](https://outboxdownloader.com/about.html): Mission, engineering standards, and project background.
 - [Contact Us](https://outboxdownloader.com/contact.html): Support email (`contact@outboxdownloader.com`) and contact details.
 - [Privacy Policy](https://outboxdownloader.com/privacy.html): Desktop app, website, local storage, and network privacy details.

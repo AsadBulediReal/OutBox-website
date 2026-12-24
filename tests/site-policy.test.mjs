@@ -23,6 +23,64 @@ const { App } = await vite.ssrLoadModule('/src/App.tsx');
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
+const { blogPages } = await vite.ssrLoadModule('/blog.tsx');
+
+test('published tutorials have direct links, complete HTML, and sitemap entries', () => {
+  const pages = blogPages();
+  const home = renderToStaticMarkup(React.createElement(App));
+  assert.match(home, /<nav[^>]*>[\s\S]*?href="\/blog\/"[\s\S]*?<\/nav>/);
+  const index = pages.get('/blog/');
+  const sitemap = pages.get('/sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/outboxdownloader\.com\/blog\/<\/loc>/);
+  for (const [path, html] of pages) {
+    if (!path.endsWith('.html')) continue;
+    assert.ok(index.includes('href="' + path + '"'));
+    assert.ok(sitemap.includes('<loc>https://outboxdownloader.com' + path + '</loc>'));
+    assert.ok(html.includes('rel="canonical" href="https://outboxdownloader.com' + path + '"'));
+    assert.match(html, /<article>[\s\S]*<h1>[^<]+<\/h1>[\s\S]*<h2>/);
+    assert.match(html, /href="\/blog\/"/);
+  }
+});
+
+test('each starter tutorial uses its credited local photo on the index, article and link preview', () => {
+  const pages = blogPages();
+  const images = new Set();
+  for (const slug of ['choose-raw-photos', 'recover-a-download', 'two-checksums']) {
+    const path = '/blog/' + slug + '.html';
+    const html = pages.get(path);
+    const src = html.match(/<figure><img src="([^"]+)" alt="[^"]+"/)?.[1];
+    assert.ok(src?.startsWith('/images/blog/'));
+    assert.ok(readFileSync(new URL('../public' + src, import.meta.url)).length > 0);
+    assert.ok(pages.get('/blog/').includes('<a href="' + path + '"><span class="photo"><img src="' + src + '"'));
+    assert.ok(html.includes('property="og:image" content="https://outboxdownloader.com' + src + '"'));
+    assert.match(html, /<figcaption>Photo by <a href="https:\/\/unsplash\.com\/photos\//);
+    images.add(src);
+  }
+  assert.equal(images.size, 3);
+});
+
+test('the draft template can be previewed directly but is excluded from publication', () => {
+  const path = '/blog/template.html';
+  const preview = blogPages('tutorials', path);
+  assert.match(preview.get(path), /Your tutorial title/);
+  assert.doesNotMatch(preview.get(path), /<figure>/);
+  assert.ok(preview.get('/blog/').includes('<a href="' + path + '"><span class="art"'));
+  const published = blogPages();
+  assert.equal(published.has(path), false);
+  for (const html of published.values()) assert.ok(!html.includes(path));
+});
+
+test('photography tutorial matches the simulator selection and file sizes', () => {
+  const html = blogPages().get('/blog/choose-raw-photos.html');
+  const photos = PRESET_PROJECTS.find(item => item.id === 'photos');
+  const folder = photos.rootFolder.children.find(item => item.name === 'Client_Selects_5Star');
+  assert.ok(html.includes(folder.name));
+  for (const file of folder.children) assert.ok(html.includes(file.name));
+  const selected = folder.children.filter(item => item.name.includes('Look1'));
+  const size = selected.reduce((sum, item) => sum + item.sizeBytes, 0) / 2 ** 20;
+  assert.ok(html.includes(selected.length + ' items and ' + size.toFixed(1) + ' MiB'));
+});
+
 test('homepage exposes help and release information without a client render', async () => {
   const html = renderToStaticMarkup(React.createElement(App));
   assert.match(html, /href="\/guide\.html"/);
@@ -37,6 +95,30 @@ test('homepage exposes help and release information without a client render', as
   assert.equal(software.downloadUrl, release.winDownloadUrl);
   assert.ok(page.includes(release.macDownloadUrl));
   assert.equal(graph.find(item => item['@type'] === 'FAQPage').mainEntity.length, FAQS.length);
+});
+
+test('visitors can compare download methods and check limits without hover or JavaScript', () => {
+  const html = renderToStaticMarkup(React.createElement(App));
+  const comparison = html.match(/<section id="comparison"[\s\S]*?<\/section>/)[0];
+  for (const url of ['help.dropbox.com/sync/download-entire-folders', 'help.dropbox.com/sync/selective-sync-overview', 'rclone.org/commands/rclone_copy/']) {
+    assert.ok(comparison.includes('href="https://' + url + '"'));
+  }
+  assert.match(comparison, /under 250 GB/);
+  assert.match(comparison, /fewer than 10,000 files/);
+  assert.doesNotMatch(comparison, /Bypasses|All-or-one|20 GB|Restarts from 0%/);
+});
+
+test('the file checker is discoverable and keeps file handling separate from ads and network requests', () => {
+  const home = renderToStaticMarkup(React.createElement(App));
+  assert.match(home, /<nav[^>]*>[\s\S]*?href="\/verify\.html"[\s\S]*?<\/nav>/);
+  assert.match(read('public/guide.html'), /href="\/verify\.html#dropbox"/);
+  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/outboxdownloader.com\/verify\.html<\/loc>/);
+  const checker = read('public/verify.html');
+  assert.match(checker, /default-src 'none'; script-src 'self'/);
+  assert.match(checker, /form-action 'none'/);
+  assert.doesNotMatch(checker, /adsbygoogle|connect-src|<script[^>]+src="https?:/);
+  assert.match(checker, /href="\/#quickstart"/);
+  assert.match(checker, /<input type="file"/);
 });
 
 test('the transfer guide matches the simulator and is listed in the sitemap', () => {

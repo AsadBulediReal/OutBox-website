@@ -7,32 +7,14 @@
   <meta name="description" content="Practice selecting video proxies, estimate transfer time and disk space, and diagnose access, resume and verification problems in Outbox Downloader.">
   <link rel="canonical" href="https://outboxdownloader.com/guide.html">
   <link rel="icon" href="/outbox_icon.svg">
-  <style>
-    :root { color-scheme: light dark; --bg: #f8fafc; --paper: white; --ink: #172033; --link: #174db8; --rule: #d5dfef; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #060913; --paper: #101a2e; --ink: #e3ecff; --link: #90c4ff; --rule: #2f405e; }
-    }
-    body { margin: auto; max-width: 48rem; padding: 0 1.25rem; font: 1.0625rem/1.7 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
-    nav, footer { display: flex; gap: 1rem; flex-wrap: wrap; padding: 1.25rem 0; font-size: .93rem; }
-    nav { border-bottom: 1px solid var(--rule); }
-    nav a:first-child { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: inherit; text-decoration: none; font-weight: 750; }
-    a { color: var(--link); text-underline-offset: .2em; }
-    h1, h2, h3 { line-height: 1.2; letter-spacing: -.025em; }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 2.5rem 0 1rem; }
-    h2 { margin-top: 2.5rem; }
-    li { margin: .65rem 0; }
-    code { overflow-wrap: anywhere; }
-    form { padding: 1.25rem; border: 1px solid var(--rule); background: var(--paper); border-radius: 1rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: 1rem; }
-    label { font-weight: 600; font-size: .92rem; }
-    input { display: block; box-sizing: border-box; width: 100%; font: inherit; color: inherit; margin-top: .5rem; background: var(--bg); border: 1px solid var(--rule); padding: .75rem; border-radius: .5rem; }
-    output { grid-column: 1/-1; color: var(--link); font-weight: 700; }
-    footer { margin-top: 3rem; border-top: 1px solid var(--rule); }
-  </style>
+  <link rel="stylesheet" href="/guides.css">
 </head>
 <body>
   <nav aria-label="Site">
     <a href="/"><img src="/outbox_icon.svg" width="28" height="28" alt=""> Outbox Downloader</a>
+    <a href="/blog/">Blog</a>
     <a href="/#simulator">Simulator</a>
+    <a href="/verify.html">File checker</a>
     <a href="/#quickstart">Install</a>
     <a href="/contact.html">Support</a>
   </nav>
@@ -66,6 +48,7 @@
     <p>Reconnect the drive and check its path and free space. A drive that was D: yesterday may have a different letter today. Keep partial files in place and select the same destination and source again. Some downloads can resume. If the source changed, plan for a fresh copy of that file.</p>
     <h3>Verification reports a mismatch</h3>
     <p>Check the relative folder path as well as the filename. Two folders can each contain a file called <code>final.mov</code>. Ask whether the sender replaced the file during the transfer. Preserve any local edits and download just the affected file to an empty folder. Run verification again. A matching size alone cannot confirm that every byte matches.</p>
+    <p>For a second check, ask the sender to calculate the Dropbox content hash of the original. Open the <a href="/verify.html#dropbox">local file checker</a>, select the downloaded copy and paste their result. Pick the same method on both devices.</p>
     <p>If the problem repeats during the beta, <a href="/contact.html">contact support</a> with your operating system, Outbox version, the step that failed and the error text. Remove private paths, shared links, passwords and authorization codes.</p>
   </main>
   <footer>

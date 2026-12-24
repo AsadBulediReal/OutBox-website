@@ -25,6 +25,10 @@ export function InstallerDetails({ os, release }: { os: 'win' | 'mac'; release: 
           <p className="mt-1 text-xs">Checksum unavailable for this file.</p>
         )}
       </div>
+      {hasDigest && (
+        <p>Copy the checksum above and <a href="/verify.html" target="_blank" rel="noopener noreferrer"
+          className="font-semibold text-blue-700 dark:text-blue-300 underline">check the installer in your browser</a> (opens in a new tab).</p>
+      )}
       <details key={os}>
         <summary className="cursor-pointer font-semibold text-blue-700 dark:text-blue-300">
           {windows ? 'How to install on Windows' : 'How to verify the macOS installer'}
