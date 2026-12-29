@@ -2,6 +2,12 @@
   "ads": [
     {
       "badge": "Special Deal",
+      "background_color": "#172554",
+      "border_color": "#3B82F6",
+      "badge_color": "#BFDBFE",
+      "badge_background_color": "#1E3A8A",
+      "button_color": "#DBEAFE",
+      "button_background_color": "#1D4ED8",
       "title": "pCloud Lifetime Storage \u2014 Up to 10TB",
       "description": "One-time payment, lifetime access. Plans from $219. No subscriptions ever.",
       "cta": "Get Lifetime Deal \u2192",
@@ -10,6 +16,12 @@
     {
       "badge": "Partner",
       "title": "Surfshark VPN",
+      "background_color": "#0B3037",
+      "border_color": "#14B8A6",
+      "badge_color": "#99F6E4",
+      "badge_background_color": "#115E59",
+      "button_color": "#042F2E",
+      "button_background_color": "#5EEAD4",
       "description": "Protect your online privacy with Surfshark VPN.",
       "cta": "Get VPN \u2192",
       "url": "https://get.surfshark.net/aff_c?offer_id=2065&aff_id=51656"
@@ -17,6 +29,12 @@
     {
       "badge": "Partner",
       "title": "Surfshark Antivirus",
+      "background_color": "#142F25",
+      "border_color": "#22C55E",
+      "badge_color": "#BBF7D0",
+      "badge_background_color": "#14532D",
+      "button_color": "#052E16",
+      "button_background_color": "#86EFAC",
       "description": "Protect your devices with Surfshark Antivirus.",
       "cta": "Get Antivirus \u2192",
       "url": "https://get.surfshark.net/aff_c?offer_id=2071&aff_id=51656"
@@ -24,6 +42,12 @@
     {
       "badge": "Partner",
       "title": "Surfshark Adblock",
+      "background_color": "#291D45",
+      "border_color": "#A78BFA",
+      "badge_color": "#E9D5FF",
+      "badge_background_color": "#58328B",
+      "button_color": "#2E1065",
+      "button_background_color": "#C4B5FD",
       "description": "Block unwanted ads with Surfshark Adblock.",
       "cta": "Get Adblock \u2192",
       "url": "https://get.surfshark.net/aff_c?offer_id=2070&aff_id=51656"
@@ -31,6 +55,12 @@
     {
       "badge": "Partner",
       "title": "Surfshark Anti-scam",
+      "background_color": "#3D2416",
+      "border_color": "#F59E0B",
+      "badge_color": "#FDE68A",
+      "badge_background_color": "#78350F",
+      "button_color": "#451A03",
+      "button_background_color": "#FCD34D",
       "description": "Help protect yourself from scams with Surfshark Anti-scam.",
       "cta": "Get Anti-scam \u2192",
       "url": "https://get.surfshark.net/aff_c?offer_id=2069&aff_id=51656"
