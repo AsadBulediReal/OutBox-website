@@ -8,6 +8,14 @@ import type { Plugin } from 'vite'
 
 const site = 'https://outboxdownloader.com'
 const markdown = new MarkdownIt({ html: false })
+// Render optional instructions without enabling raw HTML in tutorials.
+const renderFence = markdown.renderer.rules.fence!
+markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
+  const { info, content } = tokens[index]
+  const label = info.trim().match(/^details\s+(.+)$/)?.[1]
+  if (!label) return renderFence(tokens, index, options, env, renderer)
+  return `<details><summary>${markdown.utils.escapeHtml(label)}</summary>\n${markdown.render(content)}</details>\n`
+}
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
 
 interface Cover {

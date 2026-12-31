@@ -34,6 +34,11 @@ export function InstallerDetails({ os, release }: { os: 'win' | 'mac'; release: 
           {windows ? 'How to install on Windows' : 'How to verify the macOS installer'}
         </summary>
         <div className="mt-3 space-y-3">
+          {windows && (
+            <a href="/blog/install-outbox-on-windows.html" className="block font-semibold text-blue-700 underline dark:text-blue-300">
+              Windows installation guide with pictures and SmartScreen help
+            </a>
+          )}
           <p className="break-words"><code className="break-all">{fileName}</code> · Published <time dateTime={release.releaseDate}>{release.releaseDate}</time></p>
           {hasDigest && (
             <>
@@ -45,9 +50,9 @@ export function InstallerDetails({ os, release }: { os: 'win' | 'mac'; release: 
             </>
           )}
           {windows && (
-            <p>Windows SmartScreen may flag a new release as unrecognized. If you see “Unknown publisher”,
-              select <strong>More info</strong> to check the app name. If Windows reports malware or you’re unsure
-              of the source, cancel setup. Once you trust the file, open the .exe and follow the setup wizard.</p>
+            <p>Outbox is in beta. Windows SmartScreen may not recognize a new release.
+              Select <strong>More info</strong> to check the installer name. “Unknown publisher” means Windows
+              couldn’t verify the publisher. If Windows reports malware, cancel setup.</p>
           )}
           {release.releaseUrl && (
             <a href={release.releaseUrl} target="_blank" rel="noopener noreferrer"

@@ -42,6 +42,31 @@ test('published tutorials have direct links, complete HTML, and sitemap entries'
   }
 });
 
+test('Windows installation help links to a published guide with an image for every step', () => {
+  const path = '/blog/install-outbox-on-windows.html';
+  const guide = blogPages().get(path);
+  assert.ok(guide);
+  const optional = guide.match(/<details><summary>[^<]*checksum[^<]*<\/summary>[\s\S]*?<\/details>/i)?.[0];
+  assert.ok(optional, 'Checksum help starts collapsed');
+  assert.match(optional, /href="\/verify\.html"/);
+  assert.match(optional, /checksum\.png/);
+  assert.match(optional, /match\.png/);
+  const main = guide.replace(optional, '');
+  assert.doesNotMatch(main, /SHA-256|checksum\.png|match\.png/);
+  assert.match(main, /smartscreen-details\.png/);
+  const steps = main.split(/<h2>\d+\. /).slice(1);
+  assert.ok(steps.length > 0);
+  for (const step of steps) {
+    const image = step.match(/<a href="(\/images\/blog\/[^"]+)"><img src="\1" alt="[^"]+"/);
+    assert.ok(image, 'Each step needs an accessible image that opens at full size');
+    assert.ok(readFileSync(new URL('../public' + image[1], import.meta.url)).length > 0);
+  }
+  for (const initialOs of ['win', 'mac']) {
+    const html = renderToStaticMarkup(React.createElement(DownloadModal, { isOpen: true, initialOs, onClose() {} }));
+    assert.equal(html.includes('href="' + path + '"'), initialOs === 'win');
+  }
+});
+
 test('each starter tutorial uses its credited local photo on the index, article and link preview', () => {
   const pages = blogPages();
   const images = new Set();
