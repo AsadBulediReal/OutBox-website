@@ -1,4 +1,4 @@
-﻿import { readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../public/oauth-callback.html', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
-function runCallback(search) {
+function runCallback(search, fetch) {
   const elements = {
     heading: { textContent: '' },
     message: { textContent: '' },
@@ -16,8 +16,8 @@ function runCallback(search) {
     location: { search, pathname: '/oauth-callback.html', href: '' },
     history: { replaceState(_state, _title, path) { this.path = path; } },
   };
-  runInNewContext(script, { window, document: { getElementById: id => elements[id] }, URL, URLSearchParams });
-  return { window, elements };
+  const pending = runInNewContext(script, { window, fetch, AbortSignal, document: { getElementById: id => elements[id] }, URL, URLSearchParams });
+  return { window, elements, pending };
 }
 
 test('forwards the code and state safely to the app and clears the browser URL', () => {
@@ -48,4 +48,50 @@ test('does not open the app for failed, incomplete, or ambiguous callbacks', () 
     assert.equal(elements.heading.textContent, 'Could not connect Dropbox');
     assert.equal(window.history.path, '/oauth-callback.html');
   }
+});
+
+const webState = 'a'.repeat(22) + '==|web1.' + 'b'.repeat(64);
+
+test('delivers before prompting, with only a focus link in the browser', async () => {
+  let request;
+  const { window, elements, pending } = runCallback('?' + new URLSearchParams({
+    code: 'a+b&c', state: webState, extra: 'ignore',
+  }), async (url, options) => {
+    request = { url, options };
+    return { status: 204 };
+  });
+  assert.equal(window.history.path, '/oauth-callback.html');
+  assert.equal(window.location.href, '');
+  await pending;
+  assert.equal(request.url, '/oauth-relay.php');
+  assert.equal(request.options.method, 'POST');
+  assert.equal(request.options.redirect, 'error');
+  assert.deepEqual(JSON.parse(request.options.body), { state: webState, code: 'a+b&c' });
+  assert.equal(window.location.href, 'outboxdownloader://oauth/done');
+  assert.equal(elements['open-app'].href, window.location.href);
+  assert.match(elements.message.textContent, /automatically/);
+});
+
+test('denial cancels the matching session without opening the app', async () => {
+  let data;
+  const { window, pending } = runCallback('?' + new URLSearchParams({
+    error: 'access_denied', state: webState,
+  }), async (_, options) => {
+    data = JSON.parse(options.body);
+    return { status: 204 };
+  });
+  await pending;
+  assert.deepEqual(data, { error: 'access_denied', state: webState });
+  assert.equal(window.location.href, '');
+});
+
+test('keeps the original app handoff available if the relay is down', async () => {
+  const { window, pending } = runCallback('?' + new URLSearchParams({
+    code: 'fallback', state: webState,
+  }), async () => ({ status: 503 }));
+  await pending;
+  const target = new URL(window.location.href);
+  assert.equal(target.pathname, '/callback');
+  assert.equal(target.searchParams.get('state'), webState);
+  assert.equal(target.searchParams.get('code'), 'fallback');
 });

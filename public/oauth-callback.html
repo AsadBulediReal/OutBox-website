@@ -36,28 +36,61 @@
       </div>
       <p class="eyebrow">Dropbox connection</p>
       <h1 id="heading">Returning to Outbox Downloader</h1>
-      <p id="message">Allow your browser to open Outbox Downloader to finish connecting Dropbox.</p>
+      <p id="message">Checking your Dropbox approval…</p>
       <a id="open-app" hidden>Open Outbox Downloader <span aria-hidden="true">&nearr;</span></a>
     </main>
   </div>
   <footer class="footer">Outbox Downloader &nbsp;&middot;&nbsp; Your files, your way.</footer>
   <script>
-    (() => {
+    (async () => {
       const params = new URLSearchParams(window.location.search);
       const codes = params.getAll('code');
       const states = params.getAll('state');
       // Remove credentials from the address bar and browser history before opening the app.
       window.history.replaceState(null, '', window.location.pathname);
-      if (params.has('error') || codes.length !== 1 || states.length !== 1 ||
-          !codes[0].trim() || !states[0].trim()) {
-        document.getElementById('heading').textContent = 'Could not connect Dropbox';
-        document.getElementById('message').textContent = 'Return to Outbox Downloader and try connecting Dropbox again.';
-        return;
+      const heading = document.getElementById('heading');
+      const message = document.getElementById('message');
+      const link = document.getElementById('open-app');
+      const state = states[0];
+      const website = states.length === 1 && /^[\w-]{22}==\|web1\.[a-f0-9]{64}$/.test(state);
+      const denied = params.getAll('error').length === 1 && params.get('error') === 'access_denied' && !codes.length;
+      const valid = !params.has('error') && codes.length === 1 && codes[0].trim() &&
+                    states.length === 1 && state.trim();
+      if (!valid) {
+        heading.textContent = 'Could not connect Dropbox';
+        message.textContent = 'Return to Outbox Downloader and try connecting Dropbox again.';
+        if (!website || !denied) return;
       }
+
+      if (website) {
+        if (valid) message.textContent = 'Sending approval to the running app…';
+        try {
+          const response = await fetch('/oauth-relay.php', {
+            method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(denied ? { state, error: 'access_denied' } : { state, code: codes[0] }),
+            signal: AbortSignal.timeout(8000),
+          });
+          if (denied) return;
+          if (response.status === 204) {
+            heading.textContent = 'Dropbox approval received';
+            message.textContent = 'Sign-in continues automatically. You can dismiss the prompt or open Outbox Downloader to bring it to the front.';
+            link.href = 'outboxdownloader://oauth/done';
+            link.hidden = false;
+            window.location.href = link.href;
+            return;
+          }
+        } catch {
+          // Keep the original app link available if the website service is offline.
+        }
+        if (denied) return;
+      }
+
+      // Older app versions and unavailable relays use the original protocol handoff.
+      message.textContent = 'Allow your browser to open Outbox Downloader to finish connecting Dropbox.';
       const callback = new URL('outboxdownloader://oauth/callback');
       callback.searchParams.set('code', codes[0]);
-      callback.searchParams.set('state', states[0]);
-      const link = document.getElementById('open-app');
+      callback.searchParams.set('state', state);
       link.href = callback.toString();
       link.hidden = false;
       window.location.href = link.href;

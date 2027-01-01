@@ -313,8 +313,9 @@
     <h2 id="dropbox-oauth">4. Dropbox API &amp; OAuth 2.0 (PKCE)</h2>
     <ul>
       <li>Sign-in uses Dropbox OAuth 2.0 with PKCE and offline access (<code>token_access_type="offline"</code>, <code>force_reapprove=true</code>).</li>
-      <li>The app supports three callback methods: a local loopback address (<code>http://127.0.0.1:...</code>), the website redirect page (<a href="/oauth-callback.html"><code>oauth-callback.html</code></a> &rarr; <code>outboxdownloader://oauth/callback</code>), or manual authorization code paste.</li>
-      <li><strong>Website OAuth callback page:</strong> <code>oauth-callback.html</code> runs client-side JavaScript only. It removes the authorization parameters from the browser&rsquo;s address bar and history, then passes the <code>code</code> and <code>state</code> back to the desktop app via the <code>outboxdownloader://</code> protocol. It does not store or send the authorization code to Outbox servers.</li>
+      <li>By default, Dropbox redirects your browser to the <a href="/oauth-callback.html">Outbox website</a>. The app also supports a local loopback address and manual authorization code entry.</li>
+      <li><strong>Website OAuth callback page</strong> removes the authorization parameters from the address bar and sends the one-time code or denial and session state to <code>oauth-relay.php</code> over HTTPS. The relay uses the IP address seen by the website to match the browser and app, stores a session-specific hash instead of the address in its table, and holds the encrypted response for the waiting app. It clears the response on collection. Pending sessions expire after three minutes and the relay removes expired records on the next valid request. The desktop app exchanges the code directly with Dropbox. The relay never receives your Dropbox access or refresh tokens.</li>
+      <li>Older versions and fallback sign-ins use the <code>outboxdownloader://</code> link to pass the code and state to the app. After automatic delivery, this link only brings the app to the front.</li>
       <li>After signing in, the app communicates directly with Dropbox&rsquo;s API to read your account profile (<code>display_name</code>, <code>email</code>, <code>country</code>, <code>account_id</code>) and to list and download shared links you choose.</li>
     </ul>
 
