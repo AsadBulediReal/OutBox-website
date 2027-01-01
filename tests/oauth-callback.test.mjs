@@ -22,15 +22,15 @@ function runCallback(search, fetch) {
 
 test('forwards the code and state safely to the app and clears the browser URL', () => {
   const { window, elements } = runCallback('?code=a%2Bb%26c&state=x%2Fy&extra=ignored');
-  const target = new URL(window.location.href);
+  assert.equal(window.location.href, '');
+  assert.equal(elements['open-app'].hidden, false);
+  const target = new URL(elements['open-app'].href);
   assert.equal(target.protocol, 'outboxdownloader:');
   assert.equal(target.host, 'oauth');
   assert.equal(target.pathname, '/callback');
   assert.equal(target.searchParams.get('code'), 'a+b&c');
   assert.equal(target.searchParams.get('state'), 'x/y');
   assert.equal(target.searchParams.size, 2);
-  assert.equal(elements['open-app'].href, window.location.href);
-  assert.equal(elements['open-app'].hidden, false);
   assert.equal(window.history.path, '/oauth-callback.html');
 });
 
@@ -52,7 +52,7 @@ test('does not open the app for failed, incomplete, or ambiguous callbacks', () 
 
 const webState = 'a'.repeat(22) + '==|web1.' + 'b'.repeat(64);
 
-test('delivers before prompting, with only a focus link in the browser', async () => {
+test('delivers approval without opening the app until the user clicks the link', async () => {
   let request;
   const { window, elements, pending } = runCallback('?' + new URLSearchParams({
     code: 'a+b&c', state: webState, extra: 'ignore',
@@ -68,8 +68,9 @@ test('delivers before prompting, with only a focus link in the browser', async (
   assert.equal(request.options.redirect, 'error');
   assert.deepEqual(JSON.parse(request.options.body), { state: webState, code: 'a+b&c' });
   assert.equal(window.location.href, '');
-  assert.equal(elements['open-app'].hidden, true);
-  assert.match(elements.message.textContent, /automatically/);
+  assert.equal(elements['open-app'].href, 'outboxdownloader://oauth/done');
+  assert.equal(elements['open-app'].hidden, false);
+  assert.match(elements.message.textContent, /You can return to Outbox Downloader/);
 });
 
 test('denial cancels the matching session without opening the app', async () => {
@@ -86,11 +87,13 @@ test('denial cancels the matching session without opening the app', async () => 
 });
 
 test('keeps the original app handoff available if the relay is down', async () => {
-  const { window, pending } = runCallback('?' + new URLSearchParams({
+  const { window, elements, pending } = runCallback('?' + new URLSearchParams({
     code: 'fallback', state: webState,
   }), async () => ({ status: 503 }));
   await pending;
-  const target = new URL(window.location.href);
+  assert.equal(window.location.href, '');
+  assert.equal(elements['open-app'].hidden, false);
+  const target = new URL(elements['open-app'].href);
   assert.equal(target.pathname, '/callback');
   assert.equal(target.searchParams.get('state'), webState);
   assert.equal(target.searchParams.get('code'), 'fallback');

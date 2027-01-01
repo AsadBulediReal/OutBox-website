@@ -74,7 +74,9 @@
           if (denied) return;
           if (response.status === 204) {
             heading.textContent = 'Dropbox approval received';
-            message.textContent = 'Your approval was sent to Outbox Downloader. Sign-in will continue there automatically.';
+            message.textContent = 'Your Dropbox approval was received. You can return to Outbox Downloader, or open it here if needed.';
+            link.href = 'outboxdownloader://oauth/done';
+            link.hidden = false;
             return;
           }
         } catch {
@@ -84,13 +86,12 @@
       }
 
       // Older app versions and unavailable relays use the original protocol handoff.
-      message.textContent = 'Allow your browser to open Outbox Downloader to finish connecting Dropbox.';
+      message.textContent = 'Your Dropbox approval is ready. Return to Outbox Downloader, or open it here if needed.';
       const callback = new URL('outboxdownloader://oauth/callback');
       callback.searchParams.set('code', codes[0]);
       callback.searchParams.set('state', state);
       link.href = callback.toString();
       link.hidden = false;
-      window.location.href = link.href;
     })();
   </script>
 </body>
