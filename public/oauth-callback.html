@@ -79,9 +79,10 @@
             if (response.status === 204) return;
           } else if (response.status === 204) {
             heading.textContent = 'Dropbox approval received';
-            message.textContent = 'Your approval reached Outbox Downloader. You can return to the app, or open it here if needed.';
+            message.textContent = 'Your approval reached Outbox Downloader. If your browser asks, you can open the app or cancel and return to it.';
             link.href = 'outboxdownloader://oauth/done';
             link.hidden = false;
+            window.location.href = link.href;
             return;
           }
         } catch {

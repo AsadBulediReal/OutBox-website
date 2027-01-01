@@ -52,7 +52,7 @@ test('does not open the app for failed, incomplete, or ambiguous callbacks', () 
 
 const webState = 'a'.repeat(22) + '==|web1.' + 'b'.repeat(64);
 
-test('delivers website approval through the relay without requiring the app-open prompt', async () => {
+test('delivers website approval through the relay and then shows the app-open prompt', async () => {
   let request;
   const { window, elements, pending } = runCallback('?' + new URLSearchParams({
     code: 'a+b&c', state: webState, extra: 'ignore',
@@ -66,7 +66,8 @@ test('delivers website approval through the relay without requiring the app-open
   assert.equal(request.url, '/oauth-relay.php');
   assert.equal(request.options.method, 'POST');
   assert.deepEqual(JSON.parse(request.options.body), { state: webState, code: 'a+b&c' });
-  assert.equal(elements['open-app'].href, 'outboxdownloader://oauth/done');
+  assert.equal(window.location.href, 'outboxdownloader://oauth/done');
+  assert.equal(elements['open-app'].href, window.location.href);
   assert.equal(elements['open-app'].hidden, false);
   assert.match(elements.message.textContent, /Your approval reached Outbox Downloader/);
 });
