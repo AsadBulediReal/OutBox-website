@@ -63,19 +63,29 @@ On the **Returning to Outbox Downloader** page, select the blue **Open Outbox Do
 [![The blue Open Outbox Downloader button on the browser return page.](/images/blog/account/return.png)](/images/blog/account/return.png "highlight 422 814 516 124 frame 110 0 1140 1080 of 1360x1120")
 ~~~
 
-## 8. Open settings in Outbox
+## 8. Review and accept the Privacy Policy
+
+Right after you return to Outbox, the **Privacy Policy** pop-up appears. Select **Read the Privacy Policy** to review it, then check **I agree to the Privacy Policy**.
+
+[![Outbox Privacy Policy pop-up with the I agree to the Privacy Policy checkbox highlighted.](/images/blog/account/privacy-policy.png)](/images/blog/account/privacy-policy.png "highlight 20 170 181 25 frame 0 0 442 258 of 442x258")
+
+Once the box is checked, select **Continue**. If you don’t agree, select **Cancel**.
+
+[![Outbox Privacy Policy pop-up with I agree to the Privacy Policy checked and Continue highlighted.](/images/blog/account/privacy-policy-continue.png)](/images/blog/account/privacy-policy-continue.png "highlight-right 333 198 86 40 frame 0 0 440 250 of 440x250")
+
+## 9. Open settings in Outbox
 
 Back in Outbox, select the **gear icon** in the upper-right corner, next to **Transfers**. This opens **Settings & Diagnostics**. The examples below show the controls you’ll use in the app.
 
 [![Example toolbar with the settings gear highlighted beside Transfers.](/images/blog/account/settings.png)](/images/blog/account/settings.png "highlight-right 1633 90 180 180 frame 0 0 2112 360 of 2112x360")
 
-## 9. Check or switch your Dropbox account
+## 10. Check or switch your Dropbox account
 
 Under **Dropbox Account**, check the email address. If the folder invitation went to another address, select **Switch** and sign in with that account. If the address is correct, close settings. The example below uses a sample email address.
 
 [![Example Dropbox Account settings with Switch highlighted beside the connected email address.](/images/blog/account/account.png)](/images/blog/account/account.png "highlight 831 309 172 98 frame 0 0 1360 516 of 1360x516")
 
-## 10. Load your shared folder
+## 11. Load your shared folder
 
 Paste your link into **Paste Dropbox Shared Link** and select **Load Folders**. The [transfer guide](/guide.html) walks you through choosing files and trying a small download.
 
@@ -85,11 +95,11 @@ Paste your link into **Paste Dropbox Shared Link** and select **Load Folders**. 
 
 - **Your email is already in use.** Sign in with that address in step 2. If you’ve forgotten your Dropbox password, choose **Forgot password?** when prompted for it.
 - **The browser says “Could not connect Dropbox”.** Return to Outbox, select **Log In to Dropbox** again, and finish in the new tab.
-- **The folder won’t open.** Open the link on Dropbox with the account you checked in step 9. If Dropbox asks you to request access, ask the sender to share the folder with that address.
+- **The folder won’t open.** Open the link on Dropbox with the account you checked in step 10. If Dropbox asks you to request access, ask the sender to share the folder with that address.
 
 ## How to sign out
 
-Open **Settings & Diagnostics** using the gear in step 8. Under **Dropbox Account**, select **Sign Out**.
+Open **Settings & Diagnostics** using the gear in step 9. Under **Dropbox Account**, select **Sign Out**.
 
 [![Example Dropbox Account settings with Sign Out highlighted to the right of Switch.](/images/blog/account/account.png)](/images/blog/account/account.png "highlight-right 1006 309 201 98 frame 0 0 1360 516 of 1360x516")
 
