@@ -57,13 +57,17 @@
       const valid = !params.has('error') && codes.length === 1 && codes[0].trim() &&
                     states.length === 1 && state.trim();
       if (!valid) {
-        heading.textContent = 'Could not connect Dropbox';
-        message.textContent = 'Return to Outbox Downloader and try connecting Dropbox again.';
-        if (!website || !denied) return;
+        if (website && denied) {
+          heading.textContent = 'Dropbox access was not approved';
+          message.textContent = 'Cancelling the pending sign-in…';
+        } else {
+          heading.textContent = 'Could not connect Dropbox';
+          message.textContent = 'Return to Outbox Downloader and try connecting Dropbox again.';
+          return;
+        }
       }
 
       if (website) {
-        if (valid) message.textContent = 'Sending approval to the running app…';
         try {
           const response = await fetch('/oauth-relay.php', {
             method: 'POST', credentials: 'omit', redirect: 'error', cache: 'no-store',
@@ -71,27 +75,32 @@
             body: JSON.stringify(denied ? { state, error: 'access_denied' } : { state, code: codes[0] }),
             signal: AbortSignal.timeout(8000),
           });
-          if (denied) return;
-          if (response.status === 204) {
+          if (denied) {
+            if (response.status === 204) return;
+          } else if (response.status === 204) {
             heading.textContent = 'Dropbox approval received';
-            message.textContent = 'Your Dropbox approval was received. You can return to Outbox Downloader, or open it here if needed.';
+            message.textContent = 'Your approval reached Outbox Downloader. You can return to the app, or open it here if needed.';
             link.href = 'outboxdownloader://oauth/done';
             link.hidden = false;
             return;
           }
         } catch {
-          // Keep the original app link available if the website service is offline.
+          // Fall back to the direct app handoff if the relay is unavailable.
         }
-        if (denied) return;
+        if (denied) {
+          message.textContent = 'Could not cancel the pending sign-in. Return to Outbox Downloader and try again.';
+          return;
+        }
       }
 
-      // Older app versions and unavailable relays use the original protocol handoff.
-      message.textContent = 'Your Dropbox approval is ready. Return to Outbox Downloader, or open it here if needed.';
+      if (!valid) return;
+      message.textContent = 'Opening Outbox Downloader to finish connecting Dropbox.';
       const callback = new URL('outboxdownloader://oauth/callback');
       callback.searchParams.set('code', codes[0]);
       callback.searchParams.set('state', state);
       link.href = callback.toString();
       link.hidden = false;
+      window.location.href = link.href;
     })();
   </script>
 </body>

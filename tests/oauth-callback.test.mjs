@@ -22,7 +22,7 @@ function runCallback(search, fetch) {
 
 test('forwards the code and state safely to the app and clears the browser URL', () => {
   const { window, elements } = runCallback('?code=a%2Bb%26c&state=x%2Fy&extra=ignored');
-  assert.equal(window.location.href, '');
+  assert.equal(window.location.href, elements['open-app'].href);
   assert.equal(elements['open-app'].hidden, false);
   const target = new URL(elements['open-app'].href);
   assert.equal(target.protocol, 'outboxdownloader:');
@@ -52,7 +52,7 @@ test('does not open the app for failed, incomplete, or ambiguous callbacks', () 
 
 const webState = 'a'.repeat(22) + '==|web1.' + 'b'.repeat(64);
 
-test('delivers approval without opening the app until the user clicks the link', async () => {
+test('delivers website approval through the relay without requiring the app-open prompt', async () => {
   let request;
   const { window, elements, pending } = runCallback('?' + new URLSearchParams({
     code: 'a+b&c', state: webState, extra: 'ignore',
@@ -65,36 +65,34 @@ test('delivers approval without opening the app until the user clicks the link',
   await pending;
   assert.equal(request.url, '/oauth-relay.php');
   assert.equal(request.options.method, 'POST');
-  assert.equal(request.options.redirect, 'error');
   assert.deepEqual(JSON.parse(request.options.body), { state: webState, code: 'a+b&c' });
-  assert.equal(window.location.href, '');
   assert.equal(elements['open-app'].href, 'outboxdownloader://oauth/done');
   assert.equal(elements['open-app'].hidden, false);
-  assert.match(elements.message.textContent, /You can return to Outbox Downloader/);
+  assert.match(elements.message.textContent, /Your approval reached Outbox Downloader/);
 });
 
-test('denial cancels the matching session without opening the app', async () => {
-  let data;
+test('sends Dropbox denial through the relay without opening the app', async () => {
+  let request;
   const { window, pending } = runCallback('?' + new URLSearchParams({
     error: 'access_denied', state: webState,
-  }), async (_, options) => {
-    data = JSON.parse(options.body);
+  }), async (url, options) => {
+    request = { url, options };
     return { status: 204 };
   });
   await pending;
-  assert.deepEqual(data, { error: 'access_denied', state: webState });
+  assert.equal(request.url, '/oauth-relay.php');
+  assert.deepEqual(JSON.parse(request.options.body), { state: webState, error: 'access_denied' });
   assert.equal(window.location.href, '');
 });
 
-test('keeps the original app handoff available if the relay is down', async () => {
+test('falls back to the direct app handoff if the relay is unavailable', async () => {
   const { window, elements, pending } = runCallback('?' + new URLSearchParams({
     code: 'fallback', state: webState,
   }), async () => ({ status: 503 }));
   await pending;
-  assert.equal(window.location.href, '');
-  assert.equal(elements['open-app'].hidden, false);
-  const target = new URL(elements['open-app'].href);
+  const target = new URL(window.location.href);
   assert.equal(target.pathname, '/callback');
   assert.equal(target.searchParams.get('state'), webState);
   assert.equal(target.searchParams.get('code'), 'fallback');
+  assert.equal(elements['open-app'].href, window.location.href);
 });

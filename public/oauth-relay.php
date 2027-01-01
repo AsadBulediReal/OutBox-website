@@ -14,6 +14,13 @@ function respond(int $status, ?array $data = null): void {
     exit;
 }
 
+function unavailable(string $reason): void {
+    // Log only operational causes. OAuth codes, state, secrets, and addresses
+    // must never be written to server logs.
+    error_log('[oauth-relay] ' . $reason);
+    respond(503);
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(405);
 }
@@ -47,9 +54,22 @@ try {
     // read secret is persisted. The unexpired state is required to decrypt.
     umask(0077);
     $dir = sys_get_temp_dir() . '/outbox-' . hash('sha256', __DIR__);
-    if ((!is_dir($dir) && !@mkdir($dir, 0700) && !is_dir($dir)) || is_link($dir) ||
-        fileowner($dir) !== fileowner(__FILE__) || !extension_loaded('sodium')) {
-        respond(503);
+    if (!is_dir($dir) && !@mkdir($dir, 0700) && !is_dir($dir)) {
+        unavailable('cannot create private temporary directory');
+    }
+    if (is_link($dir)) {
+        unavailable('private temporary directory is a symlink');
+    }
+    $directoryOwner = @fileowner($dir);
+    $scriptOwner = @fileowner(__FILE__);
+    if ($directoryOwner === false || $scriptOwner === false || $directoryOwner !== $scriptOwner) {
+        unavailable('private temporary directory ownership check failed');
+    }
+    if (!extension_loaded('sodium')) {
+        unavailable('PHP Sodium extension is unavailable');
+    }
+    if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
+        unavailable('PDO SQLite driver is unavailable');
     }
     $db = new PDO('sqlite:' . $dir . '/callbacks.sqlite', null, null, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 2,
@@ -62,7 +82,7 @@ try {
     // client-supplied forwarding headers or store the address in the table.
     $address = inet_pton($_SERVER['REMOTE_ADDR'] ?? '');
     if ($address === false) {
-        respond(503);
+        unavailable('server did not provide a valid remote address');
     }
     $id = hash_hmac('sha256', $address, $state);
     $key = sodium_crypto_generichash($state, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
@@ -78,6 +98,8 @@ try {
         if ($db->query('SELECT COUNT(*) FROM callbacks')->fetchColumn() < 2048) {
             $db->prepare('INSERT INTO callbacks (id, expires) VALUES (?, ?)')->execute([$id, time() + 180]);
             $status = 202;
+        } else {
+            error_log('[oauth-relay] pending callback capacity reached');
         }
     } elseif ($poll && $row['payload'] === null) {
         $status = 202;
@@ -103,5 +125,6 @@ try {
     $db->exec('COMMIT');
     respond($status, $output);
 } catch (Throwable $e) {
+    error_log('[oauth-relay] ' . get_class($e) . ': ' . $e->getMessage());
     respond(503);
 }
