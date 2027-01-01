@@ -74,10 +74,7 @@
           if (denied) return;
           if (response.status === 204) {
             heading.textContent = 'Dropbox approval received';
-            message.textContent = 'Sign-in continues automatically. You can dismiss the prompt or open Outbox Downloader to bring it to the front.';
-            link.href = 'outboxdownloader://oauth/done';
-            link.hidden = false;
-            window.location.href = link.href;
+            message.textContent = 'Your approval was sent to Outbox Downloader. Sign-in will continue there automatically.';
             return;
           }
         } catch {

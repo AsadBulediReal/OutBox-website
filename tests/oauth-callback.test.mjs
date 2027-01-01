@@ -67,8 +67,8 @@ test('delivers before prompting, with only a focus link in the browser', async (
   assert.equal(request.options.method, 'POST');
   assert.equal(request.options.redirect, 'error');
   assert.deepEqual(JSON.parse(request.options.body), { state: webState, code: 'a+b&c' });
-  assert.equal(window.location.href, 'outboxdownloader://oauth/done');
-  assert.equal(elements['open-app'].href, window.location.href);
+  assert.equal(window.location.href, '');
+  assert.equal(elements['open-app'].hidden, true);
   assert.match(elements.message.textContent, /automatically/);
 });
 
