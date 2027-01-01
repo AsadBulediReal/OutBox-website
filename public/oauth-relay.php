@@ -65,8 +65,9 @@ try {
     if ($directoryOwner === false || $scriptOwner === false || $directoryOwner !== $scriptOwner) {
         unavailable('private temporary directory ownership check failed');
     }
-    if (!extension_loaded('sodium')) {
-        unavailable('PHP Sodium extension is unavailable');
+    if (!extension_loaded('openssl') ||
+        !in_array('aes-256-gcm', array_map('strtolower', openssl_get_cipher_methods()), true)) {
+        unavailable('PHP OpenSSL AES-256-GCM support is unavailable');
     }
     if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         unavailable('PDO SQLite driver is unavailable');
@@ -85,7 +86,7 @@ try {
         unavailable('server did not provide a valid remote address');
     }
     $id = hash_hmac('sha256', $address, $state);
-    $key = sodium_crypto_generichash($state, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
+    $key = hash('sha256', $state, true);
     $query = $db->prepare('SELECT payload FROM callbacks WHERE id = ?');
     $query->execute([$id]);
     $row = $query->fetch(PDO::FETCH_ASSOC);
@@ -105,8 +106,15 @@ try {
         $status = 202;
     } elseif ($poll && $row['payload'] !== '') {
         $sealed = base64_decode($row['payload'], true);
-        $size = SODIUM_CRYPTO_SECRETBOX_NONCEBYTES;
-        $plain = sodium_crypto_secretbox_open(substr($sealed, $size), substr($sealed, 0, $size), $key);
+        $nonceSize = 12;
+        $tagSize = 16;
+        if (strlen($sealed) < $nonceSize + $tagSize) {
+            throw new RuntimeException('Invalid encrypted callback payload');
+        }
+        $nonce = substr($sealed, 0, $nonceSize);
+        $tag = substr($sealed, $nonceSize, $tagSize);
+        $ciphertext = substr($sealed, $nonceSize + $tagSize);
+        $plain = openssl_decrypt($ciphertext, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $nonce, $tag);
         if ($plain === false) {
             throw new RuntimeException();
         }
@@ -117,8 +125,13 @@ try {
         $status = 200;
     } elseif (!$poll && $row && $row['payload'] === null) {
         unset($data['state']);
-        $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
-        $sealed = $nonce . sodium_crypto_secretbox(json_encode($data), $nonce, $key);
+        $nonce = random_bytes(12);
+        $tag = '';
+        $ciphertext = openssl_encrypt(json_encode($data), 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $nonce, $tag, '', 16);
+        if ($ciphertext === false || strlen($tag) !== 16) {
+            throw new RuntimeException('Could not encrypt callback payload');
+        }
+        $sealed = $nonce . $tag . $ciphertext;
         $db->prepare('UPDATE callbacks SET payload = ? WHERE id = ?')->execute([base64_encode($sealed), $id]);
         $status = 204;
     }
