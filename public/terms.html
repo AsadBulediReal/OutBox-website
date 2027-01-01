@@ -7,26 +7,47 @@
   <meta name="description" content="Terms of Service for Outbox Downloader (outboxdownloader.com). Intended use, disclaimer of affiliation, and warranty terms." />
   <link rel="canonical" href="https://outboxdownloader.com/terms.html" />
   <link rel="icon" type="image/svg+xml" href="/outbox_icon.svg" />
+  <link rel="stylesheet" href="/site-nav.css" />
+  <script src="/site-nav.js"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #0f172a; background: #f8fafc; max-width: 800px; margin: 0 auto; padding: 2rem 1.25rem; }
-    header, footer { border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 2rem; }
-    footer { border-bottom: none; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; margin-top: 3rem; font-size: 0.875rem; color: #475569; }
-    nav a { margin-right: 1rem; color: #2563eb; text-decoration: none; font-weight: 500; }
-    nav a:hover { text-decoration: underline; }
-    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    :root { --bg: #f8fafc; --ink: #0f172a; --muted: #475569; --rule: #e2e8f0; --link: #2563eb; }
+    @media (prefers-color-scheme: dark) { :root:not(.light) { --bg: #060913; --ink: #f1f5f9; --muted: #94a3b8; --rule: #1e293b; --link: #60a5fa; } }
+    html.dark { --bg: #060913; --ink: #f1f5f9; --muted: #94a3b8; --rule: #1e293b; --link: #60a5fa; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: var(--ink); background: var(--bg); margin: 0; padding: 0; }
+    main, footer { max-width: 800px; margin: 0 auto; padding: 0 1.25rem; }
+    main { padding-top: 2rem; }
+    footer { border-top: 1px solid var(--rule); padding: 1.5rem 1.25rem 2.5rem; margin-top: 3rem; font-size: 0.875rem; color: var(--muted); }
+    h1 { font-size: 2rem; margin: 0 0 0.25rem; }
     h2 { font-size: 1.25rem; margin-top: 1.75rem; }
-    a { color: #2563eb; }
+    a { color: var(--link); }
   </style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/about.html">About Us</a>
-      <a href="/contact.html">Contact Us</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
-    </nav>
+  <header class="obx-nav-header" data-obx-nav>
+    <div class="obx-nav-inner">
+      <a href="/" class="obx-nav-brand">
+        <span class="obx-nav-logo-wrap">
+          <span class="obx-nav-logo-box"><img src="/outbox_icon.svg" alt="Outbox Icon" /></span>
+        </span>
+        <span class="obx-nav-brand-text">
+          <span class="obx-nav-brand-row">
+            <span class="obx-nav-brand-name">Outbox</span>
+            <span class="obx-nav-beta">Beta</span>
+          </span>
+          <span class="obx-nav-brand-sub">Downloader</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation" class="obx-nav-links">
+        <a href="/#simulator" class="obx-nav-link">Demo</a>
+        <a href="/#features" class="obx-nav-link">Features</a>
+        <a href="/verify.html" class="obx-nav-link">File Checker</a>
+        <a href="/blog/" class="obx-nav-link">Blog</a>
+        <a href="/guide.html" class="obx-nav-link">Resources</a>
+      </nav>
+      <div class="obx-nav-actions">
+        <a href="/#quickstart" class="obx-nav-cta">Download<span class="obx-nav-cta-extra"> Outbox</span></a>
+      </div>
+    </div>
   </header>
   <main>
     <h1>Terms of Service — Outbox Downloader</h1>

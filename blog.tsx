@@ -1,13 +1,41 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { ArrowLeft, ArrowRight, Camera, FileCheck2, FolderDown, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Camera, FileCheck2, FolderDown, LogIn, RotateCcw } from 'lucide-react'
 import MarkdownIt from 'markdown-it'
 import { parse } from 'yaml'
 import type { Plugin } from 'vite'
 
 const site = 'https://outboxdownloader.com'
 const markdown = new MarkdownIt({ html: false })
+// Both rectangles use the original screenshot's pixel coordinates (left, top, width, height).
+markdown.renderer.rules.link_open = (tokens, index, options, _env, renderer) => {
+  const link = tokens[index]
+  const title = String(link.attrGet('title') ?? '')
+  const highlight = title.match(/^highlight(-right)? ([\d ]+) frame ([\d ]+) of (\d+)x(\d+)$/)
+  if (highlight && tokens[index + 1]?.type === 'image') {
+    const target = highlight[2].split(/ +/).map(Number)
+    const frame = highlight[3].split(/ +/).map(Number)
+    const [x, y, w, h] = target
+    const [left, top, width, height] = frame
+    const [sourceWidth, sourceHeight] = highlight.slice(4).map(Number)
+    if (target.length !== 4 || frame.length !== 4 || !w || !h ||
+        left + width > sourceWidth || top + height > sourceHeight ||
+        x < left || y < top || x + w > left + width || y + h > top + height) {
+      throw new Error('Invalid screenshot frame or highlight: ' + title)
+    }
+    link.attrSet('title', 'Open full-size screenshot')
+    link.attrSet('class', highlight[1] ? 'step-photo from-right' : 'step-photo')
+    const horizontal = (px: number) => 100 * px / width + '%'
+    const vertical = (px: number) => 100 * px / height + '%'
+    link.attrSet('style', [
+      `aspect-ratio:${width}/${height}`, `max-width:${width}px`,
+      `--photo-width:${horizontal(sourceWidth)}`, `--left:${horizontal(-left)}`, `--top:${vertical(-top)}`,
+      `--x:${horizontal(x - left)}`, `--y:${vertical(y - top)}`, `--w:${horizontal(w)}`, `--h:${vertical(h)}`,
+    ].join(';'))
+  }
+  return renderer.renderToken(tokens, index, options)
+}
 // Render optional instructions without enabling raw HTML in tutorials.
 const renderFence = markdown.renderer.rules.fence!
 markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
@@ -72,7 +100,7 @@ function renderMeta(post: Post) {
   </div>
 }
 
-const topicIcons = new Map([['Photography', Camera], ['Recovery', RotateCcw], ['Verification', FileCheck2]])
+const topicIcons = new Map([['Accounts', LogIn], ['Photography', Camera], ['Recovery', RotateCcw], ['Verification', FileCheck2]])
 
 function renderStory(post: Post, index: number) {
   const Icon = topicIcons.get(post.topic) ?? FolderDown
@@ -115,16 +143,37 @@ function page(posts: Post[], post?: Post) {
       {cover && <meta name="twitter:card" content="summary_large_image" />}
       {post && <meta property="article:published_time" content={post.date} />}
       <link rel="icon" href="/outbox_icon.svg" />
+      <link rel="stylesheet" href="/site-nav.css" />
       <link rel="stylesheet" href="/blog.css" />
+      <script src="/site-nav.js"></script>
     </head>
     <body>
-      <nav aria-label="Site">
-        <a href="/" className="brand"><img src="/outbox_icon.svg" width="34" height="34" alt="" />Outbox Downloader</a>
-        <a href="/blog/" aria-current={post ? undefined : 'page'}>Blog</a>
-        <a href="/guide.html">Transfer guide</a>
-        <a href="/verify.html">File checker</a>
-        <a href="/#quickstart">Install</a>
-      </nav>
+      <header className="obx-nav-header" data-obx-nav>
+        <div className="obx-nav-inner">
+          <a href="/" className="obx-nav-brand">
+            <span className="obx-nav-logo-wrap">
+              <span className="obx-nav-logo-box"><img src="/outbox_icon.svg" alt="Outbox Icon" /></span>
+            </span>
+            <span className="obx-nav-brand-text">
+              <span className="obx-nav-brand-row">
+                <span className="obx-nav-brand-name">Outbox</span>
+                <span className="obx-nav-beta">Beta</span>
+              </span>
+              <span className="obx-nav-brand-sub">Downloader</span>
+            </span>
+          </a>
+          <nav aria-label="Main navigation" className="obx-nav-links">
+            <a href="/#simulator" className="obx-nav-link">Demo</a>
+            <a href="/#features" className="obx-nav-link">Features</a>
+            <a href="/verify.html" className="obx-nav-link">File Checker</a>
+            <a href="/blog/" className="obx-nav-link is-active" aria-current={post ? undefined : 'page'}>Blog</a>
+            <a href="/guide.html" className="obx-nav-link">Resources</a>
+          </nav>
+          <div className="obx-nav-actions">
+            <a href="/#quickstart" className="obx-nav-cta">Download<span className="obx-nav-cta-extra"> Outbox</span></a>
+          </div>
+        </div>
+      </header>
       {post ? <main className="reader">
         <a className="back" href="/blog/"><ArrowLeft size={16} /> All tutorials</a>
         <article>

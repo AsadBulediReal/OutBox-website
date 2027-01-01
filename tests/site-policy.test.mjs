@@ -146,6 +146,20 @@ test('the file checker is discoverable and keeps file handling separate from ads
   assert.match(checker, /<input type="file"/);
 });
 
+test('the transfer guide sidebars link to the Windows and login tutorials and existing sections', () => {
+  const guide = read('public/guide.html');
+  const sidebar = guide.match(/<aside\b[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert.ok(sidebar);
+  const path = '/blog/install-outbox-on-windows.html';
+  assert.ok(sidebar.includes('href="' + path + '"') && blogPages().has(path));
+  const sections = [...sidebar.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(sections, [...guide.matchAll(/<h2 id="([^"]+)"/g)].map(match => match[1]));
+  const related = guide.match(/<aside class="guide-related"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+  assert.ok(related);
+  const loginPath = '/blog/sign-up-or-log-in.html';
+  assert.ok(related.includes('href="' + loginPath + '"') && blogPages().has(loginPath));
+});
+
 test('the transfer guide matches the simulator and is listed in the sitemap', () => {
   const folder = PRESET_PROJECTS[0].rootFolder.children.find(item => item.name === '02_ProRes_Proxies');
   assert.equal(folder.children.length, 3);

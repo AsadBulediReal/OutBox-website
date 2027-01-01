@@ -65,4 +65,4 @@ If Outbox doesn’t open automatically, press the **Windows** key, type **Outbox
 
 [![Windows Search showing the installed Outbox Downloader app as the best match.](/images/blog/windows/launch.png)](/images/blog/windows/launch.png)
 
-To start your first transfer, select **Connect Dropbox** and sign in through your browser. Return to Outbox and follow the [transfer guide](/guide.html).
+Select **Log In to Dropbox** and [sign up or log in through your browser](/blog/sign-up-or-log-in.html). Return to Outbox and follow the [transfer guide](/guide.html).

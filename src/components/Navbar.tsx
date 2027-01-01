@@ -15,6 +15,9 @@ import {
   HelpCircle,
   Newspaper,
   Layers,
+  Info,
+  Lock,
+  FileText,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -32,34 +35,46 @@ interface ResourceItem {
 
 const RESOURCE_ITEMS: ResourceItem[] = [
   {
+    href: '/verify.html',
+    label: 'File Checker',
+    description: 'Verify downloaded file checksums locally',
+    icon: ShieldCheck,
+  },
+  {
     href: '/guide.html',
     label: 'Transfer Guide',
     description: 'Plan large transfers & troubleshoot',
     icon: BookOpen,
   },
   {
-    href: '#comparison',
-    label: 'Comparison',
-    description: 'Outbox vs browser, sync & rclone',
-    icon: Scale,
+    href: '/blog/',
+    label: 'Blog',
+    description: 'Tutorials & step-by-step guides',
+    icon: Newspaper,
   },
   {
-    href: '#quickstart',
-    label: 'Setup',
-    description: 'Install & connect your Dropbox',
-    icon: Terminal,
+    href: '/about.html',
+    label: 'About',
+    description: 'How Outbox is built & maintained',
+    icon: Info,
   },
   {
-    href: '#faq',
-    label: 'FAQ',
-    description: 'Common questions & known limits',
-    icon: HelpCircle,
-  },
-  {
-    href: '#contact',
-    label: 'Contact Us',
+    href: '/contact.html',
+    label: 'Contact Page',
     description: 'Support, bugs & feedback',
     icon: Mail,
+  },
+  {
+    href: '/privacy.html',
+    label: 'Privacy Policy',
+    description: 'How data, tokens & ads are handled',
+    icon: Lock,
+  },
+  {
+    href: '/terms.html',
+    label: 'Terms of Service',
+    description: 'Usage terms, beta limits & license',
+    icon: FileText,
   },
 ];
 
@@ -199,11 +214,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a href="#features" className={navLinkClass(activeSection === 'features')}>
             Features
           </a>
-          <a href="/verify.html" className={navLinkClass(false)}>
-            File Checker
+          <a href="#comparison" className={navLinkClass(activeSection === 'comparison')}>
+            Comparison
           </a>
-          <a href="/blog/" className={navLinkClass(false)}>
-            Blog
+          <a href="#quickstart" className={navLinkClass(activeSection === 'quickstart')}>
+            Setup
+          </a>
+          <a href="#faq" className={navLinkClass(activeSection === 'faq')}>
+            FAQ
+          </a>
+          <a href="#contact" className={navLinkClass(activeSection === 'contact')}>
+            Contact
           </a>
 
           {/* Resources Dropdown */}
@@ -219,8 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-expanded={resourcesOpen}
               aria-haspopup="menu"
               className={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(
-                resourcesOpen ||
-                  ['comparison', 'quickstart', 'faq', 'contact'].includes(activeSection)
+                resourcesOpen
               )}`}
             >
               <span>Resources</span>
@@ -340,20 +360,36 @@ export const Navbar: React.FC<NavbarProps> = ({
               Features
             </a>
             <a
-              href="/verify.html"
+              href="#comparison"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
             >
-              <ShieldCheck className="w-4 h-4 text-slate-400" />
-              File Checker
+              <Scale className="w-4 h-4 text-slate-400" />
+              Comparison
             </a>
             <a
-              href="/blog/"
+              href="#quickstart"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
             >
-              <Newspaper className="w-4 h-4 text-slate-400" />
-              Blog
+              <Terminal className="w-4 h-4 text-slate-400" />
+              Setup
+            </a>
+            <a
+              href="#faq"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
+            >
+              <HelpCircle className="w-4 h-4 text-slate-400" />
+              FAQ
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition"
+            >
+              <Mail className="w-4 h-4 text-slate-400" />
+              Contact
             </a>
           </div>
 

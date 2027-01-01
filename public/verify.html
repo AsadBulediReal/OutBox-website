@@ -8,17 +8,38 @@
   <meta name="description" content="Compare a local file with a Dropbox content hash or SHA-256 checksum in your browser. Learn which value to use and how to investigate mismatches.">
   <link rel="canonical" href="https://outboxdownloader.com/verify.html">
   <link rel="icon" href="/outbox_icon.svg">
+  <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="/guides.css">
+  <script src="/site-nav.js"></script>
   <script type="module" src="/verify.js"></script>
 </head>
 <body>
-  <nav aria-label="Site">
-    <a href="/"><img src="/outbox_icon.svg" width="28" height="28" alt=""> Outbox Downloader</a>
-    <a href="/blog/">Blog</a>
-    <a href="/guide.html">Transfer guide</a>
-    <a href="/#quickstart">Install</a>
-    <a href="/contact.html">Support</a>
-  </nav>
+  <header class="obx-nav-header" data-obx-nav>
+    <div class="obx-nav-inner">
+      <a href="/" class="obx-nav-brand">
+        <span class="obx-nav-logo-wrap">
+          <span class="obx-nav-logo-box"><img src="/outbox_icon.svg" alt="Outbox Icon"></span>
+        </span>
+        <span class="obx-nav-brand-text">
+          <span class="obx-nav-brand-row">
+            <span class="obx-nav-brand-name">Outbox</span>
+            <span class="obx-nav-beta">Beta</span>
+          </span>
+          <span class="obx-nav-brand-sub">Downloader</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation" class="obx-nav-links">
+        <a href="/#simulator" class="obx-nav-link">Demo</a>
+        <a href="/#features" class="obx-nav-link">Features</a>
+        <a href="/verify.html" class="obx-nav-link is-active" aria-current="page">File Checker</a>
+        <a href="/blog/" class="obx-nav-link">Blog</a>
+        <a href="/guide.html" class="obx-nav-link">Resources</a>
+      </nav>
+      <div class="obx-nav-actions">
+        <a href="/#quickstart" class="obx-nav-cta">Download<span class="obx-nav-cta-extra"> Outbox</span></a>
+      </div>
+    </div>
+  </header>
   <main>
     <h1>Check a downloaded file</h1>
     <p>Choose a file on your device and paste the checksum from its publisher or sender. Your browser does the comparison locally. The file and checksum stay on your device.</p>

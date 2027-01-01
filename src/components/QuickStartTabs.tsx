@@ -31,7 +31,8 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
             Install Outbox Downloader
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300">
-            Choose the beta installer for your computer. Check the file before opening it, then connect Dropbox through your browser.
+            Choose the beta installer for your computer. Check the file before opening it, then{' '}
+            <a className="text-blue-600 dark:text-blue-400 underline underline-offset-2" href="/blog/sign-up-or-log-in.html">sign up or log in with Dropbox</a>.
           </p>
         </div>
 
@@ -90,7 +91,7 @@ export const QuickStartTabs: React.FC<QuickStartTabsProps> = ({ onOpenDownload }
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                   <div className="text-xs text-slate-400 dark:text-slate-500 font-mono font-bold">STEP 3</div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white mt-1">Browser Sign-In</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Click "Connect Dropbox" to sign in securely through your browser.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Click "Log In to Dropbox" to sign in securely through your browser.</p>
                 </div>
               </div>
 

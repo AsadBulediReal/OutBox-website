@@ -7,21 +7,55 @@
   <meta name="description" content="Practice selecting video proxies, estimate transfer time and disk space, and diagnose access, resume and verification problems in Outbox Downloader.">
   <link rel="canonical" href="https://outboxdownloader.com/guide.html">
   <link rel="icon" href="/outbox_icon.svg">
+  <link rel="stylesheet" href="/site-nav.css">
   <link rel="stylesheet" href="/guides.css">
+  <script src="/site-nav.js"></script>
 </head>
-<body>
-  <nav aria-label="Site">
-    <a href="/"><img src="/outbox_icon.svg" width="28" height="28" alt=""> Outbox Downloader</a>
-    <a href="/blog/">Blog</a>
-    <a href="/#simulator">Simulator</a>
-    <a href="/verify.html">File checker</a>
-    <a href="/#quickstart">Install</a>
-    <a href="/contact.html">Support</a>
-  </nav>
+<body class="transfer-guide">
+  <header class="obx-nav-header" data-obx-nav>
+    <div class="obx-nav-inner">
+      <a href="/" class="obx-nav-brand">
+        <span class="obx-nav-logo-wrap">
+          <span class="obx-nav-logo-box"><img src="/outbox_icon.svg" alt="Outbox Icon"></span>
+        </span>
+        <span class="obx-nav-brand-text">
+          <span class="obx-nav-brand-row">
+            <span class="obx-nav-brand-name">Outbox</span>
+            <span class="obx-nav-beta">Beta</span>
+          </span>
+          <span class="obx-nav-brand-sub">Downloader</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation" class="obx-nav-links">
+        <a href="/#simulator" class="obx-nav-link">Demo</a>
+        <a href="/#features" class="obx-nav-link">Features</a>
+        <a href="/verify.html" class="obx-nav-link">File Checker</a>
+        <a href="/blog/" class="obx-nav-link">Blog</a>
+        <a href="/guide.html" class="obx-nav-link is-active" aria-current="page">Resources</a>
+      </nav>
+      <div class="obx-nav-actions">
+        <a href="/#quickstart" class="obx-nav-cta">Download<span class="obx-nav-cta-extra"> Outbox</span></a>
+      </div>
+    </div>
+  </header>
+  <aside class="guide-sidebar" aria-label="Guide navigation">
+    <a class="install-guide" href="/blog/install-outbox-on-windows.html">
+      <img src="/images/blog/windows/laptop.jpg" width="1440" height="810" alt="">
+      <strong>Windows installation guide</strong>
+      <span aria-hidden="true">View guide →</span>
+    </a>
+    <div class="guide-sections">
+      <strong>On this page</strong>
+      <a href="#selection">Select files</a>
+      <a href="#estimate">Estimate time and space</a>
+      <a href="#project">Use your own project</a>
+      <a href="#troubleshooting">Troubleshoot transfers</a>
+    </div>
+  </aside>
   <main>
     <h1>Plan a selective Dropbox download</h1>
     <p>A video editor sends you a folder containing camera originals, smaller editing copies called proxies, audio and project notes. You need to review three takes on a laptop with 12 GiB free. Which files will fit?</p>
-    <h2>Try the three-file selection</h2>
+    <h2 id="selection">Try the three-file selection</h2>
     <ol>
       <li>Open the <a href="/#simulator">Outbox simulator</a>, choose <strong>Video Production</strong> and click <strong>Load Folders &amp; Inspect Tree</strong>. The exercise uses built-in samples and needs no account.</li>
       <li>Click <strong>Deselect All</strong> to clear the starting selection, including files in collapsed folders. Select the box beside <code>02_ProRes_Proxies</code>. Expand that folder to check the three MOV files.</li>
@@ -39,7 +73,7 @@
     </form>
     <noscript>Enable JavaScript to recalculate. The example takes about 23 minutes and leaves 4 GiB free.</noscript>
     <p>For the example, 8 GiB × 1,073,741,824 bytes × 8 bits divided by 50,000,000 bits per second gives about 1,374 seconds. Allow extra time for small files, retries and verification. The space estimate assumes a fresh copy. Leave room for temporary files and other work on the drive.</p>
-    <h2>Move from the sample to your own project</h2>
+    <h2 id="project">Move from the sample to your own project</h2>
     <p>Open the link in Dropbox first. Check that you can download a file with the account you intend to use. In the <a href="/#quickstart">desktop app</a>, connect that account, paste the full shared folder link and choose a local destination. Try one small file first. Find it on disk and confirm the path before starting the larger batch.</p>
     <h2 id="troubleshooting">Troubleshoot by symptom</h2>
     <h3>The link previews, but Download is disabled</h3>
@@ -51,6 +85,13 @@
     <p>For a second check, ask the sender to calculate the Dropbox content hash of the original. Open the <a href="/verify.html#dropbox">local file checker</a>, select the downloaded copy and paste their result. Pick the same method on both devices.</p>
     <p>If the problem repeats during the beta, <a href="/contact.html">contact support</a> with your operating system, Outbox version, the step that failed and the error text. Remove private paths, shared links, passwords and authorization codes.</p>
   </main>
+  <aside class="guide-related" aria-label="Account guide">
+    <a class="install-guide" href="/blog/sign-up-or-log-in.html">
+      <img src="/images/blog/account/login-hd.png" width="2112" height="1086" alt="">
+      <strong>How to sign up or log in</strong>
+      <span aria-hidden="true">View guide →</span>
+    </a>
+  </aside>
   <footer>
     <a href="/">Home</a><a href="/about.html">About</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
   </footer>

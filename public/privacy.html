@@ -4,59 +4,385 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Outbox Downloader</title>
-  <meta name="description" content="Privacy Policy for Outbox Downloader (outboxdownloader.com). Learn how we handle data, desktop app data handling, and Google AdSense cookies." />
+  <meta name="description" content="Privacy Policy (Version 3) for Outbox Downloader desktop app and outboxdownloader.com. Exact details on data collection, Dropbox OAuth 2.0 (PKCE), local storage, ads, updates, and deletion requests." />
   <link rel="canonical" href="https://outboxdownloader.com/privacy.html" />
   <link rel="icon" type="image/svg+xml" href="/outbox_icon.svg" />
+  <link rel="stylesheet" href="/site-nav.css" />
+  <script src="/site-nav.js"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #0f172a; background: #f8fafc; max-width: 800px; margin: 0 auto; padding: 2rem 1.25rem; }
-    header, footer { border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 2rem; }
-    footer { border-bottom: none; border-top: 1px solid #e2e8f0; padding-top: 1.5rem; margin-top: 3rem; font-size: 0.875rem; color: #475569; }
-    nav a { margin-right: 1rem; color: #2563eb; text-decoration: none; font-weight: 500; }
-    nav a:hover { text-decoration: underline; }
-    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
-    h2 { font-size: 1.25rem; margin-top: 1.75rem; }
-    .highlight { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
-    a { color: #2563eb; }
+    :root {
+      color-scheme: light dark;
+      --p-bg: #f8fafc;
+      --p-surface: #ffffff;
+      --p-surface-alt: #f1f5f9;
+      --p-ink: #0f172a;
+      --p-ink-sub: #1e293b;
+      --p-muted: #475569;
+      --p-rule: #e2e8f0;
+      --p-border-strong: #cbd5e1;
+      --p-link: #2563eb;
+      --p-code-bg: #e2e8f0;
+      --p-badge-bg: #eff6ff;
+      --p-badge-text: #1e40af;
+      --p-badge-border: #bfdbfe;
+      --p-safe-bg: #f0fdf4;
+      --p-safe-border: #bbf7d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not(.light) {
+        --p-bg: #060913;
+        --p-surface: #0e1628;
+        --p-surface-alt: #131d33;
+        --p-ink: #f1f5f9;
+        --p-ink-sub: #e2e8f0;
+        --p-muted: #94a3b8;
+        --p-rule: #1e293b;
+        --p-border-strong: #334155;
+        --p-link: #60a5fa;
+        --p-code-bg: #1e293b;
+        --p-badge-bg: rgba(59, 130, 246, 0.14);
+        --p-badge-text: #93c5fd;
+        --p-badge-border: rgba(59, 130, 246, 0.3);
+        --p-safe-bg: rgba(16, 185, 129, 0.12);
+        --p-safe-border: rgba(16, 185, 129, 0.3);
+      }
+    }
+    html.dark {
+      --p-bg: #060913;
+      --p-surface: #0e1628;
+      --p-surface-alt: #131d33;
+      --p-ink: #f1f5f9;
+      --p-ink-sub: #e2e8f0;
+      --p-muted: #94a3b8;
+      --p-rule: #1e293b;
+      --p-border-strong: #334155;
+      --p-link: #60a5fa;
+      --p-code-bg: #1e293b;
+      --p-badge-bg: rgba(59, 130, 246, 0.14);
+      --p-badge-text: #93c5fd;
+      --p-badge-border: rgba(59, 130, 246, 0.3);
+      --p-safe-bg: rgba(16, 185, 129, 0.12);
+      --p-safe-border: rgba(16, 185, 129, 0.3);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      color: var(--p-ink);
+      background: var(--p-bg);
+      margin: 0;
+      padding: 0;
+    }
+    main, footer {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    main { padding-top: 2rem; }
+    footer {
+      border-top: 1px solid var(--p-rule);
+      padding: 1.5rem 1.25rem 2.5rem;
+      margin-top: 3rem;
+      font-size: 0.875rem;
+      color: var(--p-muted);
+    }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.75rem; }
+    h2 {
+      font-size: 1.3rem;
+      margin: 2.25rem 0 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--p-rule);
+      scroll-margin-top: 5.5rem;
+    }
+    h3 { font-size: 1.02rem; margin: 1.25rem 0 0.4rem; color: var(--p-ink-sub); }
+    p { margin: 0.65rem 0; }
+    ul { margin: 0.5rem 0 0.85rem; padding-left: 1.35rem; }
+    li { margin: 0.35rem 0; }
+    a { color: var(--p-link); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      background: var(--p-code-bg);
+      color: var(--p-ink);
+      padding: 0.12rem 0.35rem;
+      border-radius: 0.3rem;
+      word-break: break-word;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--p-badge-text);
+      background: var(--p-badge-bg);
+      border: 1px solid var(--p-badge-border);
+      border-radius: 999px;
+      padding: 0.2rem 0.75rem;
+    }
+    .highlight {
+      background: var(--p-badge-bg);
+      border: 1px solid var(--p-badge-border);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .highlight-safe {
+      background: var(--p-safe-bg);
+      border: 1px solid var(--p-safe-border);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .highlight strong, .highlight-safe strong { display: block; margin-bottom: 0.25rem; }
+    .toc {
+      background: var(--p-surface);
+      border: 1px solid var(--p-rule);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.925rem;
+    }
+    .toc strong { display: block; margin-bottom: 0.45rem; }
+    .toc ol { margin: 0; padding-left: 1.35rem; columns: 2; column-gap: 1.5rem; }
+    .toc li { margin: 0.2rem 0; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.25rem;
+      border: 1px solid var(--p-border-strong);
+      border-radius: 0.65rem;
+      background: var(--p-surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--p-rule);
+      vertical-align: top;
+    }
+    th {
+      background: var(--p-surface-alt);
+      font-weight: 600;
+      color: var(--p-ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .note {
+      font-size: 0.9rem;
+      color: var(--p-muted);
+      border-left: 3px solid var(--p-border-strong);
+      padding-left: 0.85rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 640px) {
+      .toc ol { columns: 1; }
+      h1 { font-size: 1.65rem; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Primary">
-      <a href="/">Home</a>
-      <a href="/about.html">About Us</a>
-      <a href="/contact.html">Contact Us</a>
-      <a href="/privacy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Service</a>
-    </nav>
+  <header class="obx-nav-header" data-obx-nav>
+    <div class="obx-nav-inner">
+      <a href="/" class="obx-nav-brand">
+        <span class="obx-nav-logo-wrap">
+          <span class="obx-nav-logo-box"><img src="/outbox_icon.svg" alt="Outbox Icon" /></span>
+        </span>
+        <span class="obx-nav-brand-text">
+          <span class="obx-nav-brand-row">
+            <span class="obx-nav-brand-name">Outbox</span>
+            <span class="obx-nav-beta">Beta</span>
+          </span>
+          <span class="obx-nav-brand-sub">Downloader</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation" class="obx-nav-links">
+        <a href="/#simulator" class="obx-nav-link">Demo</a>
+        <a href="/#features" class="obx-nav-link">Features</a>
+        <a href="/verify.html" class="obx-nav-link">File Checker</a>
+        <a href="/blog/" class="obx-nav-link">Blog</a>
+        <a href="/guide.html" class="obx-nav-link">Resources</a>
+      </nav>
+      <div class="obx-nav-actions">
+        <a href="/#quickstart" class="obx-nav-cta">Download<span class="obx-nav-cta-extra"> Outbox</span></a>
+      </div>
+    </div>
   </header>
+
   <main>
     <h1>Privacy Policy for Outbox Downloader</h1>
-    <p><small>Last Updated: December 2026</small></p>
-    <p>At Outbox Downloader (<strong>outboxdownloader.com</strong>), we respect your privacy. This policy outlines how information is handled when you visit our website and use our desktop client.</p>
-
-    <div class="highlight">
-      <strong>Desktop app data handling</strong>
-      <p>The app requests Dropbox files through the Dropbox API and saves them on your device. It does not route file contents through an Outbox-operated transfer proxy. Dropbox and your network environment handle the connection.</p>
+    <div class="meta" aria-label="Policy metadata">
+      <span class="badge">Policy Version: 3</span>
+      <span class="badge">Last Updated: January 2027</span>
+      <span class="badge">Windows &middot; macOS &middot; Linux &middot; Web</span>
     </div>
 
-    <h2>1. Information We Collect on the Website</h2>
-    <p>When you visit our website, standard web server logs (IP address, browser type, referring page) may be recorded for performance and security purposes. If you submit a query via our contact form, we collect the name, email address, topic, subject, and message you provide to respond to your inquiry.</p>
+    <p>This Privacy Policy explains how Outbox Downloader (&ldquo;Outbox,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) handles data across the <strong>Outbox Downloader desktop app</strong> (Windows, macOS, and Linux) and our website at <a href="https://outboxdownloader.com">outboxdownloader.com</a>. For questions, data deletion requests, or email opt-outs, contact <a href="mailto:contact@outboxdownloader.com">contact@outboxdownloader.com</a>.</p>
 
-    <h2>2. Information Handled by the Desktop App</h2>
-    <p>The app stores downloaded and partial files, recent links, settings, and activity information locally. It stores a Dropbox refresh token in your device&rsquo;s credential store to maintain your session. Signing out attempts to remove that token.</p>
-    <p>In the default sign-in flow, your browser is redirected through an Outbox website page with a Dropbox authorization code. Website and network logs may record request information. The app contacts Outbox for update and advertising information and may contact configured advertising partners or impression URLs; these services may receive standard network information.</p>
+    <div class="highlight">
+      <strong>Summary: Direct Dropbox transfers</strong>
+      <p>Outbox Downloader requests files directly from the Dropbox API and saves them to your device. It does not route file contents through an Outbox-operated transfer proxy, and we never receive your Dropbox password, OAuth tokens, files, shared links, or crash logs.</p>
+    </div>
 
-    <h2>3. Cookies and Google AdSense</h2>
-    <p>Our website uses Google AdSense. Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this website or other websites. Google and its partners may use advertising cookies to serve ads based on those visits. Third parties may also use web beacons, IP addresses, or other identifiers to collect information in connection with advertising. You can opt out of personalized advertising through <a href="https://myadcenter.google.com/" rel="noreferrer">Google My Ad Center</a> or opt out of some other vendors&rsquo; personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noreferrer">aboutads.info</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">how Google uses information from sites that use its services</a>.</p>
+    <nav class="toc" aria-label="Table of contents">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#in-app-gate">How the in-app privacy gate works</a></li>
+        <li><a href="#data-collected">Data we collect from the desktop app</a></li>
+        <li><a href="#data-not-collected">Data we do not collect or receive</a></li>
+        <li><a href="#dropbox-oauth">Dropbox API &amp; OAuth 2.0 (PKCE)</a></li>
+        <li><a href="#local-storage">Data stored locally on your device</a></li>
+        <li><a href="#ads-affiliates">Advertising, affiliates &amp; cookies</a></li>
+        <li><a href="#updates-logs">Automatic updates, website &amp; server logs</a></li>
+        <li><a href="#third-parties">Third-party services</a></li>
+        <li><a href="#rights-deletion">Your rights, deletion &amp; opt-out</a></li>
+        <li><a href="#policy-updates">Policy updates</a></li>
+        <li><a href="#contact">Contacting us</a></li>
+      </ol>
+    </nav>
 
-    <h2>4. Third-Party Links &amp; Services</h2>
-    <p>Our website and software communicate with Dropbox shared links provided by users. We are not responsible for the privacy practices of third-party platforms or the content stored on them.</p>
+    <h2 id="in-app-gate">1. How the In-App Privacy Gate Works</h2>
+    <ul>
+      <li>After you sign in with Dropbox, folder scanning and downloads remain locked until you check <em>&ldquo;I agree to the Privacy Policy&rdquo;</em> and click <strong>Continue</strong>.</li>
+      <li>Clicking <strong>Read the Privacy Policy</strong> opens the bundled notice inside the app (Policy Version 3), which links here for the full desktop and website policy.</li>
+      <li>If you cancel, scanning and download features remain locked.</li>
+      <li>Your acceptance is remembered locally per Dropbox account using a SHA-256 hash of your Dropbox <code>account_id</code> (or your lowercased email address if no <code>account_id</code> is available).</li>
+      <li>If sending the acceptance record fails (for example, when you are offline), the app saves a pending timestamp locally and retries on the next sign-in for that account.</li>
+    </ul>
 
-    <h2>5. Contacting Us About Privacy</h2>
-    <p>If you have questions or concerns about this policy, email us directly at <a href="mailto:contact@outboxdownloader.com">contact@outboxdownloader.com</a>.</p>
+    <h2 id="data-collected">2. Data We Collect from the Desktop App</h2>
+    <p>When you accept the Privacy Policy in the desktop app, it sends a JSON <code>POST</code> request to a Google Apps Script endpoint, which appends a row to a private Google Sheets spreadsheet (<code>Subscribers</code> tab):</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Field Sent</th>
+            <th>Sheet Column</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>email</code></td>
+            <td>Email</td>
+            <td>Your Dropbox email address</td>
+          </tr>
+          <tr>
+            <td><code>country</code></td>
+            <td>Country code</td>
+            <td>2-letter ISO country code from Dropbox (only if available)</td>
+          </tr>
+          <tr>
+            <td><code>acceptedAt</code></td>
+            <td>Opted in at</td>
+            <td>UTC ISO timestamp when you clicked <strong>Continue</strong></td>
+          </tr>
+          <tr>
+            <td><code>consent</code></td>
+            <td>Consent</td>
+            <td><code>privacy-policy-v3</code> (stored as <em>Privacy Policy accepted (v3)</em>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Why we collect it:</strong> To record policy acceptance, understand regional usage, and optionally contact users about product updates.</p>
+    <p><strong>Deduplication and response:</strong> Duplicate email addresses (case-insensitive) are not added twice. The endpoint always responds with <code>"ok"</code> and never returns subscriber data to the app.</p>
+    <p class="note">Note: The desktop app codebase also defines an optional product-updates consent flow (<code>product-updates-v1</code>), though it is not currently triggered by the main app flow.</p>
+
+    <h2 id="data-not-collected">3. Data Outbox Does NOT Collect or Receive</h2>
+    <div class="highlight-safe">
+      <strong>Never sent to Outbox servers or Google Sheets</strong>
+      <ul>
+        <li>Your Dropbox password</li>
+        <li>OAuth access tokens or refresh tokens</li>
+        <li>Files, file contents, or folder structures</li>
+        <li>Dropbox shared links or shared link passwords</li>
+        <li>Crash logs or local download history</li>
+      </ul>
+    </div>
+
+    <h2 id="dropbox-oauth">4. Dropbox API &amp; OAuth 2.0 (PKCE)</h2>
+    <ul>
+      <li>Sign-in uses Dropbox OAuth 2.0 with PKCE and offline access (<code>token_access_type="offline"</code>, <code>force_reapprove=true</code>).</li>
+      <li>The app supports three callback methods: a local loopback address (<code>http://127.0.0.1:...</code>), the website redirect page (<a href="/oauth-callback.html"><code>oauth-callback.html</code></a> &rarr; <code>outboxdownloader://oauth/callback</code>), or manual authorization code paste.</li>
+      <li><strong>Website OAuth callback page:</strong> <code>oauth-callback.html</code> runs client-side JavaScript only. It removes the authorization parameters from the browser&rsquo;s address bar and history, then passes the <code>code</code> and <code>state</code> back to the desktop app via the <code>outboxdownloader://</code> protocol. It does not store or send the authorization code to Outbox servers.</li>
+      <li>After signing in, the app communicates directly with Dropbox&rsquo;s API to read your account profile (<code>display_name</code>, <code>email</code>, <code>country</code>, <code>account_id</code>) and to list and download shared links you choose.</li>
+    </ul>
+
+    <h2 id="local-storage">5. Data Stored Locally on Your Device</h2>
+    <p>The desktop app stores operational data locally on your computer:</p>
+    <ul>
+      <li><strong>OAuth refresh token:</strong> Stored only in your operating system&rsquo;s native credential store (Windows Credential Manager, macOS Keychain, or Linux SecretService/libsecret/kwallet) under <code>OutboxDownloader/&lt;sha256&gt;</code>. Access tokens are not saved to disk. Signing out attempts to remove the stored refresh token.</li>
+      <li><strong>App settings &amp; history (<code>QSettings</code>):</strong> Theme, destination folder, download preferences (skip existing, SHA-256 verify, auto-repair, conflict mode, concurrency, speed limit, notifications, open-on-complete), optional custom Dropbox app key, Dropbox display name and email, up to 15 recent shared links (URL, folder title, item count, timestamp), privacy policy acceptance state, and any pending retry timestamp.</li>
+      <li><strong>Downloaded files &amp; sidecars:</strong> Downloaded files, partial <code>.tmp</code> files, and <code>.download_state.json</code> inside your chosen download folder.</li>
+      <li><strong>Local crash logs (never uploaded):</strong> Uncaught Python/thread exceptions and Qt warning, critical, or fatal messages are written locally only:
+        <ul>
+          <li>Windows: <code>%LOCALAPPDATA%\Outbox Downloader\Crash Logs</code></li>
+          <li>macOS: <code>~/Library/Logs/Outbox Downloader</code></li>
+          <li>Linux: <code>~/.local/state/outbox-downloader/crash-logs</code></li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2 id="ads-affiliates">6. Advertising, Affiliate Links &amp; Website Cookies</h2>
+
+    <h3>Desktop app advertising</h3>
+    <ul>
+      <li>On startup (when not running offscreen), the app fetches a remote ad feed JSON from <a href="/ads.json"><code>https://outboxdownloader.com/ads.json</code></a> (or a custom feed URL if configured via <code>DROPBOX_AD_FEED_URL</code>).</li>
+      <li>Current partners in <code>ads.json</code> are <strong>pCloud</strong> and <strong>Surfshark</strong> (VPN, Antivirus, Adblock, Anti-scam) using affiliate links. Built-in fallback ads also reference pCloud, EthicalAds, and NordVPN.</li>
+      <li>Clicking an ad opens the partner URL in your default web browser, where that partner&rsquo;s own privacy policy and affiliate or cookie tracking apply.</li>
+      <li>If an ad entry includes a <code>view_url</code>, the app sends a single background HTTP <code>GET</code> request per unique URL with header <code>User-Agent: DropboxDownloader/1.0</code> to record an impression.</li>
+      <li>Optional environment-configured ad integrations (EthicalAds API, Impact.com/affiliate APIs, or custom ad REST APIs) may be used if explicitly enabled in a given build.</li>
+    </ul>
+
+    <h3>Website cookies &amp; Google AdSense</h3>
+    <p>Our website uses Google AdSense. Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this website or other websites. Google and its partners may use advertising cookies to serve ads based on those visits. Third parties may also use web beacons, IP addresses, or other identifiers in connection with advertising.</p>
+    <p>You can opt out of personalized advertising through <a href="https://myadcenter.google.com/" rel="noreferrer">Google My Ad Center</a> or opt out of some other vendors&rsquo; personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noreferrer">aboutads.info</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">how Google uses information from sites that use its services</a>.</p>
+
+    <h2 id="updates-logs">7. Automatic Update Checks, Website Data &amp; Server Logs</h2>
+    <ul>
+      <li><strong>Automatic update checks:</strong> Packaged Windows and macOS builds fetch <a href="/releaseInfo.json"><code>https://outboxdownloader.com/releaseInfo.json</code></a> shortly after launch, every 6 hours, and whenever you manually check for updates. Updates are downloaded from <code>https://outboxdownloader.com/downloads/...</code> and verified against SHA-256 checksums before running.</li>
+      <li><strong>Website contact form:</strong> If you submit a message through <a href="/contact.html">our contact page</a>, we collect the name, email address, topic, subject, and message you provide so we can respond to your inquiry.</li>
+      <li><strong>Standard web hosting logs:</strong> As with any standard HTTPS request, our web host may log standard request metadata (such as IP address, timestamp, user agent, and referring page) when serving web pages, <code>ads.json</code>, <code>releaseInfo.json</code>, installer downloads, and <code>oauth-callback.html</code>.</li>
+      <li><strong>Browser-only File Checker:</strong> Files selected on <a href="/verify.html"><code>/verify.html</code></a> are hashed locally in your browser and are not uploaded.</li>
+    </ul>
+
+    <h2 id="third-parties">8. Third-Party Services</h2>
+    <p>Outbox Downloader interacts with the following third-party services, each governed by its own privacy policy:</p>
+    <ul>
+      <li><strong>Dropbox:</strong> Used for OAuth 2.0 authentication, account profile lookup, and direct shared link downloads.</li>
+      <li><strong>Google Apps Script / Google Sheets:</strong> Receives the policy-acceptance record listed in Section 2 and stores it in a private spreadsheet.</li>
+      <li><strong>Advertising &amp; affiliate partners:</strong> pCloud, Surfshark (and fallback/optional partners such as EthicalAds and NordVPN) for desktop partner ads, and Google AdSense for website display ads.</li>
+      <li><strong>Web hosting provider:</strong> Serves <code>outboxdownloader.com</code>, <code>ads.json</code>, <code>releaseInfo.json</code>, downloads, and <code>oauth-callback.html</code>.</li>
+    </ul>
+
+    <h2 id="rights-deletion">9. Your Rights, Data Deletion &amp; Email Opt-Out</h2>
+    <p>You may request access to, correction of, or deletion of the email and policy-acceptance record stored in our <code>Subscribers</code> sheet, or opt out of any future product-update emails, by emailing <a href="mailto:contact@outboxdownloader.com">contact@outboxdownloader.com</a> from the email address associated with your record (or clearly identifying it).</p>
+    <p>To remove data stored locally by the desktop app:</p>
+    <ul>
+      <li>Sign out inside the app to attempt removal of your Dropbox refresh token from your OS credential store.</li>
+      <li>Delete downloaded files, partial <code>.tmp</code> files, and <code>.download_state.json</code> from your chosen destination folder.</li>
+      <li>Remove the local crash log folder at the OS path listed in Section 5, and clear app settings if desired.</li>
+    </ul>
+
+    <h2 id="policy-updates">10. Policy Updates</h2>
+    <p>We may update this Privacy Policy as the desktop app or website changes. The current published policy will always appear at <a href="https://outboxdownloader.com/privacy.html">https://outboxdownloader.com/privacy.html</a> with an updated version number and date. When we bump the bundled policy version in a desktop app release, users are prompted again to review and accept the updated policy before continuing.</p>
+
+    <h2 id="contact">11. Contacting Us</h2>
+    <p>If you have questions, concerns, deletion requests, or opt-out requests regarding this Privacy Policy, email us at <a href="mailto:contact@outboxdownloader.com">contact@outboxdownloader.com</a> or use our <a href="/contact.html">Contact Us</a> page.</p>
   </main>
+
   <footer>
-    <p>&copy; 2026 Outbox Downloader (<a href="https://outboxdownloader.com">outboxdownloader.com</a>). <a href="/terms.html">Terms of Service</a> &middot; <a href="/about.html">About Us</a> &middot; <a href="/contact.html">Contact Us</a></p>
+    <p>&copy; 2027 Outbox Downloader (<a href="https://outboxdownloader.com">outboxdownloader.com</a>). <a href="/terms.html">Terms of Service</a> &middot; <a href="/about.html">About Us</a> &middot; <a href="/contact.html">Contact Us</a></p>
   </footer>
 </body>
 </html>

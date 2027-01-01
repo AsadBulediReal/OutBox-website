@@ -1,0 +1,654 @@
+/* Shared Outbox Downloader Navbar — mirrors src/components/Navbar.tsx */
+
+:root {
+  --obx-bg: rgba(255, 255, 255, 0.75);
+  --obx-bg-scrolled: rgba(255, 255, 255, 0.9);
+  --obx-border: rgba(226, 232, 240, 0.6);
+  --obx-border-scrolled: rgba(226, 232, 240, 0.9);
+  --obx-shadow-scrolled: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --obx-ink: #0f172a;
+  --obx-muted: #475569;
+  --obx-subtle: #64748b;
+  --obx-faint: #94a3b8;
+  --obx-link-hover-bg: rgba(241, 245, 249, 0.8);
+  --obx-pill-bg: rgba(241, 245, 249, 0.7);
+  --obx-pill-border: rgba(226, 232, 240, 0.7);
+  --obx-active-text: #2563eb;
+  --obx-active-bg: rgba(239, 246, 255, 0.9);
+  --obx-brand-sub: #2563eb;
+  --obx-beta-bg: rgba(245, 158, 11, 0.12);
+  --obx-beta-text: #b45309;
+  --obx-beta-border: rgba(245, 158, 11, 0.25);
+  --obx-btn-border: rgba(226, 232, 240, 0.8);
+  --obx-btn-hover-bg: #f1f5f9;
+  --obx-dropdown-bg: rgba(255, 255, 255, 0.95);
+  --obx-dropdown-border: rgba(226, 232, 240, 0.9);
+  --obx-dropdown-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+  --obx-dropdown-hover: rgba(241, 245, 249, 0.9);
+  --obx-dropdown-icon-bg: #f8fafc;
+  --obx-dropdown-icon-border: rgba(226, 232, 240, 0.8);
+  --obx-dropdown-icon-active-bg: #dbeafe;
+  --obx-dropdown-icon-active-border: #bfdbfe;
+  --obx-dropdown-active-text: #1d4ed8;
+  --obx-mobile-bg: rgba(255, 255, 255, 0.95);
+  --obx-mobile-divider: rgba(226, 232, 240, 0.7);
+  --obx-sparkle: #3b82f6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --obx-bg: rgba(6, 9, 19, 0.75);
+    --obx-bg-scrolled: rgba(6, 9, 19, 0.9);
+    --obx-border: rgba(30, 41, 59, 0.5);
+    --obx-border-scrolled: rgba(30, 41, 59, 0.9);
+    --obx-shadow-scrolled: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --obx-ink: #ffffff;
+    --obx-muted: #cbd5e1;
+    --obx-subtle: #94a3b8;
+    --obx-faint: #64748b;
+    --obx-link-hover-bg: rgba(30, 41, 59, 0.6);
+    --obx-pill-bg: rgba(15, 23, 42, 0.5);
+    --obx-pill-border: rgba(30, 41, 59, 0.7);
+    --obx-active-text: #60a5fa;
+    --obx-active-bg: rgba(59, 130, 246, 0.1);
+    --obx-brand-sub: #60a5fa;
+    --obx-beta-bg: rgba(245, 158, 11, 0.12);
+    --obx-beta-text: #fcd34d;
+    --obx-beta-border: rgba(245, 158, 11, 0.25);
+    --obx-btn-border: #1e293b;
+    --obx-btn-hover-bg: rgba(30, 41, 59, 0.8);
+    --obx-dropdown-bg: rgba(12, 18, 34, 0.95);
+    --obx-dropdown-border: #1e293b;
+    --obx-dropdown-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+    --obx-dropdown-hover: rgba(30, 41, 59, 0.7);
+    --obx-dropdown-icon-bg: #0f172a;
+    --obx-dropdown-icon-border: rgba(51, 65, 85, 0.7);
+    --obx-dropdown-icon-active-bg: rgba(59, 130, 246, 0.2);
+    --obx-dropdown-icon-active-border: rgba(59, 130, 246, 0.3);
+    --obx-dropdown-active-text: #93c5fd;
+    --obx-mobile-bg: rgba(6, 9, 19, 0.95);
+    --obx-mobile-divider: rgba(30, 41, 59, 0.7);
+    --obx-sparkle: #60a5fa;
+  }
+}
+
+html.dark {
+  --obx-bg: rgba(6, 9, 19, 0.75);
+  --obx-bg-scrolled: rgba(6, 9, 19, 0.9);
+  --obx-border: rgba(30, 41, 59, 0.5);
+  --obx-border-scrolled: rgba(30, 41, 59, 0.9);
+  --obx-shadow-scrolled: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --obx-ink: #ffffff;
+  --obx-muted: #cbd5e1;
+  --obx-subtle: #94a3b8;
+  --obx-faint: #64748b;
+  --obx-link-hover-bg: rgba(30, 41, 59, 0.6);
+  --obx-pill-bg: rgba(15, 23, 42, 0.5);
+  --obx-pill-border: rgba(30, 41, 59, 0.7);
+  --obx-active-text: #60a5fa;
+  --obx-active-bg: rgba(59, 130, 246, 0.1);
+  --obx-brand-sub: #60a5fa;
+  --obx-beta-bg: rgba(245, 158, 11, 0.12);
+  --obx-beta-text: #fcd34d;
+  --obx-beta-border: rgba(245, 158, 11, 0.25);
+  --obx-btn-border: #1e293b;
+  --obx-btn-hover-bg: rgba(30, 41, 59, 0.8);
+  --obx-dropdown-bg: rgba(12, 18, 34, 0.95);
+  --obx-dropdown-border: #1e293b;
+  --obx-dropdown-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --obx-dropdown-hover: rgba(30, 41, 59, 0.7);
+  --obx-dropdown-icon-bg: #0f172a;
+  --obx-dropdown-icon-border: rgba(51, 65, 85, 0.7);
+  --obx-dropdown-icon-active-bg: rgba(59, 130, 246, 0.2);
+  --obx-dropdown-icon-active-border: rgba(59, 130, 246, 0.3);
+  --obx-dropdown-active-text: #93c5fd;
+  --obx-mobile-bg: rgba(6, 9, 19, 0.95);
+  --obx-mobile-divider: rgba(30, 41, 59, 0.7);
+  --obx-sparkle: #60a5fa;
+}
+
+.obx-nav-header,
+.obx-nav-header *,
+.obx-nav-header *::before,
+.obx-nav-header *::after {
+  box-sizing: border-box;
+}
+
+.obx-nav-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--obx-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 0;
+  border-bottom: 1px solid var(--obx-border);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.obx-nav-header.is-scrolled {
+  background: var(--obx-bg-scrolled);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: var(--obx-border-scrolled);
+  box-shadow: var(--obx-shadow-scrolled);
+}
+
+.obx-nav-header a,
+.obx-nav-header button {
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.obx-nav-header a:hover,
+.obx-nav-header button:hover {
+  text-decoration: none;
+}
+
+.obx-nav-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .obx-nav-inner {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .obx-nav-inner {
+    padding: 0 2rem;
+  }
+}
+
+/* Brand */
+.obx-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  color: var(--obx-ink);
+  border-radius: 0.75rem;
+  user-select: none;
+  outline: none;
+  transition: transform 0.15s ease;
+}
+
+.obx-nav-brand:active {
+  transform: scale(0.98);
+}
+
+.obx-nav-brand:focus-visible {
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.obx-nav-logo-wrap {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.obx-nav-logo-glow {
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border-radius: 0.75rem;
+  filter: blur(6px);
+  opacity: 0.25;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.obx-nav-brand:hover .obx-nav-logo-glow {
+  opacity: 0.5;
+}
+
+.obx-nav-logo-box {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #2563eb;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem;
+}
+
+.obx-nav-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+}
+
+.obx-nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.obx-nav-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.obx-nav-brand-name {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  color: var(--obx-ink);
+}
+
+.obx-nav-beta {
+  display: none;
+  padding: 3px 6px;
+  border-radius: 0.375rem;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--obx-beta-bg);
+  color: var(--obx-beta-text);
+  border: 1px solid var(--obx-beta-border);
+}
+
+@media (min-width: 640px) {
+  .obx-nav-beta {
+    display: inline-block;
+  }
+}
+
+.obx-nav-brand-sub {
+  color: var(--obx-brand-sub);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.025em;
+  margin-top: 2px;
+}
+
+/* Desktop nav pill */
+.obx-nav-links {
+  display: none;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--obx-pill-bg);
+  border: 1px solid var(--obx-pill-border);
+  margin: 0;
+}
+
+@media (min-width: 1024px) {
+  .obx-nav-links {
+    display: flex;
+  }
+}
+
+.obx-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--obx-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.obx-nav-link:hover {
+  color: var(--obx-ink);
+  background: var(--obx-link-hover-bg);
+}
+
+.obx-nav-link.is-active,
+.obx-nav-link[aria-current="page"] {
+  color: var(--obx-active-text);
+  background: var(--obx-active-bg);
+}
+
+.obx-nav-link svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.obx-nav-sparkle {
+  color: var(--obx-sparkle);
+}
+
+.obx-nav-chevron {
+  transition: transform 0.2s ease;
+}
+
+.obx-nav-dropdown.is-open .obx-nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* Resources Dropdown */
+.obx-nav-dropdown {
+  position: relative;
+}
+
+.obx-nav-dropdown-panel {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%) scale(0.95);
+  transform-origin: top center;
+  padding-top: 0.5rem;
+  width: 18rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.obx-nav-dropdown.is-open .obx-nav-dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) scale(1);
+}
+
+.obx-nav-dropdown-card {
+  border-radius: 1rem;
+  background: var(--obx-dropdown-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--obx-dropdown-border);
+  box-shadow: var(--obx-dropdown-shadow);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.obx-nav-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.625rem;
+  margin: 0;
+  border-radius: 0.75rem;
+  color: var(--obx-ink);
+  transition: background-color 0.15s ease;
+}
+
+.obx-nav-dropdown-item:hover {
+  background: var(--obx-dropdown-hover);
+}
+
+.obx-nav-dropdown-item.is-active {
+  background: var(--obx-active-bg);
+  color: var(--obx-dropdown-active-text);
+}
+
+.obx-nav-dropdown-icon {
+  margin-top: 2px;
+  padding: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--obx-dropdown-icon-border);
+  background: var(--obx-dropdown-icon-bg);
+  color: var(--obx-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.obx-nav-dropdown-item.is-active .obx-nav-dropdown-icon {
+  background: var(--obx-dropdown-icon-active-bg);
+  border-color: var(--obx-dropdown-icon-active-border);
+  color: var(--obx-active-text);
+}
+
+.obx-nav-dropdown-icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  display: block;
+}
+
+.obx-nav-dropdown-text {
+  min-width: 0;
+}
+
+.obx-nav-dropdown-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--obx-ink);
+  line-height: 1.25;
+}
+
+.obx-nav-dropdown-desc {
+  font-size: 0.75rem;
+  color: var(--obx-subtle);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* Action buttons */
+.obx-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.obx-nav-icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: transparent;
+  border: 1px solid var(--obx-btn-border);
+  color: var(--obx-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.obx-nav-icon-btn:hover {
+  color: var(--obx-ink);
+  background: var(--obx-btn-hover-bg);
+}
+
+.obx-nav-icon-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.obx-nav-icon-btn .obx-nav-sun {
+  display: none;
+  color: #fbbf24;
+}
+
+.obx-nav-icon-btn .obx-nav-moon {
+  display: block;
+  color: #334155;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .obx-nav-icon-btn .obx-nav-sun {
+    display: block;
+  }
+  :root:not(.light) .obx-nav-icon-btn .obx-nav-moon {
+    display: none;
+  }
+}
+
+html.dark .obx-nav-icon-btn .obx-nav-sun {
+  display: block;
+}
+
+html.dark .obx-nav-icon-btn .obx-nav-moon {
+  display: none;
+}
+
+.obx-nav-cta {
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(to right, #2563eb, #4f46e5);
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.obx-nav-cta:hover {
+  color: #ffffff;
+  filter: brightness(1.08);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.obx-nav-cta:active {
+  transform: scale(0.95);
+}
+
+.obx-nav-cta svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.obx-nav-cta-extra {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .obx-nav-cta {
+    padding: 0 1rem;
+    font-size: 0.875rem;
+  }
+  .obx-nav-cta-extra {
+    display: inline;
+  }
+}
+
+.obx-nav-menu-btn {
+  display: inline-flex;
+}
+
+@media (min-width: 1024px) {
+  .obx-nav-menu-btn {
+    display: none;
+  }
+}
+
+/* Mobile menu */
+.obx-nav-mobile {
+  display: none;
+  border-top: 1px solid var(--obx-btn-border);
+  background: var(--obx-mobile-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 1rem;
+}
+
+.obx-nav-mobile.is-open {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .obx-nav-mobile.is-open {
+    display: none;
+  }
+}
+
+.obx-nav-mobile-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.obx-nav-mobile-group + .obx-nav-mobile-group {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--obx-mobile-divider);
+}
+
+.obx-nav-mobile-heading {
+  padding: 0 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--obx-faint);
+}
+
+.obx-nav-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  margin: 0;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--obx-ink);
+  transition: background-color 0.15s ease;
+}
+
+.obx-nav-mobile-link:hover {
+  background: var(--obx-dropdown-hover);
+}
+
+.obx-nav-mobile-link.is-primary {
+  color: var(--obx-active-text);
+}
+
+.obx-nav-mobile-link.is-primary:hover {
+  background: var(--obx-active-bg);
+}
+
+.obx-nav-mobile-link svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--obx-faint);
+  flex-shrink: 0;
+}
+
+.obx-nav-mobile-link.is-primary svg {
+  color: var(--obx-active-text);
+}
+
+/* Fallback layout for no-JS static header */
+.obx-nav-header:not(.is-enhanced) .obx-nav-inner {
+  overflow-x: auto;
+}
